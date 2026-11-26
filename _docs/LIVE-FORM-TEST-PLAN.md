@@ -1,4 +1,8 @@
-# Controlled live enquiry-form test (needs owner approval)
+# Controlled live enquiry-form test
+
+**Step A done 2026-11-26 18:40 AWST (approved):** dry run PASS, then ONE real submission: Formspree HTTP 200,
+redirect to thankyou.html, test label in payload, `generate_lead` with `debug_mode`/`fp_test`, **Ads conversion not sent**.
+Output: `~/Development/futureproof-reports/live-form-test-stepA.txt`. Awaiting owner confirmation that the email arrived.
 
 **Goal:** prove a real enquiry reaches your inbox and the tracking works, without polluting Google Ads data.
 
