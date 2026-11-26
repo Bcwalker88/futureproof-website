@@ -67,9 +67,6 @@
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="quote.css" />
 
-  <script>
-    window.GOOGLE_MAPS_API_KEY = window.GOOGLE_MAPS_API_KEY || "";
-  </script>
 </head>
 
 <body class="quote-page-body">
@@ -124,12 +121,12 @@
 
           <div class="hero-trust" role="list">
             <article role="listitem">
-              <p class="trust-value">1,800+</p>
+              <p class="trust-value">1100+</p>
               <p class="trust-label">completed callouts</p>
             </article>
             <article role="listitem">
-              <p class="trust-value">Same or next day</p>
-              <p class="trust-label">typical response</p>
+              <p class="trust-value">Same/next day</p>
+              <p class="trust-label">appointments may be available</p>
             </article>
             <article role="listitem">
               <p class="trust-value">12 Month</p>
@@ -162,7 +159,7 @@
           <ul class="service-list">
             <li><span>Antenna installation</span><strong>from $299</strong></li>
             <li><span>Starlink installation</span><strong>from $499</strong></li>
-            <li><span>Wi-Fi upgrades</span><strong>from $350</strong></li>
+            <li><span>Wi-Fi upgrades</span><strong>custom quote</strong></li>
             <li><span>NBN relocation</span><strong>from $720</strong></li>
           </ul>
 
@@ -231,9 +228,9 @@
                   <small class="field-hint">Enter the property's street address, suburb and postcode.</small>
                 </div>
 
-                <div class="form-row">
-                  <label for="roof-type">Roof type</label>
-                  <select id="roof-type" name="Roof Type" required>
+                <div class="form-row" data-required-for="Antenna Installation|Starlink Installation">
+                  <label for="roof-type">Roof type <span class="optional-note">(optional)</span></label>
+                  <select id="roof-type" name="Roof Type">
                     <option value="">Select roof type</option>
                     <option value="Tin">Tin (Colorbond / Metal)</option>
                     <option value="Tile">Tile</option>
@@ -241,9 +238,9 @@
                   </select>
                 </div>
 
-                <div class="form-row">
-                  <label for="storeys">Storeys</label>
-                  <select id="storeys" name="Storeys" required>
+                <div class="form-row" data-required-for="Antenna Installation|Starlink Installation">
+                  <label for="storeys">Storeys <span class="optional-note">(optional)</span></label>
+                  <select id="storeys" name="Storeys">
                     <option value="">Select storeys</option>
                     <option value="Single">Single storey</option>
                     <option value="Double">Double storey</option>
