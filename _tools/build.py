@@ -68,7 +68,8 @@ def area_links(page):
     name, parent, _ = SUBURB_SERVICES[svc]
     town, nearby = SUBURBS[sub]
     others = [s for s in SUBURBS if s != sub]
-    lower = name if name[:2].isupper() else name[0].lower() + name[1:]  # keep "TV ..." capitalised
+    # lowercase only generic nouns ("Data cabling"); keep TV, Starlink, Wi-Fi, NBN as written
+    lower = name[0].lower() + name[1:] if name.split()[0] in ("Data",) else name
     items = [f'<li><a href="{parent}">{name} across Perth’s northern suburbs</a></li>']
     items += [f'<li><a href="{svc}-{o}.html">{name} in {SUBURBS[o][0]}</a></li>' for o in others]
     more = " · ".join(f'<a href="{s}-{sub}.html">{SUBURB_SERVICES[s][2]}</a>' for s in SUBURB_SERVICES if s != svc)

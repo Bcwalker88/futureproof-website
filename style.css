@@ -1159,3 +1159,8 @@ body.js-ready .main-nav .dropdown:not(.open):focus-within .dropdown-content { di
 .area-links-list a:hover { border-color: #f8c43f; color: #f8c43f; }
 .area-links-more a { color: #ffffff; text-underline-offset: 3px; }
 .area-links-more a:hover { color: #f8c43f; }
+/* page CSS (e.g. ".starlink-page main a") overrode these link colours on the dark band */
+main .area-links .area-links-list a { color: #ffffff !important; text-decoration: none; }
+main .area-links .area-links-list a:hover { color: #f8c43f !important; }
+main .area-links .area-links-more a { color: #ffffff !important; text-decoration: underline; }
+main .area-links .area-links-more a:hover { color: #f8c43f !important; }

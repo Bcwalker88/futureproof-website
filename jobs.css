@@ -343,3 +343,38 @@ body.jobs-page main {
     align-items: center;
   }
 }
+
+/* ARTICLES (2026-11 guides) ------------------------------ */
+.jobs-hero-panel .panel-title { margin: 0; font-size: 1.6rem; }
+.jobs-hero-panel .panel-links { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 10px; }
+.jobs-hero-panel .panel-links a { color: #dcf8ff; text-decoration: underline; text-decoration-color: rgba(79, 224, 255, 0.45); text-underline-offset: 3px; font-weight: 600; }
+.jobs-hero-panel .panel-links a:hover { color: var(--jobs-cyan); }
+.job-card h3 a { color: inherit; text-decoration: none; }
+.job-card h3 a:hover { color: var(--jobs-azure); }
+.job-card .job-card-more { margin-top: auto; }
+.job-card .job-card-more a { color: var(--jobs-azure); font-weight: 700; text-decoration: none; }
+.job-card .job-card-more a:hover { text-decoration: underline; }
+
+.article-hero { padding: 140px 20px 70px; }
+.article-hero-inner { max-width: 860px; margin: 0 auto; }
+.article-hero h1 { font-size: clamp(2rem, 4.2vw, 2.9rem); line-height: 1.15; margin: 12px 0 16px; }
+.article-hero .hero-actions { justify-content: flex-start; }
+.article-body { background: var(--jobs-soft); color: var(--jobs-slate); padding: 60px 20px 90px; }
+.article-inner { max-width: 760px; margin: 0 auto; font-size: 1.06rem; line-height: 1.75; }
+.article-inner h2 { font-size: 1.6rem; line-height: 1.25; margin: 40px 0 12px; color: var(--jobs-slate); }
+.article-inner h3 { font-size: 1.18rem; margin: 26px 0 8px; color: var(--jobs-slate); }
+.article-inner p { margin: 0 0 16px; color: rgba(15, 23, 42, 0.88); }
+.article-inner ul { margin: 0 0 18px; padding-left: 1.25em; }
+.article-inner li { margin: 0 0 8px; color: rgba(15, 23, 42, 0.88); }
+.article-inner a { color: #0b4fd6; font-weight: 600; text-underline-offset: 3px; }
+.article-figure { margin: 30px 0; }
+.article-figure img { display: block; width: 100%; max-height: 520px; object-fit: cover; border-radius: 18px; }
+.article-figure figcaption { margin-top: 8px; font-size: 0.9rem; color: rgba(15, 23, 42, 0.65); }
+.article-cta { margin: 48px 0 0; padding: 30px; border-radius: 22px; background: linear-gradient(120deg, var(--jobs-azure), var(--jobs-cyan)); color: #03122c; }
+.article-cta h2 { margin: 0 0 8px; color: #03122c; }
+.article-cta p { color: #03122c; }
+.article-cta .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-start; margin-top: 16px; }
+.article-cta .hero-cta.quote { background: rgba(3, 18, 44, 0.95); color: #fff; border-color: transparent; }
+.article-related { margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(15, 23, 42, 0.12); }
+.article-related h2 { margin-top: 0; }
+.article-related ul { list-style: none; padding: 0; display: grid; gap: 10px; }
