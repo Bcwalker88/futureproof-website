@@ -1,0 +1,418 @@
+{
+ "Asus logo.jpg": {
+  "bytes_after": 35284,
+  "bytes_before": 231724,
+  "out_sha": "e96afd7bc4d4350368050c8cffab794deba0c183210f82070905d3bbee21d6ee",
+  "size": [
+   600,
+   321
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "Asus logo.webp": 25012
+  }
+ },
+ "Claremount Tv mount.png": {
+  "bytes_after": 1774933,
+  "bytes_before": 2142972,
+  "out_sha": "f68b60f29de5828e7954e045e35cdf81f6de0c2a77e6e1ec20f7ffcb381c82b9",
+  "size": [
+   1024,
+   1536
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "Claremount Tv mount-480.webp": 11428,
+   "Claremount Tv mount-960.webp": 34930,
+   "Claremount Tv mount.webp": 75116
+  }
+ },
+ "NBN-butler-rapair-1.jpg": {
+  "bytes_after": 112174,
+  "bytes_before": 1627368,
+  "out_sha": "e66bdfccfb01ace9fc1a7be50e4013b274a033d9e7118dd8f9ed3368db2708b4",
+  "size": [
+   1600,
+   1600
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "NBN-butler-rapair-1-480.webp": 7448,
+   "NBN-butler-rapair-1-960.webp": 18936,
+   "NBN-butler-rapair-1.webp": 38350
+  }
+ },
+ "NBN-butler-rapair.jpg": {
+  "bytes_after": 182589,
+  "bytes_before": 2206387,
+  "out_sha": "650802a7bb7b7b659b90fa67f650ffc39c0c43d0f25ff573cb2b67fc9eb744a7",
+  "size": [
+   1600,
+   1600
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "NBN-butler-rapair-480.webp": 7122,
+   "NBN-butler-rapair-960.webp": 23186,
+   "NBN-butler-rapair.webp": 56266
+  }
+ },
+ "Ruijie Wifi.png": {
+  "bytes_after": 1484213,
+  "bytes_before": 1812490,
+  "out_sha": "2f5dcc33b94e018e42c36bbb3210db9f1c35f0090ed6d09f33ff81bfa7b75a05",
+  "size": [
+   1024,
+   1536
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "Ruijie Wifi-480.webp": 10704,
+   "Ruijie Wifi-960.webp": 28570,
+   "Ruijie Wifi.webp": 58516
+  }
+ },
+ "Ruijie logo.png": {
+  "bytes_after": 76298,
+  "bytes_before": 110410,
+  "out_sha": "0d956dbcef2991e2b286b52292aa1e30ae646dfe80364aa0b780f30e3aa57d78",
+  "size": [
+   600,
+   600
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "Ruijie logo.webp": 12752
+  }
+ },
+ "Ruijie-home-Wifi.jpeg": {
+  "bytes_after": 36718,
+  "bytes_before": 214499,
+  "out_sha": "e300ca635c20f9c62b241510995d6c96939fbc7a543998c8c99b7ee4e3e2eb18",
+  "size": [
+   1200,
+   1600
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "Ruijie-home-Wifi-480.webp": 2224,
+   "Ruijie-home-Wifi-960.webp": 4602,
+   "Ruijie-home-Wifi.webp": 9176
+  }
+ },
+ "butler installation.jpeg": {
+  "bytes_after": 301379,
+  "bytes_before": 836302,
+  "out_sha": "20de7fdd3d7ba9af87978c4e76b291591944fdc70722996a59fb20147147d70d",
+  "size": [
+   1200,
+   1600
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "butler installation-480.webp": 27406,
+   "butler installation-960.webp": 82678,
+   "butler installation.webp": 177184
+  }
+ },
+ "clarkson-antenna-installation.jpeg": {
+  "bytes_after": 141295,
+  "bytes_before": 2455541,
+  "out_sha": "d2b80e4cbc867cf99eb87d8b87d15fbb559aed877a315f24219b003e9a0e31a3",
+  "size": [
+   1200,
+   1600
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "clarkson-antenna-installation-480.webp": 10498,
+   "clarkson-antenna-installation-960.webp": 31542,
+   "clarkson-antenna-installation.webp": 70962
+  }
+ },
+ "fop_made_in_australia_2.1_blank 4.png": {
+  "bytes_after": 55549,
+  "bytes_before": 47707,
+  "out_sha": "b293dac5eab44cfa464e0a808f89bb07d4e18a35244d26892041ea5c09a60ce7",
+  "size": [
+   400,
+   400
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "fop_made_in_australia_2.1_blank 4.webp": 12624
+  }
+ },
+ "future-proof-logo.png": {
+  "bytes_after": 25944,
+  "bytes_before": 130496,
+  "out_sha": "b91bf7ca1a2346feb606546acf864eb4f8a576ac2b68f9c166dda75996ae50cb",
+  "size": [
+   525,
+   295
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "future-proof-logo.webp": 7066
+  }
+ },
+ "home-wifi-upgrade.jpeg": {
+  "bytes_after": 36718,
+  "bytes_before": 214499,
+  "out_sha": "e300ca635c20f9c62b241510995d6c96939fbc7a543998c8c99b7ee4e3e2eb18",
+  "size": [
+   1200,
+   1600
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "home-wifi-upgrade-480.webp": 2224,
+   "home-wifi-upgrade-960.webp": 4602,
+   "home-wifi-upgrade.webp": 9176
+  }
+ },
+ "nbn-lead-in-1.JPEG": {
+  "bytes_after": 376078,
+  "bytes_before": 1268702,
+  "out_sha": "d1330a21ef492fc7ca714eb862d73e68a1fd68bd29170c2459af309567ab1439",
+  "size": [
+   916,
+   1600
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "nbn-lead-in-1-480.webp": 38354,
+   "nbn-lead-in-1-960.webp": 140892,
+   "nbn-lead-in-1.webp": 291024
+  }
+ },
+ "nbn-lead-in.JPEG": {
+  "bytes_after": 284967,
+  "bytes_before": 893405,
+  "out_sha": "c5b79cfdd2bf138e31b20d06dc6ffd422932e188a6d541bf2b62a117affb4b4f",
+  "size": [
+   940,
+   1600
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "nbn-lead-in-480.webp": 23884,
+   "nbn-lead-in-960.webp": 90248,
+   "nbn-lead-in.webp": 181840
+  }
+ },
+ "reyee.png": {
+  "bytes_after": 59666,
+  "bytes_before": 80465,
+  "out_sha": "da8bb15877d1d8787df7d5f600bf67af4dac7f8d9995ac56285b6c26d6a4c183",
+  "size": [
+   330,
+   361
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "reyee.webp": 5042
+  }
+ },
+ "starlink-claremont.jpeg": {
+  "bytes_after": 142770,
+  "bytes_before": 454320,
+  "out_sha": "4c5672f66fbf660f6164bdcc889808afeb2a393c0b23e9de87552cf2f6555d72",
+  "size": [
+   1200,
+   1600
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "starlink-claremont-480.webp": 12762,
+   "starlink-claremont-960.webp": 30622,
+   "starlink-claremont.webp": 54962
+  }
+ },
+ "starlink-gen3-install-claremont.JPEG": {
+  "bytes_after": 87350,
+  "bytes_before": 183156,
+  "out_sha": "3523b4f8c790c6733e0cd8b97d667b3846ad3dab4efe8db6f663a15f9698dddf",
+  "size": [
+   728,
+   726
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "starlink-gen3-install-claremont-480.webp": 26826,
+   "starlink-gen3-install-claremont.webp": 48974
+  }
+ },
+ "starlink-gen3-roof-install-perth.jpg": {
+  "bytes_after": 296983,
+  "bytes_before": 1948081,
+  "out_sha": "26bb1d04949fa1be801feaa73f12ff9dcb4a75530a8cbf2aafe3fe517c86c42c",
+  "size": [
+   1600,
+   1600
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "starlink-gen3-roof-install-perth-480.webp": 27728,
+   "starlink-gen3-roof-install-perth-960.webp": 63730,
+   "starlink-gen3-roof-install-perth.webp": 116366
+  }
+ },
+ "starlink-installation-eglinton-wa-1.jpg": {
+  "bytes_after": 373651,
+  "bytes_before": 2349511,
+  "out_sha": "12187665e6baa6834ae9f65cdcefca3f2f0ca19dcef234ec51b7324280c26731",
+  "size": [
+   1600,
+   1600
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "starlink-installation-eglinton-wa-1-480.webp": 38328,
+   "starlink-installation-eglinton-wa-1-960.webp": 97918,
+   "starlink-installation-eglinton-wa-1.webp": 191612
+  }
+ },
+ "starlink-installation-eglinton-wa.jpg": {
+  "bytes_after": 296983,
+  "bytes_before": 1948081,
+  "out_sha": "26bb1d04949fa1be801feaa73f12ff9dcb4a75530a8cbf2aafe3fe517c86c42c",
+  "size": [
+   1600,
+   1600
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "starlink-installation-eglinton-wa-480.webp": 27728,
+   "starlink-installation-eglinton-wa-960.webp": 63730,
+   "starlink-installation-eglinton-wa.webp": 116366
+  }
+ },
+ "tv-antenna-installation-butler-wa.jpeg": {
+  "bytes_after": 247047,
+  "bytes_before": 689926,
+  "out_sha": "360c52a59c90b045e6461eef5e212f09d02f41b72d27190ca154c71b312d629a",
+  "size": [
+   1200,
+   1600
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "tv-antenna-installation-butler-wa-480.webp": 23154,
+   "tv-antenna-installation-butler-wa-960.webp": 68164,
+   "tv-antenna-installation-butler-wa.webp": 133110
+  }
+ },
+ "tv-antenna-installation-perth-wa-1.jpg": {
+  "bytes_after": 375324,
+  "bytes_before": 1321208,
+  "out_sha": "1b3b9f0010e66cdf00cad01129a3014d468c74ad461f3a9222c27bc03a9a8ac7",
+  "size": [
+   953,
+   1600
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "tv-antenna-installation-perth-wa-1-480.webp": 30046,
+   "tv-antenna-installation-perth-wa-1-960.webp": 111882,
+   "tv-antenna-installation-perth-wa-1.webp": 288132
+  }
+ },
+ "tv-antenna-installation-perth-wa.jpeg": {
+  "bytes_after": 392660,
+  "bytes_before": 1139082,
+  "out_sha": "28aa89d0db9e6035793e1bf6321907804a66e4e305f40e7cfd8263fd6b3d349e",
+  "size": [
+   1200,
+   1600
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "tv-antenna-installation-perth-wa-480.webp": 33518,
+   "tv-antenna-installation-perth-wa-960.webp": 122876,
+   "tv-antenna-installation-perth-wa.webp": 299088
+  }
+ },
+ "tv-wall-mount-perth.1.jpeg": {
+  "bytes_after": 31345,
+  "bytes_before": 95062,
+  "out_sha": "b35b7b613012e63097ad709d485f8dabc8578ee4b8c70fbf1e40fcf9a5de9b21",
+  "size": [
+   514,
+   334
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "tv-wall-mount-perth.1.webp": 20298
+  }
+ },
+ "tv-wall-mount-perth.jpeg": {
+  "bytes_after": 180791,
+  "bytes_before": 1601027,
+  "out_sha": "e86e7b216a3a7120a39773855ff4f20bc31feba85e36e2719b0d17bb570a6644",
+  "size": [
+   961,
+   1600
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "tv-wall-mount-perth-480.webp": 16176,
+   "tv-wall-mount-perth-960.webp": 45706,
+   "tv-wall-mount-perth.webp": 103898
+  }
+ },
+ "ubiquiti-logo.jpg": {
+  "bytes_after": 15987,
+  "bytes_before": 77864,
+  "out_sha": "8ec257e493b963a0e4d72874d5d1563192548cfd0027c575a9dc276830244ad3",
+  "size": [
+   800,
+   450
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "ubiquiti-logo.webp": 6434
+  }
+ },
+ "ubiquiti_logo_png_(1).png": {
+  "bytes_after": 50857,
+  "bytes_before": 42137,
+  "out_sha": "1ca4cb81c9b237390edf2dbacae76fb9956cab5e7d5fa035d8e0f5e03d108123",
+  "size": [
+   800,
+   450
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "ubiquiti_logo_png_(1).webp": 25524
+  }
+ },
+ "unnamed.png": {
+  "bytes_after": 26276,
+  "bytes_before": 28595,
+  "out_sha": "e388f60759a58da002cd28699714ac0784119a03d5413a74ab9faf3985a1ae41",
+  "size": [
+   512,
+   512
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "unnamed.webp": 5612
+  }
+ },
+ "wifi-installation-perth.jpg": {
+  "bytes_after": 36718,
+  "bytes_before": 214499,
+  "out_sha": "e300ca635c20f9c62b241510995d6c96939fbc7a543998c8c99b7ee4e3e2eb18",
+  "size": [
+   1200,
+   1600
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "wifi-installation-perth-480.webp": 2224,
+   "wifi-installation-perth-960.webp": 4602,
+   "wifi-installation-perth.webp": 9176
+  }
+ }
+}
