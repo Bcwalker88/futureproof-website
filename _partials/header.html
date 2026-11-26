@@ -42,13 +42,17 @@
         <li><a href="/"{{cur:home}}>Home</a></li>
         <li><a href="about.html"{{cur:about}}>About</a></li>
         <li><a href="blog.html"{{cur:blog}}>Blog</a></li>
-        <li class="mobile-group-title">Services</li>
-        <li><a href="antenna.html"{{cur:antenna}}>Antenna Installation</a></li>
-        <li><a href="starlink.html"{{cur:starlink}}>Starlink Installation</a></li>
-        <li><a href="homewifi.html"{{cur:homewifi}}>Home &amp; Wi-Fi Upgrades</a></li>
-        <li><a href="nbn.html"{{cur:nbn}}>NBN Relocation &amp; Troubleshooting</a></li>
-        <li><a href="datait.html"{{cur:datait}}>Data Cabling &amp; I.T. Services</a></li>
-        <li><a href="tvmount.html"{{cur:tvmount}}>TV Wall Mounting</a></li>
+        <li class="mobile-group">
+          <button type="button" class="mobile-group-toggle" aria-expanded="false" aria-controls="mobile-services">Services <span class="mobile-group-arrow" aria-hidden="true">▾</span></button>
+          <ul class="mobile-sub" id="mobile-services">
+            <li><a href="antenna.html"{{cur:antenna}}>Antenna Installation</a></li>
+            <li><a href="starlink.html"{{cur:starlink}}>Starlink Installation</a></li>
+            <li><a href="homewifi.html"{{cur:homewifi}}>Home &amp; Wi-Fi Upgrades</a></li>
+            <li><a href="nbn.html"{{cur:nbn}}>NBN Relocation &amp; Troubleshooting</a></li>
+            <li><a href="datait.html"{{cur:datait}}>Data Cabling &amp; I.T. Services</a></li>
+            <li><a href="tvmount.html"{{cur:tvmount}}>TV Wall Mounting</a></li>
+          </ul>
+        </li>
         <li><a href="quote.html"{{cur:quote}}>Request a Quote</a></li>
         <li><a href="tel:0493819163" class="mobile-nav-call" data-call-source="mobile_menu">Call 0493 819 163</a></li>
       </ul>

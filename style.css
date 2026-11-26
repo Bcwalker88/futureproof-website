@@ -1074,6 +1074,15 @@ summary:focus-visible,
 .dropdown-content a[aria-current="page"],
 .dropdown-content a[aria-current="true"] { color: #004aad; font-weight: 700; }
 .mobile-nav a[aria-current="page"] { color: #f8c43f; }
+/* Mobile menu "Services": a real toggle (it used to be an unclickable label styled like a link) */
+.mobile-group-toggle {
+  display: flex; align-items: center; gap: 6px; width: 100%; padding: 8px 0; margin: 0;
+  background: none; border: 0; color: white; font: inherit; font-weight: bold; text-align: left; cursor: pointer;
+}
+.mobile-group-arrow { display: inline-block; transition: transform 0.2s ease; }
+.mobile-group.open .mobile-group-arrow { transform: rotate(180deg); }
+.mobile-nav ul.mobile-sub { padding: 0 0 4px 14px; margin: 0 0 4px; border-left: 2px solid #333; }
+body.js-ready .mobile-group:not(.open) .mobile-sub { display: none; }
 .mobile-nav a.mobile-nav-call { color: #f8c43f; margin-top: 6px; }
 
 /* Tablet & small laptop: the centred logo collided with the desktop nav below ~1180px
@@ -1141,8 +1150,10 @@ footer.site-footer {
 /* Dropdown button must stay white on the dark header (thankyou.html body colour is dark) */
 .main-nav .dropbtn:not(:hover):not(:focus-visible) { color: #ffffff; }
 /* With JS running, the Services menu is a disclosure controlled by .open (Escape/outside click close it);
-   without JS the hover/focus-within fallback above still works. */
-body.js-ready .main-nav .dropdown:not(.open):focus-within .dropdown-content { display: none; }
+   without JS the hover/focus-within fallback above still works.
+   :not(:hover) matters: pressing the mouse on a menu link focuses it, and without it the menu was hidden
+   between mousedown and mouseup, so hover-then-click on a service did nothing. */
+body.js-ready .main-nav .dropdown:not(.open):not(:hover):focus-within .dropdown-content { display: none; }
 
 /* Consent checkbox sat centred on its own line: "#quote-form input {width:100%}" (ID specificity)
    overrode the page rules. Keep checkbox and label side by side. */

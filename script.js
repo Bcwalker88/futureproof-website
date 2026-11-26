@@ -18,6 +18,18 @@ document.addEventListener("DOMContentLoaded", () => {
     navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   };
 
+  // "Services" in the mobile menu expands/collapses its links (open by default on service pages)
+  document.querySelectorAll(".mobile-group-toggle").forEach((btn) => {
+    const group = btn.closest(".mobile-group");
+    if (!group) return;
+    const setGroup = (open) => {
+      group.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    };
+    setGroup(!!group.querySelector("[aria-current]"));
+    btn.addEventListener("click", () => setGroup(!group.classList.contains("open")));
+  });
+
   if (navToggle && mobileNav) {
     navToggle.addEventListener("click", () => setMobileNav(!mobileNav.classList.contains("open")));
     mobileNav.addEventListener("click", (e) => {
