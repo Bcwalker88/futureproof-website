@@ -1,0 +1,54 @@
+# Future Proof website – maintenance guide
+
+Plain static HTML hosted on **GitHub Pages** (`main` branch → https://futureproofantenna.com.au).
+Folders starting with `_` (`_partials`, `_tools`, `_docs`) are **never published** (GitHub Pages/Jekyll skips them).
+
+Primary development copy: `home-ai:/home/brnadon/Development/futureproof-website` (local SSD).
+The UGREEN NAS keeps backups only (see *Backups*).
+
+## Everyday edits
+
+| I want to… | Do this |
+|---|---|
+| Change text/prices on one page | Edit that `.html` file directly. |
+| Change the menu, logo, footer, phone in footer, Google tag | Edit `_partials/header.html`, `_partials/footer.html` or `_partials/gtag.html`, then run `python3 _tools/build.py`. **Never edit inside `<!-- fp:…:start -->` blocks in pages – they are overwritten.** |
+| Add a photo | Put the original (any size) in `images/`, run `~/Development/.venv-futureproof/bin/python _tools/images.py` (strips GPS/EXIF, resizes, makes WebP), reference it with `<img src="images/name.jpg" alt="…" loading="lazy">`, then run `python3 _tools/build.py` (adds WebP + width/height). |
+| Add your Google Business Profile link | Set `GBP_URL` in `_tools/build.py`, run `python3 _tools/build.py`. Adds “Read our Google reviews” to every footer and `sameAs` to the business schema. |
+| Turn on completed-call tracking | Create a *Calls from a website* conversion in Google Ads, paste its label into `CALL_CONVERSION` in `analytics.js`. |
+| Add a new page | Copy a similar page, change title/description/canonical/H1/content, add it to `sitemap.xml`, run `python3 _tools/build.py`. |
+
+## Before every commit / deploy
+
+```bash
+cd ~/Development/futureproof-website
+python3 _tools/build.py            # sync shared blocks
+~/Development/.venv-futureproof/bin/python _tools/check.py      # must say 0 error(s)
+~/Development/.venv-futureproof/bin/python _tools/regress.py . ~/Development/futureproof-reports/latest --quick   # optional browser tests
+```
+
+`check.py` blocks superseded claims (old prices, 3-year warranty, 1,800+ jobs, rating markup) – update its `BANNED`
+list if the business facts genuinely change.
+
+## Tracking reference
+
+* GA4 `G-H5PS6H8108`, Google Ads `AW-17678695746` – tag in `_partials/gtag.html`.
+* `analytics.js` events: `click_to_call` (phone link tapped = intent, *not* a completed call), `form_start`,
+  `generate_lead` + Ads conversion `AW-17678695746/zHiCCMWq1LQbEML67e1B` (fires once on `thankyou.html` after a real
+  Formspree submission; `transaction_id` de-duplicates).
+* Mark `generate_lead` and `click_to_call` as **key events** in GA4 (Admin → Events) to report/import them.
+* Testing from home: your network DNS blocks `googletagmanager.com` (resolves to 0.0.0.0). Use mobile data or
+  allow-list it, otherwise Tag Assistant / GA4 DebugView show nothing.
+
+## Branches & deploy
+
+* Work on a branch (e.g. `dev/…`), merge to `main` only when approved. **Pushing `main` publishes the live site.**
+* Rollback: `git revert <commit>` (or reset `main` to the previous commit) and push.
+
+## Backups
+
+* `~/Development/futureproof-tools/futureproof-backup.sh` runs every 6 h (systemd user timer
+  `futureproof-backup.timer`): git bundle of all branches + working tree (incl. uncommitted) in
+  `~/backups/futureproof-website/<timestamp>/`, skipped when nothing changed, last 60 kept locally.
+* Copies to the NAS (`Future Proof Cabling Backups/server-snapshots/`) once `~/.config/futureproof-backup/nas.cred`
+  exists. Never deletes anything on the NAS.
+* Restore: `git clone <snapshot>/repo.bundle restored && tar -xzf <snapshot>/worktree.tar.gz`.
