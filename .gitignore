@@ -1,0 +1,12 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
+# OneDrive / Synology / NAS sync-conflict copies (e.g. index-DESKTOP-IO922P0.html)
+*-DESKTOP-*
+*conflicted copy*
+# Local tooling output
+__pycache__/
+_reports/

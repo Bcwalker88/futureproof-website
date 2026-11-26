@@ -1,0 +1,9 @@
+# Normalise text files to LF in the repo (prevents CRLF-only diffs from Windows/NAS edits)
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.JPEG binary
+*.webp binary
+*.ico binary
+*.bundle binary
