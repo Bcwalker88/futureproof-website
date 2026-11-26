@@ -1024,3 +1024,115 @@ body .nbn-price-badge {
 
 
 
+
+
+/* =====================================================================
+   2026-11 audit fixes (shared header/footer, accessibility, images)
+   ===================================================================== */
+
+/* Images carry width/height attributes (reserves space, prevents layout shift);
+   CSS keeps controlling the displayed size. */
+img { height: auto; }
+/* <picture> wrappers (WebP + fallback) must not change layout */
+picture { display: contents; }
+
+/* Facebook icon (inline SVG replaces the Font Awesome web font) */
+.facebook-link .facebook-icon { width: 18px; height: 18px; display: block; }
+
+/* Skip link - visible only when focused with the keyboard */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  z-index: 200;
+  background: #f8c43f;
+  color: #060607;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+#main-content:focus { outline: none; }
+
+/* Clear keyboard focus indicator site-wide */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #f8c43f;
+  outline-offset: 2px;
+}
+
+/* Services dropdown also opens on click/tap (touch tablets have no hover) */
+.dropdown.open .dropdown-content { display: block; }
+.main-nav a[aria-current="page"],
+.main-nav a[aria-current="true"] { color: #f8c43f; }
+.dropdown-content a[aria-current="page"],
+.dropdown-content a[aria-current="true"] { color: #004aad; font-weight: 700; }
+.mobile-nav a[aria-current="page"] { color: #f8c43f; }
+.mobile-nav a.mobile-nav-call { color: #f8c43f; margin-top: 6px; }
+
+/* Tablet & small laptop: the centred logo collided with the desktop nav below ~1180px
+   (verified at 820px and 1024px). Use the menu button up to that width. */
+@media (max-width: 1180px) {
+  .main-nav { display: none !important; }
+  .nav-toggle { display: block; }
+}
+
+/* Quote form: "(optional)" note shown when roof details are not required */
+.optional-note { font-weight: 400; opacity: 0.75; font-size: 0.9em; }
+.optional-note[hidden] { display: none; }
+
+/* ---- Shared footer ---- */
+footer.site-footer {
+  background: #0a0f1a;
+  color: #dfe5f2;
+  padding: 36px 24px 22px;
+  text-align: left;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.site-footer .footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1.5fr;
+  gap: 28px 40px;
+}
+.site-footer p { display: block; margin: 0 0 8px; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; }
+.site-footer li { margin: 0 0 8px; }
+.site-footer a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-underline-offset: 3px;
+}
+.site-footer a:hover { color: #f8c43f; text-decoration-color: currentColor; }
+.site-footer .footer-brand { font-weight: 700; color: #ffffff; font-size: 1.02rem; }
+.site-footer .footer-heading {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.78rem;
+  color: #a9b8d6;
+  margin-bottom: 12px;
+}
+.site-footer .footer-areas span { color: #a9b8d6; font-weight: 700; }
+.site-footer a.footer-call { color: #f8c43f; font-weight: 700; text-decoration: none; }
+.site-footer .footer-legal {
+  max-width: 1200px;
+  margin: 26px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.85rem;
+  color: #a9b8d6;
+  text-align: center;
+}
+@media (max-width: 860px) {
+  .site-footer .footer-inner { grid-template-columns: 1fr; gap: 22px; }
+}

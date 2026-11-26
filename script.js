@@ -1,17 +1,65 @@
 document.addEventListener("DOMContentLoaded", () => {
-  console.log("✅ Script loaded");
+  // === Reveal-on-scroll: content already on screen is shown immediately (no hidden hero / LCP delay) ===
+  const revealTargets = document.querySelectorAll("[data-reveal]");
+  const viewportH = window.innerHeight || document.documentElement.clientHeight;
+  revealTargets.forEach((el) => {
+    if (el.getBoundingClientRect().top < viewportH) el.classList.add("is-visible");
+  });
   document.body.classList.add("js-ready");
 
-  // === Mobile hamburger toggle ===
+  // === Mobile / tablet menu ===
   const navToggle = document.querySelector(".nav-toggle");
   const mobileNav = document.querySelector(".mobile-nav");
 
+  const setMobileNav = (open) => {
+    if (!navToggle || !mobileNav) return;
+    mobileNav.classList.toggle("open", open);
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+
   if (navToggle && mobileNav) {
-    navToggle.addEventListener("click", () => {
-      mobileNav.classList.toggle("open");
-      navToggle.setAttribute("aria-expanded", mobileNav.classList.contains("open"));
+    navToggle.addEventListener("click", () => setMobileNav(!mobileNav.classList.contains("open")));
+    mobileNav.addEventListener("click", (e) => {
+      if (e.target.closest("a")) setMobileNav(false);
     });
   }
+
+  // === Services dropdown: works with click/tap (touch tablets have no hover) and keyboard ===
+  const dropdowns = document.querySelectorAll(".main-nav .dropdown");
+  const setDropdown = (dd, open) => {
+    dd.classList.toggle("open", open);
+    const btn = dd.querySelector(".dropbtn");
+    if (btn) btn.setAttribute("aria-expanded", String(open));
+  };
+  dropdowns.forEach((dd) => {
+    const btn = dd.querySelector(".dropbtn");
+    if (!btn) return;
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setDropdown(dd, !dd.classList.contains("open"));
+    });
+    dd.addEventListener("focusout", (e) => {
+      if (!dd.contains(e.relatedTarget)) setDropdown(dd, false);
+    });
+  });
+  document.addEventListener("click", (e) => {
+    dropdowns.forEach((dd) => { if (!dd.contains(e.target)) setDropdown(dd, false); });
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    dropdowns.forEach((dd) => {
+      if (dd.classList.contains("open")) {
+        setDropdown(dd, false);
+        const btn = dd.querySelector(".dropbtn");
+        if (btn) btn.focus();
+      }
+    });
+    if (mobileNav && mobileNav.classList.contains("open")) {
+      setMobileNav(false);
+      navToggle.focus();
+    }
+  });
 
   // === Lightbox (ONLY if it exists on the page) ===
   const lightbox = document.querySelector(".lightbox");
@@ -21,9 +69,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const lightboxCaption = lightbox.querySelector(".lightbox-caption");
     const lightboxTriggers = document.querySelectorAll(".starlink-page .hero-frame");
     const galleryLightboxLinks = document.querySelectorAll(".gallery-lightbox");
+    let lastFocus = null;
 
     const openLightbox = (src, alt, caption) => {
       if (!lightboxImage) return;
+      lastFocus = document.activeElement;
       lightboxImage.src = src;
       lightboxImage.alt = alt || "";
       if (lightboxCaption) {
@@ -31,11 +81,14 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       lightbox.classList.add("is-open");
       lightbox.setAttribute("aria-hidden", "false");
+      const closeBtn = lightbox.querySelector("[data-close='true']");
+      if (closeBtn && closeBtn.focus) closeBtn.focus();
     };
 
     const closeLightbox = () => {
       lightbox.classList.remove("is-open");
       lightbox.setAttribute("aria-hidden", "true");
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
     };
 
     lightboxTriggers.forEach((figure) => {
@@ -90,32 +143,29 @@ document.addEventListener("DOMContentLoaded", () => {
     const serviceSelect = quoteForm.querySelector("#service");
     const chipButtons = document.querySelectorAll(".service-chip[data-service]");
     const phoneInput = quoteForm.querySelector("#phone");
-    const addressInput = quoteForm.querySelector("#address");
     const submitButton = quoteForm.querySelector(".btn-quote-submit");
+    const submitLabel = submitButton ? submitButton.textContent : "";
     const feedback = quoteForm.querySelector("#quote-feedback");
-    const redirectUrl = quoteForm.dataset.redirect;
+    const redirectUrl = quoteForm.dataset.redirect || "/thankyou.html";
 
-    if (redirectUrl) {
-      if (!quoteForm.querySelector('input[name="_redirect"]')) {
-        const redirectInput = document.createElement("input");
-        redirectInput.type = "hidden";
-        redirectInput.name = "_redirect";
-        redirectInput.value = redirectUrl;
-        quoteForm.appendChild(redirectInput);
-      }
-
-      if (!quoteForm.querySelector('input[name="_next"]')) {
-        const nextInput = document.createElement("input");
-        nextInput.type = "hidden";
-        nextInput.name = "_next";
-        nextInput.value = redirectUrl;
-        quoteForm.appendChild(nextInput);
-      }
-    }
+    // Roof type / storeys only matter for roof work: required for those services, optional otherwise.
+    const conditionalRows = quoteForm.querySelectorAll("[data-required-for]");
+    const updateConditionalFields = () => {
+      const service = serviceSelect ? serviceSelect.value : "";
+      conditionalRows.forEach((row) => {
+        const needed = row.dataset.requiredFor.split("|").includes(service);
+        const field = row.querySelector("select, input");
+        const note = row.querySelector(".optional-note");
+        if (field) field.required = needed;
+        if (note) note.hidden = needed;
+      });
+    };
 
     const updateActiveChip = () => {
       chipButtons.forEach((chip) => {
-        chip.classList.toggle("is-active", serviceSelect && chip.dataset.service === serviceSelect.value);
+        const active = !!serviceSelect && chip.dataset.service === serviceSelect.value;
+        chip.classList.toggle("is-active", active);
+        chip.setAttribute("aria-pressed", String(active));
       });
     };
 
@@ -124,54 +174,18 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!serviceSelect) return;
         serviceSelect.value = chip.dataset.service;
         updateActiveChip();
+        updateConditionalFields();
         if (feedback) feedback.textContent = "";
       });
     });
 
     if (serviceSelect) {
-      serviceSelect.addEventListener("change", updateActiveChip);
+      serviceSelect.addEventListener("change", () => {
+        updateActiveChip();
+        updateConditionalFields();
+      });
       updateActiveChip();
-    }
-
-    const initGoogleAddressAutocomplete = () => {
-      if (!addressInput || !window.google || !window.google.maps || !window.google.maps.places) return;
-
-      const autocomplete = new window.google.maps.places.Autocomplete(addressInput, {
-        types: ["address"],
-        componentRestrictions: { country: "au" },
-        fields: ["formatted_address"]
-      });
-
-      autocomplete.addListener("place_changed", () => {
-        const place = autocomplete.getPlace();
-        if (place && place.formatted_address) {
-          addressInput.value = place.formatted_address;
-        }
-      });
-    };
-
-    if (addressInput) {
-      const mapsKey = typeof window.GOOGLE_MAPS_API_KEY === "string"
-        ? window.GOOGLE_MAPS_API_KEY.trim()
-        : "";
-
-      if (window.google && window.google.maps && window.google.maps.places) {
-        initGoogleAddressAutocomplete();
-      } else if (mapsKey && mapsKey !== "YOUR_GOOGLE_MAPS_API_KEY") {
-        window.initGoogleAddressAutocomplete = initGoogleAddressAutocomplete;
-        const existingMapsScript = document.querySelector('script[data-google-maps="quote"]');
-
-        if (!existingMapsScript) {
-          const mapsScript = document.createElement("script");
-          mapsScript.src = `https://maps.googleapis.com/maps/api/js?key=${mapsKey}&libraries=places&callback=initGoogleAddressAutocomplete`;
-          mapsScript.async = true;
-          mapsScript.defer = true;
-          mapsScript.dataset.googleMaps = "quote";
-          document.head.appendChild(mapsScript);
-        }
-      } else {
-        console.warn("Google Places autocomplete is disabled: set window.GOOGLE_MAPS_API_KEY in quote.html.");
-      }
+      updateConditionalFields();
     }
 
     const validatePhone = () => {
@@ -217,16 +231,16 @@ document.addEventListener("DOMContentLoaded", () => {
         const response = await fetch(quoteForm.action, {
           method: "POST",
           body: new FormData(quoteForm),
-          headers: {
-            Accept: "application/json"
-          }
+          headers: { Accept: "application/json" }
         });
 
         if (!response.ok) {
           throw new Error("Quote request failed");
         }
 
-        window.location.href = redirectUrl || "/thankyou.html";
+        // Lets thankyou.html record exactly one conversion for this genuine submission.
+        if (window.FPTracking) window.FPTracking.markLeadPending(quoteForm);
+        window.location.href = redirectUrl;
       } catch (error) {
         if (feedback) {
           feedback.textContent = "Something went wrong sending your request. Please try again or call 0493 819 163.";
@@ -236,35 +250,29 @@ document.addEventListener("DOMContentLoaded", () => {
         if (submitButton) {
           submitButton.classList.remove("is-submitting");
           submitButton.disabled = false;
-          submitButton.textContent = "Send Quote Request";
-
-          if (quoteForm.classList.contains("hero-quick-form")) {
-            submitButton.textContent = "Get Fast Quote";
-          }
+          submitButton.textContent = submitLabel;
         }
       }
     });
   }
 
-  // === Reveal on scroll ===
-  const revealTargets = document.querySelectorAll('[data-reveal]');
-
+  // === Reveal on scroll (below-the-fold content) ===
   if (revealTargets.length) {
-    const show = (entry) => entry.target.classList.add('is-visible');
+    const show = (el) => el.classList.add("is-visible");
 
-    if ('IntersectionObserver' in window) {
+    if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            show(entry);
+            show(entry.target);
             observer.unobserve(entry.target);
           }
         });
       }, { threshold: 0.2 });
 
-      revealTargets.forEach((el) => observer.observe(el));
+      revealTargets.forEach((el) => { if (!el.classList.contains("is-visible")) observer.observe(el); });
     } else {
-      revealTargets.forEach((el) => show({ target: el }));
+      revealTargets.forEach(show);
     }
   }
 
@@ -272,12 +280,12 @@ document.addEventListener("DOMContentLoaded", () => {
   let scrollFadeTimeout = null;
 
   const handleScrollFade = () => {
-    document.body.classList.add('scroll-fade-active');
+    document.body.classList.add("scroll-fade-active");
     if (scrollFadeTimeout) clearTimeout(scrollFadeTimeout);
     scrollFadeTimeout = setTimeout(() => {
-      document.body.classList.remove('scroll-fade-active');
+      document.body.classList.remove("scroll-fade-active");
     }, 180);
   };
 
-  window.addEventListener('scroll', handleScrollFade, { passive: true });
+  window.addEventListener("scroll", handleScrollFade, { passive: true });
 });

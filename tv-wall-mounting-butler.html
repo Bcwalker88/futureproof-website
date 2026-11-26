@@ -40,12 +40,9 @@
       "@type": "Place",
       "name": "Perth, WA"
     },
-    "offers": {
-      "@type": "Offer",
-      "priceCurrency": "AUD"
-    },
     "provider": {
       "@type": "LocalBusiness",
+      "@id": "https://futureproofantenna.com.au/#business",
       "name": "Future Proof Antenna & Cabling Services",
       "telephone": "+61 493 819 163"
     }
@@ -57,10 +54,10 @@
   {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
+    "@id": "https://futureproofantenna.com.au/#business",
     "name": "Future Proof Antenna & Cabling Services",
     "url": "https://futureproofantenna.com.au/",
     "logo": "https://futureproofantenna.com.au/images/future-proof-logo.png",
-    "image": "https://futureproofantenna.com.au/images/tv-wall-mount-perth.jpeg",
     "telephone": "+61 493 819 163",
     "address": {
       "@type": "PostalAddress",
@@ -68,15 +65,65 @@
       "addressRegion": "WA",
       "addressCountry": "AU"
     },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5.0",
-      "reviewCount": "27"
-    },
+    "areaServed": [
+      {
+        "@type": "Place",
+        "name": "Alkimos, WA"
+      },
+      {
+        "@type": "Place",
+        "name": "Butler, WA"
+      },
+      {
+        "@type": "Place",
+        "name": "Clarkson, WA"
+      },
+      {
+        "@type": "Place",
+        "name": "Eglinton, WA"
+      },
+      {
+        "@type": "Place",
+        "name": "Jindalee, WA"
+      },
+      {
+        "@type": "Place",
+        "name": "Joondalup, WA"
+      },
+      {
+        "@type": "Place",
+        "name": "Mindarie, WA"
+      },
+      {
+        "@type": "Place",
+        "name": "Quinns Rocks, WA"
+      },
+      {
+        "@type": "Place",
+        "name": "Ridgewood, WA"
+      },
+      {
+        "@type": "Place",
+        "name": "Two Rocks, WA"
+      },
+      {
+        "@type": "Place",
+        "name": "Wanneroo, WA"
+      },
+      {
+        "@type": "Place",
+        "name": "Yanchep, WA"
+      },
+      {
+        "@type": "Place",
+        "name": "Perth northern suburbs, WA"
+      }
+    ],
     "priceRange": "$$",
     "sameAs": [
       "https://www.facebook.com/futureproofantenna"
-    ]
+    ],
+    "image": "https://futureproofantenna.com.au/images/tv-wall-mount-perth.jpeg"
   }
   </script>
 
@@ -114,86 +161,86 @@
   }
   </script>
 
-  <!-- Google tag (GA4 + Google Ads) -->
+  <!-- fp:gtag:start (generated from _partials/gtag.html by _tools/build.py - edit the partial, not this block) -->
+  <!-- Google tag (GA4 + Google Ads). Event/conversion logic lives in analytics.js -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-H5PS6H8108"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
+    function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-H5PS6H8108');
     gtag('config', 'AW-17678695746');
   </script>
-
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="analytics.js" defer></script>
+  <!-- fp:gtag:end -->
 
   <!-- Styles -->
-  <link rel="preload" as="image" href="images/tv-wall-mount-perth.jpeg">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="tvmount.css">
 </head>
 
 <body class="tvmount-page">
 
-  <header>
+  <!-- fp:header:start (generated from _partials/header.html by _tools/build.py - edit the partial, not this block) -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
     <div class="header-container">
-
-      <a href="https://www.facebook.com/futureproofantenna" target="_blank" rel="noopener" class="facebook-link"
-        aria-label="Visit us on Facebook">
-        <i class="fab fa-facebook-f" aria-hidden="true"></i>
+      <a href="https://www.facebook.com/futureproofantenna" target="_blank" rel="noopener"
+        class="facebook-link" aria-label="Future Proof on Facebook (opens in a new tab)">
+        <!-- Facebook "f" icon: Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License CC BY 4.0 -->
+        <svg class="facebook-icon" viewBox="0 0 320 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 167.4v34.1H14v97.8H80z"/></svg>
       </a>
 
-      <a href="/" aria-label="Go to homepage">
-        <img class="logo" src="images/future-proof-logo.png" alt="Future Proof Antenna & Cabling">
+      <a href="/" class="logo-link">
+        <picture>
+          <source type="image/webp" srcset="images/future-proof-logo.webp">
+          <img src="images/future-proof-logo.png" alt="Future Proof Antenna &amp; Cabling – home" class="logo" width="175" height="98">
+        </picture>
       </a>
 
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">☰</button>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">☰</button>
 
-      <nav class="main-nav">
+      <nav class="main-nav" aria-label="Main">
         <ul>
           <li><a href="/">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="blog.html">Blog</a></li>
-
           <li class="dropdown">
-            <button type="button" class="dropbtn" aria-haspopup="true" aria-expanded="false">Services ▾</button>
-            <div class="dropdown-content">
+            <button type="button" class="dropbtn" aria-haspopup="true" aria-expanded="false" aria-controls="services-menu">Services ▾</button>
+            <div class="dropdown-content" id="services-menu">
               <a href="antenna.html">Antenna Installation</a>
               <a href="starlink.html">Starlink Installation</a>
               <a href="homewifi.html">Home &amp; Wi-Fi Upgrades</a>
               <a href="nbn.html">NBN Relocation &amp; Troubleshooting</a>
               <a href="datait.html">Data Cabling &amp; I.T. Services</a>
-              <a href="tvmount.html" aria-current="page">TV Wall Mounting</a>
+              <a href="tvmount.html" aria-current="true">TV Wall Mounting</a>
             </div>
           </li>
-
           <li><a href="quote.html">Request a Quote</a></li>
         </ul>
       </nav>
     </div>
 
-    <!-- Mobile nav -->
-    <nav class="mobile-nav" id="mobile-nav">
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
       <ul>
         <li><a href="/">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="blog.html">Blog</a></li>
-
         <li class="mobile-group-title">Services</li>
         <li><a href="antenna.html">Antenna Installation</a></li>
         <li><a href="starlink.html">Starlink Installation</a></li>
         <li><a href="homewifi.html">Home &amp; Wi-Fi Upgrades</a></li>
         <li><a href="nbn.html">NBN Relocation &amp; Troubleshooting</a></li>
         <li><a href="datait.html">Data Cabling &amp; I.T. Services</a></li>
-        <li><a href="tvmount.html" aria-current="page">TV Wall Mounting</a></li>
+        <li><a href="tvmount.html" aria-current="true">TV Wall Mounting</a></li>
         <li><a href="quote.html">Request a Quote</a></li>
-
+        <li><a href="tel:0493819163" class="mobile-nav-call" data-call-source="mobile_menu">Call 0493 819 163</a></li>
       </ul>
     </nav>
   </header>
+  <!-- fp:header:end -->
 
-  <main>
+  <main id="main-content">
 
     <section class="tvmount-hero" data-reveal>
       <div class="hero-orb" aria-hidden="true"></div>
@@ -238,11 +285,11 @@
 
         <aside class="hero-showcase">
           <figure class="hero-image primary">
-            <img src="images/tv-wall-mount-perth.jpeg" alt="TV wall mounted with concealed cabling and soundbar in Perth" loading="lazy">
+            <picture><source type="image/webp" srcset="images/tv-wall-mount-perth-480.webp 288w, images/tv-wall-mount-perth-960.webp 577w, images/tv-wall-mount-perth.webp 961w" sizes="(max-width: 600px) 92vw, 480px"><img src="images/tv-wall-mount-perth.jpeg" alt="TV wall mounted with concealed cabling and soundbar in Perth" loading="lazy" width="961" height="1600" decoding="async" data-fp-img></picture>
             <figcaption>Living room upgrade with hidden cable finish</figcaption>
           </figure>
           <figure class="hero-image secondary">
-            <img src="images/tv-wall-mount-perth.1.jpeg" alt="TV wall mount installation with neat finish" loading="lazy">
+            <picture><source type="image/webp" srcset="images/tv-wall-mount-perth.1.webp 514w" sizes="(max-width: 600px) 92vw, 480px"><img src="images/tv-wall-mount-perth.1.jpeg" alt="TV wall mount installation with neat finish" loading="lazy" width="514" height="334" decoding="async" data-fp-img></picture>
             <figcaption>Theatre install with clean alignment</figcaption>
           </figure>
         </aside>
@@ -347,15 +394,15 @@
         <h2>Real Perth jobs with clean finishes.</h2>
         <div class="proof-grid">
           <figure>
-            <img src="images/tv-wall-mount-perth.jpeg" alt="TV wall mount in Perth home" loading="lazy">
+            <picture><source type="image/webp" srcset="images/tv-wall-mount-perth-480.webp 288w, images/tv-wall-mount-perth-960.webp 577w, images/tv-wall-mount-perth.webp 961w" sizes="(max-width: 600px) 92vw, 480px"><img src="images/tv-wall-mount-perth.jpeg" alt="TV wall mount in Perth home" loading="lazy" width="961" height="1600" decoding="async" data-fp-img></picture>
             <figcaption>Double brick lounge install in Butler</figcaption>
           </figure>
           <figure>
-            <img src="images/tv-wall-mount-perth.1.jpeg" alt="Mounted TV with cable concealment" loading="lazy">
+            <picture><source type="image/webp" srcset="images/tv-wall-mount-perth.1.webp 514w" sizes="(max-width: 600px) 92vw, 480px"><img src="images/tv-wall-mount-perth.1.jpeg" alt="Mounted TV with cable concealment" loading="lazy" width="514" height="334" decoding="async" data-fp-img></picture>
             <figcaption>Ridgewood bedroom wall mount + tidy device setup</figcaption>
           </figure>
           <figure>
-            <img src="images/tv-antenna-installation-butler-wa.jpeg" alt="Technician completing on-site installation" loading="lazy">
+            <picture><source type="image/webp" srcset="images/tv-antenna-installation-butler-wa-480.webp 360w, images/tv-antenna-installation-butler-wa-960.webp 720w, images/tv-antenna-installation-butler-wa.webp 1200w" sizes="(max-width: 600px) 92vw, 480px"><img src="images/tv-antenna-installation-butler-wa.jpeg" alt="Technician completing on-site installation" loading="lazy" width="1200" height="1600" decoding="async" data-fp-img></picture>
             <figcaption>Butler on-site precision fitting and levelling</figcaption>
           </figure>
         </div>
@@ -410,12 +457,38 @@
 
   </main>
 
-  <footer>
-    <p>
-      &copy; 2026 Future Proof Antenna &amp; Cabling Services
-      <span class="footer-license">T44288</span>
-    </p>
+  <!-- fp:footer:start (generated from _partials/footer.html by _tools/build.py - edit the partial, not this block) -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col footer-about">
+        <p class="footer-brand">Future Proof Antenna &amp; Cabling Services</p>
+        <p>Based in Alkimos WA, servicing Perth’s northern suburbs. Regional installations available by arrangement.</p>
+        <p><a class="footer-call" href="tel:0493819163" data-call-source="footer">Call 0493 819 163</a></p>
+        <p><a href="quote.html">Request a quote</a></p>
+      </div>
+      <nav class="footer-col" aria-label="Services">
+        <p class="footer-heading">Services</p>
+        <ul>
+          <li><a href="antenna.html">TV Antenna Installation &amp; Repairs</a></li>
+          <li><a href="starlink.html">Starlink Installation</a></li>
+          <li><a href="homewifi.html">Home &amp; Wi-Fi Upgrades</a></li>
+          <li><a href="nbn.html">NBN Relocation &amp; Troubleshooting</a></li>
+          <li><a href="datait.html">Data Cabling &amp; I.T. Services</a></li>
+          <li><a href="tvmount.html">TV Wall Mounting</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col footer-areas" aria-label="Service areas">
+        <p class="footer-heading">Service areas</p>
+        <ul>
+          <li><span>Butler:</span> <a href="antenna-installation-butler.html">Antenna</a> · <a href="starlink-installation-butler.html">Starlink</a> · <a href="wifi-installation-butler.html">Wi-Fi</a> · <a href="nbn-relocation-butler.html">NBN</a> · <a href="data-cabling-butler.html">Data</a> · <a href="tv-wall-mounting-butler.html">TV mounting</a></li>
+          <li><span>Joondalup:</span> <a href="antenna-installation-joondalup.html">Antenna</a> · <a href="starlink-installation-joondalup.html">Starlink</a> · <a href="wifi-installation-joondalup.html">Wi-Fi</a> · <a href="nbn-relocation-joondalup.html">NBN</a> · <a href="data-cabling-joondalup.html">Data</a> · <a href="tv-wall-mounting-joondalup.html">TV mounting</a></li>
+          <li><span>Yanchep:</span> <a href="antenna-installation-yanchep.html">Antenna</a> · <a href="starlink-installation-yanchep.html">Starlink</a> · <a href="wifi-installation-yanchep.html">Wi-Fi</a> · <a href="nbn-relocation-yanchep.html">NBN</a> · <a href="data-cabling-yanchep.html">Data</a> · <a href="tv-wall-mounting-yanchep.html">TV mounting</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer-legal">&copy; 2026 Future Proof Antenna &amp; Cabling Services · ACMA cabling registration <span class="footer-license">T44288</span></p>
   </footer>
+  <!-- fp:footer:end -->
 
   <script src="script.js" defer></script>
 

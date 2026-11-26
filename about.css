@@ -62,6 +62,7 @@ body.about-page header {
   position: absolute;
   inset: 0;
   background: url('images/home-wifi-upgrade.jpeg') center / cover no-repeat;
+  background-image: image-set(url('images/home-wifi-upgrade.webp') type('image/webp'), url('images/home-wifi-upgrade.jpeg') type('image/jpeg'));
   opacity: 0.17;
   transform: scale(1.04);
 }

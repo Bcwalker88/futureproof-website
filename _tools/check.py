@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Static site checks - run before every commit/deploy:  python3 _tools/check.py
+Exit code 0 = all good. Stdlib only (image metadata check runs only if Pillow is installed).
+"""
+import glob, html, json, os, re, subprocess, sys, urllib.parse
+from html.parser import HTMLParser
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(ROOT)
+errors, warnings = [], []
+def err(m): errors.append(m)
+def warn(m): warnings.append(m)
+
+# Superseded / unconfirmed commercial claims that must not come back (owner decisions 2026-11-26).
+BANNED = {
+    "From $280": "antenna standard install is from $299",
+    "from $350": "Wi-Fi upgrades are individually quoted",
+    "$420": "Wi-Fi upgrades are individually quoted",
+    "$1,950": "Wi-Fi upgrades are individually quoted",
+    "From $1,350": "Future Proof Shield is a custom quote",
+    "1,800+": "completed jobs claim is 1100+",
+    "3 years": "workmanship warranty is 12 months",
+    "3 Years": "workmanship warranty is 12 months",
+    "3 yrs": "workmanship warranty is 12 months",
+    "48 hrs": "use approved same/next-day wording",
+    "12 hrs": "use approved same/next-day wording",
+    "aggregateRating": "no unverified rating markup",
+    "font-awesome": "Font Awesome removed (inline SVG icon)",
+}
+
+class P(HTMLParser):
+    def __init__(s):
+        super().__init__(); s.refs = []; s.h1 = 0; s.title = ""; s._t = False; s.meta = {}; s.canon = None; s.imgs = []; s.ids = set()
+    def handle_starttag(s, tag, a):
+        a = dict(a)
+        if a.get("id"): s.ids.add(a["id"])
+        for k in ("href", "src"):
+            if a.get(k): s.refs.append((tag, a[k]))
+        if a.get("srcset"):
+            for part in a["srcset"].split(","):
+                s.refs.append((tag, part.strip().split(" ")[0]))
+        if tag == "h1": s.h1 += 1
+        if tag == "title": s._t = True
+        if tag == "meta" and a.get("name"): s.meta[a["name"]] = a.get("content", "")
+        if tag == "link" and a.get("rel") == "canonical": s.canon = a.get("href")
+        if tag == "img": s.imgs.append(a)
+    def handle_endtag(s, tag):
+        if tag == "title": s._t = False
+    def handle_data(s, d):
+        if s._t: s.title += d
+
+pages = sorted(glob.glob("*.html"))
+for page in pages:
+    t = open(page, encoding="utf-8").read()
+    redirect_stub = 'http-equiv="refresh" content="0' in t
+    p = P(); p.feed(t)
+    # JSON-LD validity
+    for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', t, re.S):
+        try: json.loads(m.group(1))
+        except json.JSONDecodeError as e: err(f"{page}: invalid JSON-LD ({e})")
+    if t.count("<script") != t.count("</script>"): err(f"{page}: unbalanced <script> tags")
+    # banned strings
+    for s, why in BANNED.items():
+        if s in t: err(f"{page}: contains '{s}' - {why}")
+    if redirect_stub: continue
+    # SEO basics
+    if page not in ("404.html",):
+        if p.h1 != 1: err(f"{page}: expected 1 <h1>, found {p.h1}")
+        if not p.title.strip(): err(f"{page}: missing <title>")
+        if not p.meta.get("description"): err(f"{page}: missing meta description")
+        if not p.canon: err(f"{page}: missing canonical")
+        elif page != "index.html" and not p.canon.endswith("/" + page): err(f"{page}: canonical {p.canon} does not match file")
+    if "main-content" not in p.ids: err(f"{page}: missing #main-content (skip-link target)")
+    # images
+    for a in p.imgs:
+        src = a.get("src", "")
+        if src.startswith("images/") and not (a.get("width") and a.get("height")): err(f"{page}: <img {src}> missing width/height")
+        if "alt" not in a: err(f"{page}: <img {src}> missing alt")
+    # internal references (case-sensitive like GitHub Pages)
+    for tag, ref in p.refs:
+        if re.match(r"^(https?:|mailto:|tel:|sms:|#|data:|javascript:)", ref) or not ref: continue
+        path = urllib.parse.unquote(ref.split("#")[0].split("?")[0])
+        if path in ("/", ""): continue
+        fs = path.lstrip("/")
+        if not os.path.exists(fs):
+            err(f"{page}: broken reference {ref}")
+        else:
+            d, base = os.path.split(fs)
+            if base not in os.listdir(d or "."): err(f"{page}: case mismatch {ref}")
+
+# sitemap entries exist
+sm = open("sitemap.xml", encoding="utf-8").read()
+for loc in re.findall(r"<loc>https://futureproofantenna\.com\.au/([^<]*)</loc>", sm):
+    if loc and not os.path.exists(loc): err(f"sitemap: {loc} does not exist")
+
+# shared blocks in sync with _partials
+r = subprocess.run([sys.executable, os.path.join("_tools", "build.py"), "--check"], capture_output=True, text=True)
+if r.returncode: err("build.py --check: " + r.stdout.strip())
+
+# image metadata (privacy) - optional
+try:
+    from PIL import Image
+    for f in glob.glob("images/*"):
+        if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
+            im = Image.open(f)
+            if len(im.getexif()) or im.info.get("exif"): err(f"{f}: contains EXIF metadata (run _tools/images.py)")
+except ImportError:
+    warn("Pillow not installed - image metadata check skipped")
+
+for w in warnings: print("WARN ", w)
+for e in errors: print("ERROR", e)
+print(f"{len(pages)} pages checked: {len(errors)} error(s), {len(warnings)} warning(s)")
+sys.exit(1 if errors else 0)

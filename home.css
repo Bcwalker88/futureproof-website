@@ -30,6 +30,7 @@ body.home-page header {
   position: absolute;
   inset: 0;
   background: url('images/tv-antenna-installation-butler-wa.jpeg') center 28% / cover no-repeat;
+  background-image: image-set(url('images/tv-antenna-installation-butler-wa.webp') type('image/webp'), url('images/tv-antenna-installation-butler-wa.jpeg') type('image/jpeg'));
   opacity: 0.3;
   transform: scale(1.03);
   pointer-events: none;

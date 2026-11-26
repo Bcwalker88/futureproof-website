@@ -70,6 +70,7 @@ body.nbn-page header {
 	position: absolute;
 	inset: 0;
 	background: url('images/NBN-butler-rapair-1.jpg') center center / cover no-repeat;
+	background-image: image-set(url('images/NBN-butler-rapair-1.webp') type('image/webp'), url('images/NBN-butler-rapair-1.jpg') type('image/jpeg'));
 	opacity: 0.22;
 	transform: scale(1.04);
 }
