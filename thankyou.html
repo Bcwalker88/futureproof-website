@@ -17,7 +17,6 @@
   <meta property="og:url" content="https://futureproofantenna.com.au/thankyou.html">
   <meta property="og:image" content="https://futureproofantenna.com.au/images/future-proof-logo.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta http-equiv="refresh" content="6;url=/">
 
   <script type="application/ld+json">
   {
@@ -173,7 +172,6 @@
     <p style="margin-top:20px; font-size:1rem; color:#666;">
       ⭐ 5-Star Rated Local Business • Fast Response Times • Perth Northern Suburbs
     </p>
-    <p class="countdown-note">You’ll be sent back to the home page automatically in <span id="redirect-countdown">6</span> seconds.</p>
     <a href="/" class="button">Back to Home</a>
   </main>
 
@@ -210,24 +208,7 @@
   </footer>
   <!-- fp:footer:end -->
 
-  <script>
-    (function () {
-      const countdown = document.getElementById('redirect-countdown');
-      let secondsRemaining = 6;
-
-      if (!countdown) return;
-
-      const timer = window.setInterval(() => {
-        secondsRemaining -= 1;
-        countdown.textContent = String(Math.max(secondsRemaining, 0));
-
-        if (secondsRemaining <= 0) {
-          window.clearInterval(timer);
-          window.location.href = '/';
-        }
-      }, 1000);
-    }());
-  </script>
+  <script src="script.js" defer></script>
 
 </body>
 

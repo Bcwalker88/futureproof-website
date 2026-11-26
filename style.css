@@ -1136,3 +1136,15 @@ footer.site-footer {
 @media (max-width: 860px) {
   .site-footer .footer-inner { grid-template-columns: 1fr; gap: 22px; }
 }
+
+/* Regression round 1 fixes */
+/* Dropdown button must stay white on the dark header (thankyou.html body colour is dark) */
+.main-nav .dropbtn:not(:hover):not(:focus-visible) { color: #ffffff; }
+/* With JS running, the Services menu is a disclosure controlled by .open (Escape/outside click close it);
+   without JS the hover/focus-within fallback above still works. */
+body.js-ready .main-nav .dropdown:not(.open):focus-within .dropdown-content { display: none; }
+
+/* Consent checkbox sat centred on its own line: "#quote-form input {width:100%}" (ID specificity)
+   overrode the page rules. Keep checkbox and label side by side. */
+#quote-form .consent-row { display: flex; align-items: flex-start; gap: 10px; text-align: left; }
+#quote-form .consent-row input[type="checkbox"] { width: 18px; height: 18px; flex: 0 0 18px; margin: 3px 0 0; padding: 0; }

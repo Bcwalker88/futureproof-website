@@ -85,7 +85,7 @@ LAYOUT_JS = r"""() => {
  if (vis(nav) && logo) { const L=r(logo); nav.querySelectorAll(':scope > ul > li').forEach(li=>{ const b=li.getBoundingClientRect(); if(b.left < L.right && b.right > L.left && b.top < L.bottom && b.bottom > L.top) overlap.push(li.textContent.trim().slice(0,20)); }); }
  const offenders = [];
  if (se.scrollWidth > vw + 1) document.querySelectorAll('body *').forEach(el=>{ const b=el.getBoundingClientRect(); if(b.right > vw + 1 && getComputedStyle(el).position!=='fixed' && offenders.length<6) offenders.push(el.tagName.toLowerCase()+(el.className&&typeof el.className==='string'?'.'+el.className.split(' ')[0]:'')+' r='+Math.round(b.right)); });
- const imgs=[...document.images];
+ const imgs=[...document.images].filter(i=>i.getAttribute('src'));  // ignore empty lightbox placeholders
  return { scrollW: se.scrollWidth, vw, hOverflow: se.scrollWidth > vw + 1, offenders,
    desktopNav: vis(nav), hamburger: vis(tog), navOverlapLogo: overlap,
    h1: document.querySelectorAll('h1').length, skipLink: !!document.querySelector('a.skip-link[href^="#"]'),

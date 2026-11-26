@@ -71,6 +71,9 @@ for page in pages:
         if not p.canon: err(f"{page}: missing canonical")
         elif page != "index.html" and not p.canon.endswith("/" + page): err(f"{page}: canonical {p.canon} does not match file")
     if "main-content" not in p.ids: err(f"{page}: missing #main-content (skip-link target)")
+    if "<!-- fp:header:start" in t and 'src="script.js"' not in t: err(f"{page}: shared header needs script.js (menu button)")
+    if 'http-equiv="refresh"' in t: err(f"{page}: timed meta refresh (WCAG 2.2.1) - only allowed in instant redirect stubs")
+    if 'role="listitem"' in t: err(f"{page}: role=listitem (not allowed on article; use role=group containers)")
     # images
     for a in p.imgs:
         src = a.get("src", "")
