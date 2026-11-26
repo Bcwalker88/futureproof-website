@@ -71,6 +71,11 @@ for page in pages:
         except json.JSONDecodeError as e: err(f"{page}: invalid JSON-LD ({e})")
     if t.count("<script") != t.count("</script>"): err(f"{page}: unbalanced <script> tags")
     # banned strings
+    vis = re.sub(r"<!--.*?-->", "", t, flags=re.S)
+    for m in re.finditer(r"\blicen[cs](?:ed|ing)\b(?! electrician)", vis, re.I):
+        err(f"{page}: \"{m.group(0)}\" - cabling is ACMA-registered, not licensed (owner decision 2026-11-26)")
+    for m in re.finditer(r"file renamed|\btemp\d*\.html|lorem ipsum|\bTODO\b|\bFIXME\b|YOUR-[A-Z]", t, re.I):
+        err(f"{page}: development text \"{m.group(0)}\"")
     for s, why in BANNED.items():
         if s in t: err(f"{page}: contains '{s}' - {why}")
     if redirect_stub: continue
