@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://futureproofantenna.com.au/sitemap.xml
