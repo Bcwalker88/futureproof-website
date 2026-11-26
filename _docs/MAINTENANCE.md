@@ -60,3 +60,9 @@ list if the business facts genuinely change.
 * Copies to the NAS (`Future Proof Cabling Backups/server-snapshots/`) once `~/.config/futureproof-backup/nas.cred`
   exists. Never deletes anything on the NAS.
 * Restore: `git clone <snapshot>/repo.bundle restored && tar -xzf <snapshot>/worktree.tar.gz`.
+
+## Visual preview in VS Code (Home AI copy)
+Open `Desktop\Future Proof Website (Home AI).code-workspace` on the Windows PC (Remote-SSH host
+`futureproof-homeai`). Click **Go Live** in the status bar, then open `http://localhost:5500` (port forwarded
+automatically; see the PORTS panel). The old NAS folder is archived; its Live Server shows a warning page.
+Live Server does not imitate GitHub Pages exactly (no 404.html or extensionless URLs); `_tools/regress.py` does.

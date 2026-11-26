@@ -21,7 +21,11 @@ GitHub Pages rebuilds the site from `main` automatically, usually within 1–2 m
 A fresh snapshot is taken again in step 3 below.
 
 ## One-time: give the server permission to push (least privilege)
-The Home AI server has no GitHub credentials. Recommended: a **deploy key** (works for this repository only).
+**Server side done 2026-11-26:** key `~/.ssh/id_ed25519_github_fp` generated, `github-fp` SSH host added,
+github.com host key verified against GitHub's published fingerprint, push URL of `origin` set to
+`git@github-fp:Bcwalker88/futureproof-website.git` (fetch stays HTTPS). **Remaining: add the public key in
+GitHub** (Settings → Deploy keys → Add deploy key, tick *Allow write access*) and run `ssh -T git@github-fp`.
+For reference, the commands used were:
 ```bash
 ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_github_fp -N "" -C "home-ai futureproof-website deploy"
 cat ~/.ssh/id_ed25519_github_fp.pub
