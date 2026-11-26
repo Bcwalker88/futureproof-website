@@ -228,9 +228,15 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       try {
+        const payload = new FormData(quoteForm);
+        // Controlled test mode (?fp_test=1, see analytics.js): label the enquiry email clearly as a test.
+        if (window.FPTracking && window.FPTracking.isTest && window.FPTracking.isTest()) {
+          payload.append("_subject", "TEST enquiry - please ignore (website form test)");
+          payload.append("Test submission", "YES - website form test, please ignore");
+        }
         const response = await fetch(quoteForm.action, {
           method: "POST",
-          body: new FormData(quoteForm),
+          body: payload,
           headers: { Accept: "application/json" }
         });
 

@@ -23,12 +23,32 @@
     LEAD_MAX_AGE_MS: 30 * 60 * 1000
   };
 
-  function track() {
-    if (typeof window.gtag === 'function') window.gtag.apply(window, arguments);
-  }
-
   function store(kind) {
     try { return window[kind]; } catch (e) { return null; }
+  }
+
+  // Controlled test mode: open any page with ?fp_test=1 (persists for this tab). GA4 events are sent with
+  // debug_mode (visible in GA4 DebugView), the Google Ads conversion is NOT sent, and script.js labels the
+  // enquiry email as a test. Use ?fp_test=0 to switch it off.
+  var TEST = (function () {
+    var ss = store('sessionStorage');
+    var m = /[?&]fp_test=([01])/.exec(window.location.search);
+    try {
+      if (m && ss) { if (m[1] === '1') ss.setItem('fp_test', '1'); else ss.removeItem('fp_test'); }
+      return !!(ss && ss.getItem('fp_test') === '1');
+    } catch (e) { return !!(m && m[1] === '1'); }
+  })();
+
+  function track() {
+    if (typeof window.gtag !== 'function') return;
+    var args = Array.prototype.slice.call(arguments);
+    if (TEST && args[0] === 'event') {
+      if (args[1] === 'conversion') return;  // never count test submissions/clicks as Ads conversions
+      args[2] = args[2] || {};
+      args[2].debug_mode = true;
+      args[2].fp_test = true;
+    }
+    window.gtag.apply(window, args);
   }
 
   // 1) Completed-call measurement via Google forwarding numbers (off until a label is configured).
@@ -67,6 +87,7 @@
 
   // Called by script.js after Formspree confirms the submission, right before redirecting.
   window.FPTracking = {
+    isTest: function () { return TEST; },
     markLeadPending: function (form) {
       var ss = store('sessionStorage');
       if (!ss) return;

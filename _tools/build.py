@@ -193,8 +193,8 @@ def fix_ld(obj, page, page_image):
             return dict(PROVIDER_REF)
         if typ == "Service" and suburb_of(page):
             o["areaServed"] = {"@type": "Place", "name": SUBURBS[suburb_of(page)[1]][0] + ", WA"}
-        if "offers" in o:
-            off = o["offers"]
+        if "offers" in o or (typ == "Service" and section_of(page) in SERVICE_MIN_PRICE):
+            off = o.get("offers")
             sec = section_of(page)
             if sec in SERVICE_MIN_PRICE:
                 o["offers"] = {"@type": "Offer", "priceCurrency": "AUD",
