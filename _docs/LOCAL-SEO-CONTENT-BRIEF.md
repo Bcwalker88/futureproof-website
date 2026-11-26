@@ -17,7 +17,5 @@ For each suburb page, please supply what you genuinely have (bullet points are f
 Also needed:
 
 1. **Google Business Profile URL** → set `GBP_URL` in `_tools/build.py` (adds review link + schema `sameAs`).
-2. Confirm the existing testimonials are genuine Google reviews (e.g. the "Joondalup business owner — Google Review"
-   quote on the antenna pages talks about office data cabling) and the numeric claims still on service pages
-   (pass-rates, "level-on-first-fit" percentages, etc.).
+2. Testimonials and unverifiable statistics were removed on 2026-11-26 (they were templated across suburbs). Add back only genuine Google reviews, quoted exactly with the reviewer first name, once GBP_URL is set.
 3. Business hours (if you want them in the business schema).

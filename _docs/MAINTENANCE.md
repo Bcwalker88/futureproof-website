@@ -17,6 +17,14 @@ The UGREEN NAS keeps backups only (see *Backups*).
 | Turn on completed-call tracking | Create a *Calls from a website* conversion in Google Ads, paste its label into `CALL_CONVERSION` in `analytics.js`. |
 | Add a new page | Copy a similar page, change title/description/canonical/H1/content, add it to `sitemap.xml`, run `python3 _tools/build.py`. |
 
+## Blog guides
+
+Articles are plain pages named `blog-*.html` (copy one as a template, update title/description/canonical/BlogPosting schema and `sitemap.xml`, run `build.py`). Use only genuine photos and general guidance - no unverified results or testimonials. Update `datePublished` when an article goes live.
+
+## Testing tracking / the form
+
+Add `?fp_test=1` to any URL: GA4 events go to DebugView, no Google Ads conversion is sent and enquiry emails are labelled TEST. `?fp_test=0` switches it off. See `_docs/LIVE-FORM-TEST-PLAN.md`.
+
 ## Before every commit / deploy
 
 ```bash
