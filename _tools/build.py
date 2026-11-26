@@ -39,10 +39,50 @@ BUSINESS = {
 }
 PROVIDER_REF = {"@type": "LocalBusiness", "@id": BUSINESS["@id"], "name": BUSINESS["name"], "telephone": BUSINESS["telephone"]}
 # Confirmed starting prices that may appear in structured data (owner-confirmed 2026-11-26).
-SERVICE_MIN_PRICE = {"antenna": 299}
+SERVICE_MIN_PRICE = {"antenna": 299, "starlink": 399}
+
+# Suburb landing pages: service prefix -> (display name, parent page); suburb -> nearby served suburbs
+# (only suburbs already listed in BUSINESS["areaServed"]).
+SUBURB_SERVICES = {
+    "antenna-installation": ("TV antenna installation", "antenna.html", "Antenna"),
+    "starlink-installation": ("Starlink installation", "starlink.html", "Starlink"),
+    "wifi-installation": ("Wi-Fi installation", "homewifi.html", "Wi-Fi"),
+    "nbn-relocation": ("NBN relocation", "nbn.html", "NBN"),
+    "data-cabling": ("Data cabling", "datait.html", "Data cabling"),
+    "tv-wall-mounting": ("TV wall mounting", "tvmount.html", "TV mounting"),
+}
+SUBURBS = {
+    "butler": ("Butler", "Alkimos, Jindalee, Ridgewood, Clarkson and Quinns Rocks"),
+    "joondalup": ("Joondalup", "Wanneroo and the surrounding suburbs across Perth’s north"),
+    "yanchep": ("Yanchep", "Two Rocks, Eglinton and Alkimos"),
+}
+
+
+def suburb_of(page):
+    m = re.match(r"^(%s)-(%s)\.html$" % ("|".join(SUBURB_SERVICES), "|".join(SUBURBS)), page)
+    return (m.group(1), m.group(2)) if m else None
+
+
+def area_links(page):
+    svc, sub = suburb_of(page)
+    name, parent, _ = SUBURB_SERVICES[svc]
+    town, nearby = SUBURBS[sub]
+    others = [s for s in SUBURBS if s != sub]
+    lower = name if name[:2].isupper() else name[0].lower() + name[1:]  # keep "TV ..." capitalised
+    items = [f'<li><a href="{parent}">{name} across Perth’s northern suburbs</a></li>']
+    items += [f'<li><a href="{svc}-{o}.html">{name} in {SUBURBS[o][0]}</a></li>' for o in others]
+    more = " · ".join(f'<a href="{s}-{sub}.html">{SUBURB_SERVICES[s][2]}</a>' for s in SUBURB_SERVICES if s != svc)
+    return (f'<section class="area-links" aria-labelledby="area-links-heading">\n'
+            f'      <div class="section-inner">\n'
+            f'        <h2 id="area-links-heading">{name} in {town} and nearby suburbs</h2>\n'
+            f'        <p>Based in Alkimos, we provide {lower} in {town} and nearby {nearby}. '
+            f'Same-day and next-day appointments may be available, subject to technician availability and location.</p>\n'
+            f'        <ul class="area-links-list">\n          ' + "\n          ".join(items) + "\n        </ul>\n"
+            f'        <p class="area-links-more">Other services in {town}: {more}</p>\n'
+            f'      </div>\n    </section>')
 
 # Which nav item is "current" for each page (exact page -> aria-current="page", section -> "true").
-SECTION = {"index.html": "home", "about.html": "about", "blog.html": "blog", "quote.html": "quote",
+SECTION = {"index.html": "home", "about.html": "about", "blog.html": "blog", "blog": "blog", "quote.html": "quote",
            "antenna": "antenna", "starlink": "starlink", "homewifi": "homewifi", "wifi-installation": "homewifi",
            "nbn": "nbn", "datait": "datait", "data-cabling": "datait", "tvmount": "tvmount", "tv-wall-mounting": "tvmount"}
 SECTION_HOME = {"home": "index.html", "about": "about.html", "blog": "blog.html", "quote": "quote.html",
@@ -64,7 +104,8 @@ def partial(name): return read(os.path.join(ROOT, "_partials", name + ".html")).
 
 
 def block(name, body):
-    return (f"<!-- fp:{name}:start (generated from _partials/{name}.html by _tools/build.py - edit the partial, not this block) -->\n"
+    src = f"_partials/{name}.html" if os.path.exists(os.path.join(ROOT, "_partials", name + ".html")) else "area_links() in _tools/build.py"
+    return (f"<!-- fp:{name}:start (generated from {src} by _tools/build.py - edit the source, not this block) -->\n"
             f"  {body}\n  <!-- fp:{name}:end -->")
 
 
@@ -149,6 +190,8 @@ def fix_ld(obj, page, page_image):
                 if o.get("description"): biz["description"] = o["description"]
                 return biz
             return dict(PROVIDER_REF)
+        if typ == "Service" and suburb_of(page):
+            o["areaServed"] = {"@type": "Place", "name": SUBURBS[suburb_of(page)[1]][0] + ", WA"}
         if "offers" in o:
             off = o["offers"]
             sec = section_of(page)
@@ -194,6 +237,22 @@ def process_ld(t, page):
     return re.sub(r"\n\s*<!-- FAQ Schema[^>]*-->\s*\n(\s*\n)", "\n\n", t)  # tidy orphaned comment if block removed
 
 
+def fix_heading_levels(t):
+    """Stack-based outline normalisation over the page body (outside <script>/<style>)."""
+    start = t.find("<body")
+    head, body = t[:start], t[start:]
+    stack = []
+    def rep(m):
+        if m.group(0).startswith(("<script", "<style")): return m.group(0)
+        lvl = int(m.group(1)); attrs = re.sub(r'\saria-level="\d"', "", m.group(2) or "")
+        while stack and stack[-1] >= lvl: stack.pop()
+        eff = len(stack) + 1
+        stack.append(lvl)
+        return f"<h{lvl}{attrs}" + (f' aria-level="{eff}"' if eff != lvl else "") + ">"
+    body = re.sub(r"<(?:script|style)\b.*?</(?:script|style)>|<h([1-6])(\s[^>]*)?>", rep, body, flags=re.S)
+    return head + body
+
+
 # ---------- page transform ----------
 def build_page(page, t):
     sec = section_of(page)
@@ -231,7 +290,15 @@ def build_page(page, t):
     t = process_ld(t, page)
     # 8. Content photos -> <picture> + intrinsic size
     t = re.sub(r'<img\b[^>]*\bsrc="images/[^"]+"[^>]*>', lambda m: m.group(0) if 'class="logo"' in m.group(0) else picture_for(m), t)
-    # 9. Thank-you page marks itself so analytics.js only counts genuine submissions there
+    # 9. Suburb pages: genuine nearby-area + sibling-page links (generated, kept consistent)
+    if suburb_of(page):
+        t = put_block(t, "areas", area_links(page),
+                      insert_before=re.search(r'\n(\s*)<section class="[a-z-]*cta"', t) and
+                      re.search(r'<section class="[a-z-]*cta"[^>]*>', t).group(0))
+    # 10. Heading outline: where a heading skips levels (e.g. h1 -> h3), expose the correct level with
+    #     aria-level so assistive tech gets a proper outline; tag/CSS (and so appearance) unchanged.
+    t = fix_heading_levels(t)
+    # 11. Thank-you page marks itself so analytics.js only counts genuine submissions there
     if page == "thankyou.html" and "data-lead-confirmation" not in t:
         t = t.replace("<body>", '<body data-lead-confirmation>', 1)
     return t

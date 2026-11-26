@@ -26,6 +26,17 @@ BANNED = {
     "12 hrs": "use approved same/next-day wording",
     "aggregateRating": "no unverified rating markup",
     "font-awesome": "Font Awesome removed (inline SVG icon)",
+    # Unverifiable statistics / testimonials / hidden text removed 2026-11-26 (owner request)
+    "1,200+": "unverified statistic", "320+": "unverified statistic", "700+": "unverified statistic",
+    "420+": "unverified statistic", "280+": "unverified statistic", "300+ Wi-Fi": "unverified statistic",
+    "TV mounts completed": "unverified statistic", "since 2018": "unverified claim",
+    "100% satisfaction": "unverified claim", "3.7x": "unverified claim", "Same Day Resolved": "unverified claim",
+    "Mbps in every room": "unverified performance claim", "Performance snapshots": "templated case studies",
+    "Real numbers from last week": "templated case studies", "Google Review": "unverifiable testimonial",
+    "&ldquo;": "testimonial quotes removed (add only genuine, linkable Google reviews)",
+    'class="sr-only" aria-hidden="true"': "hidden keyword text (Google spam policy)",
+    "$499": "standard Starlink install is from $399 (owner-confirmed)",
+    "$499 flat": "standard Starlink install is from $399",
 }
 
 class P(HTMLParser):
@@ -74,6 +85,13 @@ for page in pages:
     if "<!-- fp:header:start" in t and 'src="script.js"' not in t: err(f"{page}: shared header needs script.js (menu button)")
     if 'http-equiv="refresh"' in t: err(f"{page}: timed meta refresh (WCAG 2.2.1) - only allowed in instant redirect stubs")
     if 'role="listitem"' in t: err(f"{page}: role=listitem (not allowed on article; use role=group containers)")
+    # heading outline must not skip levels (aria-level overrides the tag level)
+    prev = 0
+    for m in re.finditer(r"<h([1-6])(\s[^>]*)?>", re.sub(r"<(script|style)\b.*?</\1>", "", t.split("<body", 1)[-1], flags=re.S)):
+        lv = re.search(r'aria-level="(\d)"', m.group(2) or "")
+        lvl = int(lv.group(1)) if lv else int(m.group(1))
+        if prev and lvl > prev + 1: err(f"{page}: heading level jumps h{prev} -> h{lvl}")
+        prev = lvl
     # images
     for a in p.imgs:
         src = a.get("src", "")
