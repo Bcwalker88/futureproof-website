@@ -1,7 +1,7 @@
 body.datait-page {
   background: radial-gradient(circle at 16% 20%, #141f41, #050814 70%);
   color: var(--brand-white);
-  animation: dataitPageFade 0.7s ease both;
+  /* No whole-page fade-in: it hid the page for 0.7s on every load (other service pages show immediately) */
 }
 
 body.datait-page header {
@@ -12,15 +12,6 @@ body.datait-page header {
   width: 100%;
   z-index: 70;
   backdrop-filter: blur(16px);
-}
-
-@keyframes dataitPageFade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
 }
 
 .datait-page main {

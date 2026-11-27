@@ -36,6 +36,11 @@ body.tvmount-page header {
   animation: tmFade 0.5s ease both;
 }
 
+/* The hero is the first thing seen: show it immediately (the 0.5s fade made it feel ~0.5s slower than other pages) */
+.tvmount-page .tvmount-hero[data-reveal] {
+  animation: none;
+}
+
 body.tvmount-page.js-ready [data-reveal],
 body.tvmount-page.js-ready [data-reveal].is-visible {
   opacity: 1;
