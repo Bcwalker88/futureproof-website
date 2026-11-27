@@ -1,7 +1,7 @@
 body.about-page {
   background: radial-gradient(circle at 12% 18%, #15224a, #050814 68%);
   color: var(--brand-white);
-  animation: aboutPageFade 0.7s ease both;
+  /* No whole-page fade-in: it hid the page for 0.7s on every load (other pages show immediately) */
 }
 
 body.about-page header {
@@ -12,16 +12,6 @@ body.about-page header {
   width: 100%;
   z-index: 70;
   backdrop-filter: blur(16px);
-}
-
-@keyframes aboutPageFade {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
 }
 
 .about-page main {
