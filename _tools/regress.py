@@ -86,11 +86,24 @@ LAYOUT_JS = r"""() => {
  const offenders = [];
  if (se.scrollWidth > vw + 1) document.querySelectorAll('body *').forEach(el=>{ const b=el.getBoundingClientRect(); if(b.right > vw + 1 && getComputedStyle(el).position!=='fixed' && offenders.length<6) offenders.push(el.tagName.toLowerCase()+(el.className&&typeof el.className==='string'?'.'+el.className.split(' ')[0]:'')+' r='+Math.round(b.right)); });
  const imgs=[...document.images].filter(i=>i.getAttribute('src'));  // ignore empty lightbox placeholders
+ // Visible text that looks like HTML/JS/CSS/template code (same rule as _tools/check.py), plus any rendered
+ // element or text placed after the footer.
+ const CODE = /<\/?[a-zA-Z][a-zA-Z0-9-]*(\s[^<>]*)?\/?>|<!--|-->|<\?php|\{\{|\}\}|\[object Object\]|\bfunction\s*\(|=>\s*[{(]|\b(?:const|let|var)\s+[A-Za-z_$][\w$]*\s*=|\b(?:document|window)\.[A-Za-z]|addEventListener|@media\b|@import\b|[.#]?[a-z][\w-]*\s*\{\s*[a-z-]+\s*:[^}]*;|\bundefined\b|\bNaN\b/;
+ const visibleCode = [];
+ const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+ while (tw.nextNode()) { const n = tw.currentNode, t = n.textContent.replace(/\s+/g,' ').trim(), el = n.parentElement;
+   if (!t || !el || el.closest('script,style,noscript,template')) continue;
+   const m = t.match(CODE); if (m && vis(el)) visibleCode.push(el.tagName.toLowerCase() + ': ' + JSON.stringify(m[0]) + ' in ' + JSON.stringify(t.slice(0,90))); }
+ const foot = document.querySelector('footer'); const afterFooter = [];
+ for (let e = foot && foot.nextSibling; e; e = e.nextSibling) {
+   if (e.nodeType === 3 && e.textContent.trim()) afterFooter.push('text: ' + e.textContent.trim().slice(0,80));
+   else if (e.nodeType === 1 && !['SCRIPT','STYLE','NOSCRIPT','TEMPLATE','LINK'].includes(e.tagName) && vis(e)) afterFooter.push('<' + e.tagName.toLowerCase() + '> ' + e.textContent.trim().slice(0,60)); }
  return { scrollW: se.scrollWidth, vw, hOverflow: se.scrollWidth > vw + 1, offenders,
    desktopNav: vis(nav), hamburger: vis(tog), navOverlapLogo: overlap,
    h1: document.querySelectorAll('h1').length, skipLink: !!document.querySelector('a.skip-link[href^="#"]'),
    imgsNoDims: imgs.filter(i=>!(i.getAttribute('width')&&i.getAttribute('height'))).length, imgs: imgs.length,
    brokenImgs: imgs.filter(i=>i.complete && i.naturalWidth===0 && i.loading!=='lazy').map(i=>i.getAttribute('src')),
+   visibleCode, afterFooter,
    lcp: Math.round(window.__lcp), cls: Math.round(window.__cls*1000)/1000 };
 }"""
 
@@ -242,6 +255,29 @@ with sync_playwright() as p:
         F["desktop_services_menu_quote_page"] = r; ctx.close()
     safe("desktop_services_menu_quote_page", dropdown_flow)
 
+    def hover_then_click():  # mouse users: hover Services, then click each service (regression 2026-11-26)
+        out = {}
+        for w in (1920, 1366, 1280):
+            ctx = new_ctx(w, 900); page = ctx.new_page()
+            for start in ("index.html", "antenna.html", "tvmount.html"):
+                page.goto(BASE + start, wait_until="load")
+                n = page.locator(".main-nav .dropdown-content a").count()
+                for i in range(n):
+                    page.goto(BASE + start, wait_until="load"); page.mouse.move(5, 700)
+                    page.hover(".main-nav .dropbtn")
+                    a = page.locator(".main-nav .dropdown-content a").nth(i); href = a.get_attribute("href")
+                    bx = a.bounding_box(); page.mouse.move(bx["x"] + 15, bx["y"] + bx["height"] / 2, steps=4)
+                    try:
+                        with page.expect_navigation(timeout=4000): page.mouse.down(); page.mouse.up()
+                        ok = page.url.split("?")[0].endswith("/" + href)
+                    except Exception: ok = False
+                    if not ok: out.setdefault("failed", []).append(f"{w}px {start} -> {href}")
+                    out["clicks"] = out.get("clicks", 0) + 1
+            ctx.close()
+        out["ok"] = not out.get("failed")
+        F["desktop_hover_then_click_services"] = out
+    safe("desktop_hover_then_click_services", hover_then_click)
+
     def legacy():
         lg = {}
         for u in ("Quote.html", "DataIT.html", "HomeWifi.html", "wifi.html", "Antenna.html", "no-such-page.html", "old/deep/page.html"):
@@ -257,4 +293,18 @@ with sync_playwright() as p:
 
 json.dump(res, open(os.path.join(OUT, "results.json"), "w"), indent=1)
 srv.shutdown()
+
+# Hard failures: visible code/markup on any page or viewport, or broken hover-then-click navigation.
+fails = []
+for pg, R in res["pages"].items():
+    for vname, L in R.items():
+        if isinstance(L, dict):
+            fails += [f"{pg} [{vname}] visible code: {x}" for x in L.get("visibleCode", [])]
+            fails += [f"{pg} [{vname}] content after footer: {x}" for x in L.get("afterFooter", [])]
+hc = res["flows"].get("desktop_hover_then_click_services", {})
+if not hc.get("ok"): fails.append(f"desktop hover-then-click: {hc}")
+print(f"visible-code check: {'FAIL' if any('visible code' in f or 'after footer' in f for f in fails) else 'pass'}"
+      f" | hover-then-click: {'pass' if hc.get('ok') else 'FAIL'} ({hc.get('clicks', 0)} clicks)")
+for f in fails: print("FAIL", f)
 print("done ->", OUT)
+sys.exit(1 if fails else 0)

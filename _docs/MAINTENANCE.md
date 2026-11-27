@@ -35,7 +35,13 @@ python3 _tools/build.py            # sync shared blocks
 ```
 
 `check.py` blocks superseded claims (old prices, 3-year warranty, 1,800+ jobs, rating markup) – update its `BANNED`
-list if the business facts genuinely change.
+list if the business facts genuinely change. It also fails if any visible text looks like code (escaped HTML, JS,
+CSS, `{{template}}` placeholders), if anything follows `</body>`/`</html>`, or if tags are left open (markup that
+could show up as text on the page).
+
+`regress.py` (browser) repeats that visible-code check on every page at every viewport (including the footer and
+anything after it) and runs the desktop **hover-then-click** test on the Services menu. It exits non-zero and prints
+`FAIL …` lines if either breaks.
 
 ## Tracking reference
 

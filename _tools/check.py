@@ -60,6 +60,47 @@ class P(HTMLParser):
     def handle_data(s, d):
         if s._t: s.title += d
 
+# ---------- visible code / markup leaks ----------
+# Text a visitor can see must never look like HTML, JS, CSS or template code (e.g. escaped markup shown as
+# text, a <script> with a broken opening tag, CSS pasted outside <style>, text after </html>).
+CODE_IN_TEXT = re.compile(
+    r"</?[a-zA-Z][a-zA-Z0-9-]*(\s[^<>]*)?/?>|<!--|-->|<\?php|\{\{|\}\}|\[object Object\]"
+    r"|\bfunction\s*\(|=>\s*[{(]|\b(?:const|let|var)\s+[A-Za-z_$][\w$]*\s*=|\b(?:document|window)\.[A-Za-z]"
+    r"|addEventListener|@media\b|@import\b|[.#]?[a-z][\w-]*\s*\{\s*[a-z-]+\s*:[^}]*;|\bundefined\b|\bNaN\b")
+VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+IMPLIED_CLOSE = {"p", "li", "dt", "dd", "option", "optgroup", "tr", "td", "th", "thead", "tbody", "tfoot", "colgroup",
+                 "caption", "rt", "rp", "html", "head", "body"}
+RAW = {"script", "style", "template", "noscript", "title", "textarea"}
+
+class Visible(HTMLParser):
+    """Collects text a browser would render, plus nesting problems that can make markup show as text."""
+    def __init__(s):
+        super().__init__(convert_charrefs=True); s.stack = []; s.issues = []; s.done = None
+    def handle_starttag(s, tag, a):
+        if s.done: s.issues.append(f"line {s.getpos()[0]}: <{tag}> after </{s.done}>")
+        if tag not in VOID: s.stack.append((tag, s.getpos()[0]))
+    def handle_endtag(s, tag):
+        if tag in ("body", "html"): s.done = s.done or tag
+        if tag in VOID: return
+        if not any(t == tag for t, _ in s.stack): s.issues.append(f"line {s.getpos()[0]}: stray </{tag}>"); return
+        while s.stack[-1][0] != tag:
+            t, ln = s.stack.pop()
+            if t not in IMPLIED_CLOSE: s.issues.append(f"line {ln}: <{t}> not closed before </{tag}> (line {s.getpos()[0]})")
+        s.stack.pop()
+    def handle_data(s, d):
+        txt = " ".join(d.split())
+        if not txt or any(t in RAW for t, _ in s.stack): return
+        if s.done: s.issues.append(f"line {s.getpos()[0]}: text after </{s.done}>: {txt[:70]!r}"); return
+        if not any(t == "body" for t, _ in s.stack): return  # e.g. whitespace/text in <head> is not rendered
+        m = CODE_IN_TEXT.search(txt)
+        if m: s.issues.append(f"line {s.getpos()[0]}: visible code-like text {m.group(0)!r} in {txt[:80]!r}")
+
+def visible_issues(src):
+    v = Visible(); v.feed(src); v.close()
+    left = [f"<{t}> (line {ln})" for t, ln in v.stack if t not in IMPLIED_CLOSE]
+    if left: v.issues.append("not closed at end of file: " + ", ".join(left))
+    return v.issues
+
 pages = sorted(glob.glob("*.html"))
 for page in pages:
     t = open(page, encoding="utf-8").read()
@@ -70,6 +111,7 @@ for page in pages:
         try: json.loads(m.group(1))
         except json.JSONDecodeError as e: err(f"{page}: invalid JSON-LD ({e})")
     if t.count("<script") != t.count("</script>"): err(f"{page}: unbalanced <script> tags")
+    for issue in visible_issues(t): err(f"{page}: {issue}")
     # banned strings
     vis = re.sub(r"<!--.*?-->", "", t, flags=re.S)
     for m in re.finditer(r"\blicen[cs](?:ed|ing)\b(?! electrician)", vis, re.I):
