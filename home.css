@@ -37,6 +37,14 @@ body.home-page header {
   z-index: 0;
 }
 
+/* Phones: the 720px-wide variant looks identical at 30% opacity (measured) and is half the bytes.
+   Keep in step with the media-scoped hero preloads in index.html. */
+@media (max-width: 600px) {
+  .home-page .hero::before {
+    background-image: image-set(url('images/tv-antenna-installation-butler-wa-960.webp') type('image/webp'), url('images/tv-antenna-installation-butler-wa.jpeg') type('image/jpeg'));
+  }
+}
+
 .home-page .hero-glow {
   position: absolute;
   inset: 0;

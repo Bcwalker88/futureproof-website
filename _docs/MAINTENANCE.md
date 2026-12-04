@@ -17,6 +17,17 @@ The UGREEN NAS keeps backups only (see *Backups*).
 | Turn on completed-call tracking | Create a *Calls from a website* conversion in Google Ads, paste its label into `CALL_CONVERSION` in `analytics.js`. |
 | Add a new page | Copy a similar page, change title/description/canonical/H1/content, add it to `sitemap.xml`, run `python3 _tools/build.py`. |
 
+## Performance notes (home page)
+
+* **Hero photo**: it is a CSS background (`home.css`, `.home-page .hero::before`), so `index.html` preloads it with
+  `fetchpriority="high"`: phones (≤600px) get `tv-antenna-installation-butler-wa-960.webp`, larger screens the full
+  `.webp`. If you change the hero photo, change **both** preload lines in `index.html` **and** both URLs in `home.css`,
+  otherwise the browser downloads two images.
+* **Font**: Space Grotesk is self-hosted in `fonts/` (`@font-face` + preload in the `index.html` head; licence
+  `fonts/OFL.txt`). Do not re-add the Google Fonts `<link>`: it was render-blocking and caused a layout shift.
+* **Google tag**: it is the main remaining cost on mobile (Total Blocking Time). See the GitHub Pages and Google tag
+  notes in the performance audit (Dec 2026) before changing how it loads; never delay it without checking analytics.
+
 ## Blog guides
 
 Articles are plain pages named `blog-*.html` (copy one as a template, update title/description/canonical/BlogPosting schema and `sitemap.xml`, run `build.py`). Use only genuine photos and general guidance - no unverified results or testimonials. Update `datePublished` when an article goes live.

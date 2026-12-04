@@ -68,6 +68,12 @@ body.js-ready [data-reveal].is-visible {
   filter: blur(0);
 }
 
+/* Hiding below-the-fold content on load is instant (it is off-screen, so nothing visible changes); only the
+   reveal animates. Avoids ~0.7s of off-screen blur/opacity animation work while the page is loading. */
+body.js-ready [data-reveal]:not(.is-visible) {
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   body.js-ready [data-reveal],
   body.js-ready [data-reveal].is-visible {

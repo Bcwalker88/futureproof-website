@@ -1,11 +1,41 @@
 document.addEventListener("DOMContentLoaded", () => {
   // === Reveal-on-scroll: content already on screen is shown immediately (no hidden hero / LCP delay) ===
+  // Positions come from an IntersectionObserver (the browser's own layout pass) rather than
+  // getBoundingClientRect(), which would force a synchronous full-page layout at DOMContentLoaded.
+  // Nothing is hidden until classified: on-screen content stays visible, off-screen content is hidden instantly.
   const revealTargets = document.querySelectorAll("[data-reveal]");
-  const viewportH = window.innerHeight || document.documentElement.clientHeight;
-  revealTargets.forEach((el) => {
-    if (el.getBoundingClientRect().top < viewportH) el.classList.add("is-visible");
-  });
-  document.body.classList.add("js-ready");
+  const revealOnScroll = (els) => {
+    if (!els.length) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    els.forEach((el) => observer.observe(el));
+  };
+  if ("IntersectionObserver" in window && revealTargets.length) {
+    const initial = new IntersectionObserver((entries) => {
+      initial.disconnect();
+      const pending = [];
+      const viewportH = window.innerHeight; // layout is already up to date inside this callback: no forced reflow
+      const scrollY = window.scrollY + document.body.scrollTop; // <body> is the scroller (html, body { height: 100% })
+      entries.forEach((entry) => {
+        // Shown immediately: anything in the first screen of the page, or on screen now (anchor links,
+        // restored scroll position). Everything else is revealed as it scrolls into view.
+        if (entry.intersectionRatio >= 0.2 || entry.boundingClientRect.top + scrollY < viewportH) entry.target.classList.add("is-visible");
+        else pending.push(entry.target);
+      });
+      document.body.classList.add("js-ready");
+      revealOnScroll(pending);
+    });
+    revealTargets.forEach((el) => initial.observe(el));
+  } else {
+    revealTargets.forEach((el) => el.classList.add("is-visible"));
+    document.body.classList.add("js-ready");
+  }
 
   // === Mobile / tablet menu ===
   const navToggle = document.querySelector(".nav-toggle");
@@ -272,26 +302,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
     });
-  }
-
-  // === Reveal on scroll (below-the-fold content) ===
-  if (revealTargets.length) {
-    const show = (el) => el.classList.add("is-visible");
-
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            show(entry.target);
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.2 });
-
-      revealTargets.forEach((el) => { if (!el.classList.contains("is-visible")) observer.observe(el); });
-    } else {
-      revealTargets.forEach(show);
-    }
   }
 
   // === Page fade overlay on scroll ===
