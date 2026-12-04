@@ -7,7 +7,8 @@
   python _tools/live_form_test.py --base https://futureproofantenna.com.au/ --confirm
 
 The page is opened with ?fp_test=1, so the email subject says "TEST enquiry - please ignore", GA4 events are
-flagged debug_mode (GA4 DebugView) and NO Google Ads conversion is sent. Test contact details are clearly fake.
+flagged debug_mode (GA4 DebugView); the Google Ads tag was removed (Dec 2026), and the check below also confirms
+no Ads conversion is sent. Test contact details are clearly fake.
 Requires: pip install playwright; a Chromium (default /usr/bin/chromium-browser, override with --chrome).
 """
 import argparse, json, sys, time

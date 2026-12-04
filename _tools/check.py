@@ -120,7 +120,10 @@ for page in pages:
         err(f"{page}: development text \"{m.group(0)}\"")
     for s, why in BANNED.items():
         if s in t: err(f"{page}: contains '{s}' - {why}")
+    # Tracking: GA4 must stay on every page; the Google Ads tag was removed (owner decision 2026-12-04, no paid campaigns)
+    if re.search(r"\bAW-\d{6,}|googleadservices\.com", vis): err(f"{page}: Google Ads tag/conversion found (removed Dec 2026)")
     if redirect_stub: continue
+    if "gtag('config', 'G-H5PS6H8108')" not in t: err(f"{page}: GA4 config (G-H5PS6H8108) missing")
     # SEO basics
     if page not in ("404.html",):
         if p.h1 != 1: err(f"{page}: expected 1 <h1>, found {p.h1}")
@@ -160,6 +163,9 @@ for page in pages:
 sm = open("sitemap.xml", encoding="utf-8").read()
 for loc in re.findall(r"<loc>https://futureproofantenna\.com\.au/([^<]*)</loc>", sm):
     if loc and not os.path.exists(loc): err(f"sitemap: {loc} does not exist")
+
+for js in ("analytics.js", "script.js"):
+    if re.search(r"\bAW-\d{6,}|send_to", open(js, encoding="utf-8").read()): err(f"{js}: Google Ads conversion code found (removed Dec 2026)")
 
 # shared blocks in sync with _partials
 r = subprocess.run([sys.executable, os.path.join("_tools", "build.py"), "--check"], capture_output=True, text=True)

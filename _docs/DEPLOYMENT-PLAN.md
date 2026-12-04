@@ -1,84 +1,82 @@
-# Deployment plan: dev/audit-improvements-2026-11 → live site
+# Deployment plan: performance + GA4-only tracking (Dec 2026)
 
-**Status (2026-11-26):** ready, **not deployed**. GitHub `main` = `0c4f8bd` (live since 14 Nov 2026).
-Deployment is a **normal fast-forward push** (no force-push, no history rewrite, no hosting/DNS/email change).
-GitHub Pages rebuilds the site from `main` automatically, usually within 1–2 minutes.
+**Status (2026-12-04):** ready, **not deployed – awaiting owner approval**.
+Live site = GitHub `main` = `1ef7ad0` (deployed 27 Nov 2026; the November audit deployment is complete).
+This deployment is a **normal fast-forward push** of `dev/audit-improvements-2026-11` to `main` (no force-push,
+no history rewrite, no hosting/DNS/email change). GitHub Pages rebuilds automatically, usually within 1–2 minutes.
 
-## What changes on the live site
-`git diff --stat 0c4f8bd dev/audit-improvements-2026-11`: 188 files (+8.5k / −2.8k lines). In summary:
-- All 29 existing pages updated: shared header/footer, accessibility fixes, performance (WebP images,
-  sizes, no render-blocking fonts), corrected schema, tracking (`analytics.js`), unverifiable claims removed,
-  Starlink "from $399"; `blog.html` rewritten as an index of guides.
-- New: 7 blog guides, `404.html`, `wifi.html` (legacy redirect), `robots.txt`; sitemap updated.
-- Images: every photo replaced by a metadata-free version (**no GPS**) plus WebP sizes; duplicate `Images/` folder removed.
-- Not published (Jekyll skips `_` folders): `_tools/`, `_docs/`, `_partials/`.
+## What changes on the live site (2 commits on top of `1ef7ad0`)
+1. **Performance** (`37782f7`)
+   - Home page: Space Grotesk font self-hosted (`fonts/`, same Google Fonts v22 files, OFL licence) and preloaded;
+     the render-blocking Google Fonts request and the font-swap layout shift are gone.
+   - Home page: hero photo preloaded with high priority; phones get the existing 960px variant (visually identical).
+   - All pages (`script.js`, `style.css`): no forced layout on load; off-screen reveal content hidden without animation.
+2. **Tracking: Google Ads tag removed, GA4 kept** (owner decision 2026-12-04, no paid campaigns)
+   - `gtag('config', 'AW-17678695746')` removed from every page; Ads lead conversion removed from `analytics.js`.
+   - GA4 `G-H5PS6H8108` unchanged on every page. GA4 events unchanged: `generate_lead` (once per genuine
+     submission, `transaction_id`), `form_start`, `click_to_call`; `?fp_test=1` test mode unchanged.
+   - Guards: `check.py` fails if an Ads tag returns or GA4 is missing; `regress.py` fails if a GA4 event breaks.
 
-## Backups (verified 2026-11-26, SHA-256 checked on the NAS)
-`\\192.168.10.68\personal_folder\Brandon One Drive\Future Proof Cabling Backups\`
-- `github-mirror\20261126T104111Z\github-mirror.bundle`: exact copy of GitHub (live site source, `0c4f8bd`).
-- `server-snapshots\20261126T104111Z\`: dev repo (all branches) + working tree.
-- `2026-11-26_pre-migration\`: original NAS working copy (incl. uncommitted `quote.html` change).
-A fresh snapshot is taken again in step 3 below.
+Unchanged: appearance, pricing, content, SEO metadata (titles, descriptions, canonicals, schema, OG), URLs,
+`sitemap.xml`, `robots.txt`, navigation, enquiry forms (Formspree), Search Console verification (DNS TXT record).
 
-## One-time: give the server permission to push (least privilege)
-**Server side done 2026-11-26:** key `~/.ssh/id_ed25519_github_fp` generated, `github-fp` SSH host added,
-github.com host key verified against GitHub's published fingerprint, push URL of `origin` set to
-`git@github-fp:Bcwalker88/futureproof-website.git` (fetch stays HTTPS). **Remaining: add the public key in
-GitHub** (Settings → Deploy keys → Add deploy key, tick *Allow write access*) and run `ssh -T git@github-fp`.
-For reference, the commands used were:
-```bash
-ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_github_fp -N "" -C "home-ai futureproof-website deploy"
-cat ~/.ssh/id_ed25519_github_fp.pub
-cat >> ~/.ssh/config <<'EOF'
-Host github-fp
-  HostName github.com
-  User git
-  IdentityFile ~/.ssh/id_ed25519_github_fp
-  IdentitiesOnly yes
-EOF
-```
-GitHub → repository **Settings → Deploy keys → Add deploy key** → paste the `.pub` line, tick
-**Allow write access** → Add. Then:
-```bash
-cd ~/Development/futureproof-website
-git remote set-url --push origin git@github-fp:Bcwalker88/futureproof-website.git
-ssh -T git@github-fp        # expect: "Hi Bcwalker88/futureproof-website! You've successfully authenticated"
-```
-(You can delete the deploy key in GitHub at any time to revoke access.)
+Evidence (Lighthouse reports, screenshots, regression results): `~/Development/futureproof-reports/perf-audit-2026-12/`
+(see `SUMMARY.md` there).
 
 ## Deployment (APPROVAL: deploy)
+Push access: deploy key `github-fp` (push URL `git@github-fp:Bcwalker88/futureproof-website.git`).
 ```bash
 cd ~/Development/futureproof-website
 git fetch origin
 git status -sb                                   # clean, on dev/audit-improvements-2026-11
-test "$(git rev-parse origin/main)" = 0c4f8bda44e6aa5307751ff06a927a43fb2cf660 && echo "GitHub unchanged"
-python3 _tools/build.py --check && ~/Development/.venv-futureproof/bin/python _tools/check.py
-FORCE=1 ~/Development/futureproof-tools/futureproof-backup.sh       # step 3: fresh snapshot
-git tag -a pre-deploy-2026-11 0c4f8bd -m "Live site before audit deploy"   # local only, not pushed
+test "$(git rev-parse origin/main)" = "$(git rev-parse 1ef7ad0)" && echo "GitHub unchanged"
+python3 _tools/build.py --check && ~/Development/.venv-futureproof/bin/python _tools/check.py   # 0 error(s)
+FORCE=1 ~/Development/futureproof-tools/futureproof-backup.sh       # fresh snapshot
+git tag -a pre-deploy-2026-12 1ef7ad0 -m "Live site before Dec 2026 performance/GA4-only deploy"   # local only
 git checkout main && git merge --ff-only dev/audit-improvements-2026-11
 git push origin main                             # normal push (NOT --force)
+git checkout dev/audit-improvements-2026-11
 ```
 If `test` prints nothing, GitHub changed since testing: stop and re-check before merging.
 
 ## Verify (about 2–10 minutes after the push)
 1. GitHub → **Actions** → "pages build and deployment" is green.
-2. `python3 _tools/postdeploy_verify.py` → `RESULT: PASS` (every published file on the live site is
-   byte-for-byte the tested file, including the GPS-free images; legacy URL, 404 page and private folders
-   checked). Pages caches for up to 10 minutes: if a few files differ, wait and re-run.
-3. Live form test Step B (`_docs/LIVE-FORM-TEST-PLAN.md`): phone on mobile data, `quote.html?fp_test=1`.
-4. Spot-check on your phone: home page, menu, a service page, quote form, call button.
+2. `python3 _tools/postdeploy_verify.py` → `RESULT: PASS` (every published file byte-for-byte the tested one,
+   including `fonts/`). Pages caches for up to 10 minutes: if a few files differ, wait and re-run.
+3. **GA4 still collecting** (on mobile data – the home network blocks googletagmanager.com):
+   open `https://futureproofantenna.com.au/?fp_test=1`, browse, tap a phone link (cancel the call) →
+   GA4 *Admin → DebugView* shows `page_view` and `click_to_call`; GA4 *Reports → Realtime* shows the visit.
+4. Optional: live form test Step B (`_docs/LIVE-FORM-TEST-PLAN.md`) – `generate_lead` in DebugView.
+5. PageSpeed Insights (https://pagespeed.web.dev/) for the home page, mobile and desktop; run 2–3 times
+   (PSI varies run to run). Expect clearly better FCP/LCP/CLS/TBT than before.
+6. Search Console: nothing to do (DNS verification); Settings → Ownership verification should still show verified.
 
-## Rollback (normal push, no force; rehearsed 2026-11-26: restores `0c4f8bd` exactly)
+## Google account follow-ups (owner, no site change)
+- Google Ads: the website lead conversion `AW-17678695746/zHiCCMWq1LQbEML67e1B` stops receiving data. If the
+  Ads account is kept, set it to Secondary or remove it so Ads does not report a broken conversion.
+- If campaigns restart: link GA4 ↔ Google Ads and import `generate_lead` as the Primary conversion (see
+  `SETUP-GUIDES.md` §3). Re-adding the Ads tag is only needed for remarketing audiences or call tracking.
+
+## Rollback (normal push, no force)
+Undo only the tracking change (restore the Google Ads tag), keep performance:
 ```bash
 cd ~/Development/futureproof-website && git checkout main
-git restore --source=0c4f8bd --staged --worktree :/
-git commit -m "Rollback: restore live site as of 14 Nov 2026 (0c4f8bd)"
+git revert --no-edit "$(git log --format=%H -1 --grep='^Tracking: remove Google Ads tag')"
 git push origin main
 ```
-Note: rolling back re-publishes the original photos **with GPS**. Prefer fixing forward; to undo a single
-change, `git revert <commit>` and push. The dev work remains on the branch and in the backups.
-After the history rewrite (separate procedure), `0c4f8bd` no longer exists: use its rewritten ID from
-`.git/filter-repo/commit-map` in the rewrite clone (or the tag re-created there).
+Undo everything (restore the site exactly as of 27 Nov 2026):
+```bash
+cd ~/Development/futureproof-website && git checkout main
+git restore --source=1ef7ad0 --staged --worktree :/
+git commit -m "Rollback: restore live site as of 27 Nov 2026 (1ef7ad0)"
+git push origin main
+```
+
+## GitHub Pages limitations (cannot be fixed from the repository)
+- Every file is served with `Cache-Control: max-age=600` (10 minutes); custom headers are not supported, so
+  Lighthouse's "efficient cache lifetimes" warning remains. Only repeat visits are affected, not the score.
+  A CDN in front (e.g. Cloudflare, DNS change) would be needed for long cache lifetimes.
+- No custom response headers (no `Link: preload`, no 103 Early Hints), no control over compression.
 
 ## Not part of this deployment
 Git history rewrite / force-push (see `GPS-HISTORY-REMEDIATION.md`, separate approval), hosting, DNS, email.

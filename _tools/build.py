@@ -5,7 +5,7 @@
 The site stays plain static HTML (GitHub Pages serves the files as-is). Edit the shared
 pieces ONCE in _partials/ and run this script; it rewrites the marked blocks in every page:
 
-  <!-- fp:gtag:start -->   ... _partials/gtag.html   (GA4 + Google Ads tag, analytics.js)
+  <!-- fp:gtag:start -->   ... _partials/gtag.html   (GA4 tag, analytics.js)
   <!-- fp:header:start --> ... _partials/header.html (skip link, logo, nav; aria-current per page)
   <!-- fp:footer:start --> ... _partials/footer.html (NAP, service + service-area links)
 
@@ -257,7 +257,7 @@ def fix_heading_levels(t):
 # ---------- page transform ----------
 def build_page(page, t):
     sec = section_of(page)
-    # 1. Google tag (GA4 + Ads) - adopt existing snippet(s), drop legacy inline conversion snippet
+    # 1. Google tag (GA4) - adopt existing snippet(s), drop legacy inline conversion snippet
     t = re.sub(r"\s*<!-- Conversion Event Snippet -->\s*<script>\s*gtag\('event', 'conversion'.*?</script>", "", t, flags=re.S)
     t = put_block(t, "gtag", partial("gtag"),
                   adopt_pattern=r"(?:<!-- (?:Google tag|Google Global Tag)[^>]*-->\s*)?<script async src=\"https://www\.googletagmanager\.com/gtag/js\?id=[^\"]+\"></script>\s*<script>.*?</script>",

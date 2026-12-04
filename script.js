@@ -286,7 +286,7 @@ document.addEventListener("DOMContentLoaded", () => {
           throw new Error("Quote request failed");
         }
 
-        // Lets thankyou.html record exactly one conversion for this genuine submission.
+        // Lets thankyou.html record exactly one generate_lead event for this genuine submission.
         if (window.FPTracking) window.FPTracking.markLeadPending(quoteForm);
         window.location.href = redirectUrl;
       } catch (error) {

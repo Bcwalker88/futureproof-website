@@ -200,13 +200,15 @@ with sync_playwright() as p:
             except Exception: ok = False
             page.wait_for_timeout(800)
             d1 = dl(page); url1 = page.url
-            conv1 = events(d1, "conversion"); lead1 = events(d1, "generate_lead")
+            lead1 = events(d1, "generate_lead")
             page.reload(wait_until="networkidle"); page.wait_for_timeout(500); d2 = dl(page)
             F[f"submit_{form_page}"] = {"navigated": ok, "landed": url1.replace(BASE, "").replace(PROD, ""),
                 "form_start_before_submit": len(events(before, "form_start")),
-                "conversion_on_thankyou": len(conv1), "conversion_params": conv1[0][2] if conv1 and len(conv1[0]) > 2 else None,
-                "generate_lead_on_thankyou": len(lead1), "conversion_after_reload": len(events(d2, "conversion")),
-                "ga4_configured_on_thankyou": any(x[:2] == ["config", "G-H5PS6H8108"] for x in d1)}
+                "generate_lead_on_thankyou": len(lead1),
+                "generate_lead_params": sorted(lead1[0][2]) if lead1 and len(lead1[0]) > 2 else None,
+                "generate_lead_after_reload": len(events(d2, "generate_lead")),
+                "ga4_configured_on_thankyou": any(x[:2] == ["config", "G-H5PS6H8108"] for x in d1),
+                "google_ads_calls": len([x for x in before + d1 + d2 if (x[:1] == ["config"] and str(x[1:2]).startswith("['AW-")) or x[:2] == ["event", "conversion"]])}
         finally:
             ctx.close()
     safe("submit_quote.html", lambda: submit_flow("quote.html"))
@@ -230,8 +232,8 @@ with sync_playwright() as p:
 
     def direct_thankyou():
         ctx = new_ctx(1440, 900); page = ctx.new_page(); page.goto(BASE + "thankyou.html", wait_until="networkidle"); page.wait_for_timeout(500)
-        F["direct_thankyou_visit_conversions"] = len(events(dl(page), "conversion")); ctx.close()
-    safe("direct_thankyou_visit_conversions", direct_thankyou)
+        F["direct_thankyou_visit_leads"] = len(events(dl(page), "generate_lead")); ctx.close()
+    safe("direct_thankyou_visit_leads", direct_thankyou)
 
     def tel_flow():
         ctx = new_ctx(390, 844, True); page = ctx.new_page(); page.goto(BASE + "index.html", wait_until="networkidle")
@@ -294,7 +296,7 @@ with sync_playwright() as p:
 json.dump(res, open(os.path.join(OUT, "results.json"), "w"), indent=1)
 srv.shutdown()
 
-# Hard failures: visible code/markup on any page or viewport, or broken hover-then-click navigation.
+# Hard failures: visible code/markup on any page or viewport, broken hover-then-click navigation, or GA4 tracking.
 fails = []
 for pg, R in res["pages"].items():
     for vname, L in R.items():
@@ -303,8 +305,22 @@ for pg, R in res["pages"].items():
             fails += [f"{pg} [{vname}] content after footer: {x}" for x in L.get("afterFooter", [])]
 hc = res["flows"].get("desktop_hover_then_click_services", {})
 if not hc.get("ok"): fails.append(f"desktop hover-then-click: {hc}")
+# GA4 tracking (Google Ads removed Dec 2026): lead recorded exactly once per genuine submission, never on a
+# direct/reloaded thank-you visit; form_start and click_to_call fire; no Google Ads config or conversion calls.
+FL = res["flows"]; tracking_fails = []
+for fp in ("submit_quote.html", "submit_index.html"):
+    s = FL.get(fp, {})
+    want = {"navigated": True, "landed": "thankyou.html", "form_start_before_submit": 1, "generate_lead_on_thankyou": 1,
+            "generate_lead_after_reload": 0, "ga4_configured_on_thankyou": True, "google_ads_calls": 0}
+    bad = {k: s.get(k) for k, v in want.items() if s.get(k) != v}
+    if "transaction_id" not in (s.get("generate_lead_params") or []): bad["generate_lead_params"] = s.get("generate_lead_params")
+    if bad: tracking_fails.append(f"{fp}: {bad}")
+if FL.get("direct_thankyou_visit_leads") != 0: tracking_fails.append(f"direct thank-you visit leads: {FL.get('direct_thankyou_visit_leads')}")
+if not any(e and e[0] == "click_to_call" for e in (FL.get("tel_click_events") or [])): tracking_fails.append(f"click_to_call: {FL.get('tel_click_events')}")
+fails += ["tracking " + x for x in tracking_fails]
 print(f"visible-code check: {'FAIL' if any('visible code' in f or 'after footer' in f for f in fails) else 'pass'}"
-      f" | hover-then-click: {'pass' if hc.get('ok') else 'FAIL'} ({hc.get('clicks', 0)} clicks)")
+      f" | hover-then-click: {'pass' if hc.get('ok') else 'FAIL'} ({hc.get('clicks', 0)} clicks)"
+      f" | GA4 tracking: {'FAIL' if tracking_fails else 'pass'}")
 for f in fails: print("FAIL", f)
 print("done ->", OUT)
 sys.exit(1 if fails else 0)

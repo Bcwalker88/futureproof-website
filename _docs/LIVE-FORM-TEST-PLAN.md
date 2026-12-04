@@ -4,12 +4,13 @@
 redirect to thankyou.html, test label in payload, `generate_lead` with `debug_mode`/`fp_test`, **Ads conversion not sent**.
 Output: `~/Development/futureproof-reports/live-form-test-stepA.txt`. Awaiting owner confirmation that the email arrived.
 
-**Goal:** prove a real enquiry reaches your inbox and the tracking works, without polluting Google Ads data.
+**Goal:** prove a real enquiry reaches your inbox and the GA4 tracking works, without polluting reports.
+(Since 2026-12-04 the site has no Google Ads tag; the `ads_conversion_sent` check remains as a safeguard and must be false.)
 
 ## Safeguards built in
 - Test mode `?fp_test=1`: the email subject is **"TEST enquiry - please ignore (website form test)"** and it
-  includes a "Test submission: YES" field. GA4 events are sent with `debug_mode` (GA4 DebugView only)
-  and the **Google Ads conversion is not sent**.
+  includes a "Test submission: YES" field. GA4 events are sent with `debug_mode` (GA4 DebugView only).
+  No Google Ads conversion is sent (the Ads tag was removed on 2026-12-04).
 - The test details are clearly fake: "TEST - Website form check", 0400 000 000, test-please-ignore@example.com.
 - `_tools/live_form_test.py` is a **dry run by default** (the request is intercepted and nothing is sent).
   It submits for real only with `--confirm`, and only **one** submission per run.

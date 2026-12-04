@@ -1,24 +1,18 @@
-/* Future Proof - analytics & conversion events (GA4 + Google Ads).
+/* Future Proof - GA4 analytics events.
  * The gtag() loader/config is in each page's <head> (_partials/gtag.html).
+ * The Google Ads tag and Ads conversions were removed in Dec 2026 (no paid campaigns). If Ads campaigns
+ * restart, import the GA4 key event generate_lead into Google Ads (GA4 <-> Ads link) instead of re-adding a tag.
  *
- * What is measured:
- *  - click_to_call (GA4 event)    : someone tapped/clicked a phone link. This is INTENT, not a call.
- *  - Completed calls (Google Ads) : only measurable with Google Ads call tracking (Google forwarding
- *                                   number). Create a "Calls from a website" conversion action in
- *                                   Google Ads and paste its label into CALL_CONVERSION below.
- *  - form_start (GA4)             : first interaction with a quote form.
- *  - generate_lead (GA4) + Ads lead conversion: fired on thankyou.html ONLY after a successful
- *                                   form submission in this browser tab, exactly once, with a
- *                                   transaction_id so Google Ads also de-duplicates.
+ * What is measured (GA4):
+ *  - click_to_call : someone tapped/clicked a phone link. This is INTENT, not a completed call.
+ *  - form_start    : first interaction with a quote form.
+ *  - generate_lead : fired on thankyou.html ONLY after a successful form submission in this browser
+ *                    tab, exactly once, with a transaction_id (unique per lead).
  */
 (function () {
   'use strict';
 
   var CFG = {
-    LEAD_CONVERSION: 'AW-17678695746/zHiCCMWq1LQbEML67e1B', // existing quote-form conversion
-    CALL_CONVERSION: '',        // e.g. 'AW-17678695746/AbC...' ("Calls from a website" action). '' = off
-    CALL_CLICK_CONVERSION: '',  // optional Ads conversion for phone-link CLICKS (secondary). '' = GA4 only
-    PHONE_DISPLAY: '0493 819 163',
     LEAD_KEY: 'fp_pending_lead',
     LEAD_MAX_AGE_MS: 30 * 60 * 1000
   };
@@ -28,8 +22,8 @@
   }
 
   // Controlled test mode: open any page with ?fp_test=1 (persists for this tab). GA4 events are sent with
-  // debug_mode (visible in GA4 DebugView), the Google Ads conversion is NOT sent, and script.js labels the
-  // enquiry email as a test. Use ?fp_test=0 to switch it off.
+  // debug_mode (visible in GA4 DebugView) and script.js labels the enquiry email as a test.
+  // Use ?fp_test=0 to switch it off.
   var TEST = (function () {
     var ss = store('sessionStorage');
     var m = /[?&]fp_test=([01])/.exec(window.location.search);
@@ -43,7 +37,6 @@
     if (typeof window.gtag !== 'function') return;
     var args = Array.prototype.slice.call(arguments);
     if (TEST && args[0] === 'event') {
-      if (args[1] === 'conversion') return;  // never count test submissions/clicks as Ads conversions
       args[2] = args[2] || {};
       args[2].debug_mode = true;
       args[2].fp_test = true;
@@ -51,12 +44,7 @@
     window.gtag.apply(window, args);
   }
 
-  // 1) Completed-call measurement via Google forwarding numbers (off until a label is configured).
-  if (CFG.CALL_CONVERSION) {
-    track('config', CFG.CALL_CONVERSION, { phone_conversion_number: CFG.PHONE_DISPLAY });
-  }
-
-  // 2) Phone-link clicks (intent).
+  // 1) Phone-link clicks (intent).
   function callSource(a) {
     if (a.getAttribute('data-call-source')) return a.getAttribute('data-call-source');
     var sec = a.closest('header, footer, section, aside, main, nav');
@@ -71,10 +59,9 @@
       link_url: a.getAttribute('href'),
       page_location: window.location.href
     });
-    if (CFG.CALL_CLICK_CONVERSION) track('event', 'conversion', { send_to: CFG.CALL_CLICK_CONVERSION });
   }, true);
 
-  // 3) Quote forms: form_start once per form.
+  // 2) Quote forms: form_start once per form.
   function formName(form) {
     return form.classList.contains('hero-quick-form') ? 'homepage_quick_quote' : 'quote_page_form';
   }
@@ -95,11 +82,11 @@
       var id = 'lead-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
       try {
         ss.setItem(CFG.LEAD_KEY, JSON.stringify({ id: id, form: form ? formName(form) : '', service: service, t: Date.now() }));
-      } catch (e) { /* storage full/blocked: conversion simply won't be recorded */ }
+      } catch (e) { /* storage full/blocked: the lead event simply will not be recorded */ }
     }
   };
 
-  // 4) Thank-you page: record the lead once, only if a genuine submission just happened.
+  // 3) Thank-you page: record the lead once, only if a genuine submission just happened.
   if (document.body && document.body.hasAttribute('data-lead-confirmation')) {
     var ss = store('sessionStorage');
     var lead = null;
@@ -107,7 +94,6 @@
     if (ss) { try { ss.removeItem(CFG.LEAD_KEY); } catch (e) { /* ignore */ } }
     if (lead && lead.id && (Date.now() - lead.t) < CFG.LEAD_MAX_AGE_MS) {
       track('event', 'generate_lead', { form_name: lead.form, service: lead.service, transaction_id: lead.id });
-      track('event', 'conversion', { send_to: CFG.LEAD_CONVERSION, transaction_id: lead.id });
     }
   }
 })();

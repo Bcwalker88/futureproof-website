@@ -85,18 +85,21 @@ page), `click_to_call` (phone link tapped: **intent, not a completed call**) and
 1. Deploy first; events appear in GA4 within about 24 hours of real traffic.
 2. **Verify now with test mode:** on your phone using **mobile data** (your home network blocks
    googletagmanager.com), open `https://futureproofantenna.com.au/?fp_test=1`, tap a phone link (cancel the
-   call) and browse. In GA4 open *Admin → DebugView* to see the events. Test mode never sends an Ads conversion.
+   call) and browse. In GA4 open *Admin → DebugView* to see the events.
 3. **Mark key events:** *Admin → Data display → Key events → New key event* → enter `generate_lead` → Save.
    Repeat for `click_to_call`. (Don't mark `form_start`; it's a funnel step.)
-4. **Link GA4 to Google Ads**: *Admin → Product links → Google Ads links → Link*.
-5. **Avoid double counting in Google Ads.** Ads already records quote leads through its own tag
-   (`AW-17678695746/zHiCCMWq1LQbEML67e1B`). If you import GA4 key events into Ads, set the imported
-   `generate_lead` to **Secondary** and keep the existing Ads lead conversion as **Primary**.
-   Import `click_to_call` as **Secondary** (observation only).
+4. **Only if paid Google Ads campaigns restart** (the site's Ads tag was removed on 2026-12-04): link GA4 to
+   Google Ads (*Admin → Product links → Google Ads links → Link*) and import `generate_lead` as the **Primary**
+   conversion; import `click_to_call` as **Secondary** (observation only). In the Ads account, remove or set to
+   Secondary the old website lead conversion `AW-17678695746/zHiCCMWq1LQbEML67e1B`, which no longer receives data.
 
 ---
 
-## 4. Google Ads completed-call tracking
+## 4. Google Ads completed-call tracking (not in use)
+
+**Not applicable since 2026-12-04:** the Google Ads tag was removed from the site (no paid campaigns). Kept for
+reference only; it would require re-adding the Ads tag (revert the removal commit) and a `CALL_CONVERSION`
+setting in `analytics.js`.
 
 Phone-link taps show intent. Completed calls (e.g. calls longer than 60 seconds) need Google's call tracking:
 
