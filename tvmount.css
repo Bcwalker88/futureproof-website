@@ -657,3 +657,8 @@ body.tvmount-page.js-ready [data-reveal].is-visible {
     width: 100%;
   }
 }
+
+/* Suburb page links in the closing call-to-action: the page link colour (cyan) is unreadable on this cyan band */
+.tvmount-page main .mount-cta p a:not(.hero-cta):not(.pricing-cta),
+.tvmount-page main .mount-cta p a:not(.hero-cta):not(.pricing-cta):hover,
+.tvmount-page main .mount-cta p a:not(.hero-cta):not(.pricing-cta):focus-visible { color: #ffffff; }

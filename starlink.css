@@ -656,3 +656,8 @@ body.starlink-page main {
     height: 210px;
   }
 }
+
+/* Suburb page links in the closing call-to-action: the page link colours (azure/cyan) are unreadable on this band */
+.starlink-page main .starlink-cta p a:not(.hero-cta):not(.service-cta),
+.starlink-page main .starlink-cta p a:not(.hero-cta):not(.service-cta):hover,
+.starlink-page main .starlink-cta p a:not(.hero-cta):not(.service-cta):focus-visible { color: inherit; font-weight: 600; }

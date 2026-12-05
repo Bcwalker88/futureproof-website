@@ -717,3 +717,6 @@ body.wifi-page main {
     height: 140px;
   }
 }
+
+/* Suburb page links in the closing call-to-action (internal linking, Dec 2026) */
+.wifi-cta p a { color: inherit; text-decoration: underline; text-underline-offset: 2px; font-weight: 600; }

@@ -697,3 +697,6 @@ body.antenna-page .rating-text {
 
 /* Regression round 1: "Service areas" kicker was near-white on the light section */
 .antenna-benefits .section-kicker { color: var(--antenna-slate); border-color: rgba(15, 23, 42, 0.35); }
+
+/* Suburb page links in the closing call-to-action (internal linking, Dec 2026) */
+.antenna-cta p a { color: inherit; text-decoration: underline; text-underline-offset: 2px; font-weight: 600; }

@@ -1,11 +1,11 @@
-# Deployment plan: performance + GA4-only tracking (Dec 2026)
+# Deployment plan: performance + GA4-only tracking + internal linking (Dec 2026)
 
-**Status (2026-12-04):** ready, **not deployed – awaiting owner approval**.
+**Status (2026-12-05):** approved by the owner on 2026-12-05 (deploy if all checks pass).
 Live site = GitHub `main` = `1ef7ad0` (deployed 27 Nov 2026; the November audit deployment is complete).
 This deployment is a **normal fast-forward push** of `dev/audit-improvements-2026-11` to `main` (no force-push,
 no history rewrite, no hosting/DNS/email change). GitHub Pages rebuilds automatically, usually within 1–2 minutes.
 
-## What changes on the live site (2 commits on top of `1ef7ad0`)
+## What changes on the live site (3 commits on top of `1ef7ad0`)
 1. **Performance** (`37782f7`)
    - Home page: Space Grotesk font self-hosted (`fonts/`, same Google Fonts v22 files, OFL licence) and preloaded;
      the render-blocking Google Fonts request and the font-swap layout shift are gone.
@@ -16,8 +16,15 @@ no history rewrite, no hosting/DNS/email change). GitHub Pages rebuilds automati
    - GA4 `G-H5PS6H8108` unchanged on every page. GA4 events unchanged: `generate_lead` (once per genuine
      submission, `transaction_id`), `form_start`, `click_to_call`; `?fp_test=1` test mode unchanged.
    - Guards: `check.py` fails if an Ads tag returns or GA4 is missing; `regress.py` fails if a GA4 event breaks.
+3. **SEO: internal linking** (indexing investigation for `tv-wall-mounting-butler.html`, 2026-12-05)
+   - The five service hubs that did not link to their suburb pages (`tvmount`, `antenna`, `starlink`, `homewifi`,
+     `datait`) now do, with one sentence in the closing call-to-action (same pattern as `nbn.html`).
+   - TV suburb pages: Service schema name fixed ("TV Wall Mounting Butler" etc. instead of "…Perth").
+   - `sitemap.xml` `lastmod` updated for the 8 changed pages (no URL changes).
+   - Report: `~/Development/futureproof-reports/seo-audit-2026-12/SUMMARY.md`. Main remaining cause of weak
+     indexing = near-duplicate suburb pages; needs real local content from the owner (`LOCAL-SEO-CONTENT-BRIEF.md`).
 
-Unchanged: appearance, pricing, content, SEO metadata (titles, descriptions, canonicals, schema, OG), URLs,
+Unchanged (apart from item 3): appearance, pricing, content, SEO metadata (titles, descriptions, canonicals, schema, OG), URLs,
 `sitemap.xml`, `robots.txt`, navigation, enquiry forms (Formspree), Search Console verification (DNS TXT record).
 
 Evidence (Lighthouse reports, screenshots, regression results): `~/Development/futureproof-reports/perf-audit-2026-12/`
