@@ -179,9 +179,14 @@ with sync_playwright() as p:
         try: fn()
         except Exception as e: F[name] = {"ERROR": str(e).splitlines()[0][:200]}
 
+    LANDING_PAGE = "tv-wall-mounting-butler.html"
+    FORM_TEXT = ("Regression Test", "0400000000", "test@example.com", "1 Test St")  # typed values: must never reach GA4
+
     def submit_flow(form_page):
         ctx = new_ctx(1440, 900); page = ctx.new_page()
         try:
+            # Land on a suburb page first, then go to the form: the lead must keep that landing page (Dec 2026).
+            page.goto(BASE + LANDING_PAGE, wait_until="networkidle")
             page.goto(BASE + form_page, wait_until="networkidle")
             f = page.locator("#quote-form")
             f.locator("#name").click()
@@ -206,6 +211,9 @@ with sync_playwright() as p:
                 "form_start_before_submit": len(events(before, "form_start")),
                 "generate_lead_on_thankyou": len(lead1),
                 "generate_lead_params": sorted(lead1[0][2]) if lead1 and len(lead1[0]) > 2 else None,
+                "generate_lead_values": lead1[0][2] if lead1 and len(lead1[0]) > 2 else None,
+                "form_start_values": (events(before, "form_start") or [[None, None, None]])[0][2],
+                "form_text_sent_to_ga4": [v for v in FORM_TEXT if v.lower() in json.dumps(before + d1 + d2).lower()],
                 "generate_lead_after_reload": len(events(d2, "generate_lead")),
                 "ga4_configured_on_thankyou": any(x[:2] == ["config", "G-H5PS6H8108"] for x in d1),
                 "google_ads_calls": len([x for x in before + d1 + d2 if (x[:1] == ["config"] and str(x[1:2]).startswith("['AW-")) or x[:2] == ["event", "conversion"]])}
@@ -241,6 +249,12 @@ with sync_playwright() as p:
         tel = page.locator("main a[href^='tel:'], section a[href^='tel:']").first
         if tel.count(): tel.scroll_into_view_if_needed(); tel.click(); page.wait_for_timeout(300)
         d = dl(page); F["tel_click_events"] = [x[1:] for x in d if len(x) > 1 and x[0] == "event" and "call" in str(x[1])]
+        # Suburb page phone click: must carry that page's service/suburb.
+        page.goto(BASE + "antenna-installation-yanchep.html", wait_until="networkidle")
+        page.evaluate("document.addEventListener('click',e=>{const a=e.target.closest('a[href^=\"tel:\"]'); if(a) e.preventDefault();})")
+        tel = page.locator("main a[href^='tel:'], section a[href^='tel:']").first
+        if tel.count(): tel.scroll_into_view_if_needed(); tel.click(); page.wait_for_timeout(300)
+        F["tel_click_suburb_page"] = [x[2] for x in dl(page) if len(x) > 2 and x[:2] == ["event", "click_to_call"]]
         ctx.close()
     safe("tel_click_events", tel_flow)
 
@@ -314,9 +328,21 @@ for fp in ("submit_quote.html", "submit_index.html"):
             "generate_lead_after_reload": 0, "ga4_configured_on_thankyou": True, "google_ads_calls": 0}
     bad = {k: s.get(k) for k, v in want.items() if s.get(k) != v}
     if "transaction_id" not in (s.get("generate_lead_params") or []): bad["generate_lead_params"] = s.get("generate_lead_params")
+    # Service / suburb / landing-page context (Dec 2026)
+    gl = s.get("generate_lead_values") or {}
+    want_gl = {"entry_page": "/tv-wall-mounting-butler.html", "entry_service": "tv_mounting", "entry_suburb": "butler",
+               "lead_page": "/" + fp.replace("submit_", ""), "page_type": "quote" if "quote" in fp else "home",
+               "page_service": "general", "page_suburb": "none", "service": "Antenna Installation"}
+    bad.update({"generate_lead." + k: gl.get(k) for k, v in want_gl.items() if gl.get(k) != v})
+    fs = s.get("form_start_values") or {}
+    if fs.get("entry_page") != "/tv-wall-mounting-butler.html" or not fs.get("page_type"): bad["form_start_values"] = fs
+    if s.get("form_text_sent_to_ga4"): bad["form_text_sent_to_ga4"] = s.get("form_text_sent_to_ga4")
     if bad: tracking_fails.append(f"{fp}: {bad}")
 if FL.get("direct_thankyou_visit_leads") != 0: tracking_fails.append(f"direct thank-you visit leads: {FL.get('direct_thankyou_visit_leads')}")
 if not any(e and e[0] == "click_to_call" for e in (FL.get("tel_click_events") or [])): tracking_fails.append(f"click_to_call: {FL.get('tel_click_events')}")
+ts = (FL.get("tel_click_suburb_page") or [{}])[0] or {}
+if (ts.get("page_service"), ts.get("page_suburb"), ts.get("page_type")) != ("antenna", "yanchep", "suburb"):
+    tracking_fails.append(f"click_to_call on suburb page: {ts}")
 fails += ["tracking " + x for x in tracking_fails]
 print(f"visible-code check: {'FAIL' if any('visible code' in f or 'after footer' in f for f in fails) else 'pass'}"
       f" | hover-then-click: {'pass' if hc.get('ok') else 'FAIL'} ({hc.get('clicks', 0)} clicks)"

@@ -156,20 +156,11 @@ Gaps: leads are not linked to the page they came from; the homepage form's free-
 (correctly – it is user input); no custom dimensions are registered, so `service`/`call_source` are not reportable
 in standard reports; key-event status for `generate_lead`/`click_to_call` should be checked in GA4.
 
-**Recommended (small, testable change – needs your approval before I build it):**
-1. Add `data-service` and `data-suburb` to each page's `<body>` (e.g. `tvmount` / `butler`; hubs = `all`).
-2. `analytics.js` sends `page_service` and `page_suburb` with `click_to_call` and `form_start`, and stores the
-   originating page with the pending lead so `generate_lead` also carries `lead_page`, `page_service`,
-   `page_suburb` (plus the existing `service` dropdown value). No personal data (name, phone, email, address) is
-   ever sent.
-3. GA4 Admin → Custom definitions → event-scoped dimensions: `service`, `page_service`, `page_suburb`,
-   `lead_page`, `call_source`, `form_name`. Admin → Events → mark `generate_lead` and `click_to_call` as key events.
-4. Reports: Explore → Free form, rows `page_suburb` × `page_service`, values key events; plus landing page and
-   session source (to see GBP via the UTM above vs organic).
-5. Regression tests extended to check the new parameters (as for the existing GA4 checks).
-
-Until then: GA4 → Reports → Engagement → Landing page, filtered to sessions with `generate_lead` or
-`click_to_call`, gives an approximate per-page view; Explorations by `page_location` work for calls.
+**Implemented (approved, deployed Dec 2026):** every `click_to_call`, `form_start` and `generate_lead` now carries
+`page_type`, `page_service`, `page_suburb` and the visit's landing page (`entry_page`, `entry_service`,
+`entry_suburb`); `generate_lead` also carries `lead_page`. No form input except the Service dropdown is sent.
+Setup of GA4 custom dimensions, key events and reports: **`_docs/GA4-ENQUIRY-TRACKING.md`**.
+The table above describes the tracking before this change.
 
 ## 11. How changes will be made
 Per phase: draft the new local sections from your material → you approve the wording → build with existing styles

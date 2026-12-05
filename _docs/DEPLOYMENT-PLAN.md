@@ -5,6 +5,12 @@ Verified: `postdeploy_verify.py` PASS (159/159 files identical), all 35 sitemap 
 live GA4 events delivered, live form dry run PASS, post-deploy Lighthouse saved in the perf-audit report folder.
 Rollback tag (local): `pre-deploy-2026-12` = `1ef7ad0`.
 Previous live site: `1ef7ad0` (deployed 27 Nov 2026).
+
+**Later deployments (same branch, fast-forward, owner-approved):**
+- `5ffbdca` – stray screenshots removed from the site root.
+- `b5a4f1c` – location-neutral photo captions, unverified job stories relabelled "Typical job".
+- GA4 enquiry tracking by service / suburb / landing page + Google Business Profile link prepared
+  (`_docs/GA4-ENQUIRY-TRACKING.md`). Rollback: `git revert` that commit (normal push).
 This deployment is a **normal fast-forward push** of `dev/audit-improvements-2026-11` to `main` (no force-push,
 no history rewrite, no hosting/DNS/email change). GitHub Pages rebuilds automatically, usually within 1–2 minutes.
 

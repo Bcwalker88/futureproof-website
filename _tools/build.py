@@ -9,7 +9,7 @@ pieces ONCE in _partials/ and run this script; it rewrites the marked blocks in 
   <!-- fp:header:start --> ... _partials/header.html (skip link, logo, nav; aria-current per page)
   <!-- fp:footer:start --> ... _partials/footer.html (NAP, service + service-area links)
 
-It also normalises structured data (single LocalBusiness entity, no unverified ratings,
+It also tags <body> with GA4 page context (data-page-type/-service/-suburb), normalises structured data (single LocalBusiness entity, no unverified ratings,
 no empty offers), adds width/height + WebP <picture> sources to images/ photos, and keeps
 <main id="main-content"> for the skip link. No third-party dependencies (stdlib only).
 
@@ -21,7 +21,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://futureproofantenna.com.au/"
 
 # ---- Genuine business details (only facts already published on the site / confirmed by owner) ----
-GBP_URL = ""  # Google Business Profile URL (e.g. https://g.page/r/...). Empty = no review link / sameAs.
+# Google Business Profile URL (e.g. https://maps.app.goo.gl/... or https://g.page/r/...). Empty = nothing shown.
+# When set, the next build adds a "Read our Google reviews" link to every footer (GA4 event gbp_link_click) and the
+# profile to the LocalBusiness "sameAs" structured data. Steps: _docs/GA4-ENQUIRY-TRACKING.md section 6.
+GBP_URL = ""
 BUSINESS = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -81,6 +84,37 @@ def area_links(page):
             f'        <ul class="area-links-list">\n          ' + "\n          ".join(items) + "\n        </ul>\n"
             f'        <p class="area-links-more">Other services in {town}: {more}</p>\n'
             f'      </div>\n    </section>')
+
+# GA4 page context (analytics.js reads these <body> attributes and sends them with click_to_call, form_start and
+# generate_lead). Values are fixed labels derived from the page file name only - never from anything a visitor types.
+ANALYTICS_SERVICE = {"antenna": "antenna", "starlink": "starlink", "homewifi": "wifi", "nbn": "nbn",
+                     "datait": "data_cabling", "tvmount": "tv_mounting"}
+BLOG_SERVICE = {"blog-cat6-cat6a-data-cabling.html": "data_cabling", "blog-cctv-home-security-installation-perth.html": "cctv",
+                "blog-nbn-connection-relocation-perth.html": "nbn", "blog-starlink-roof-installation-perth.html": "starlink",
+                "blog-tv-antenna-reception-perth-coastal-suburbs.html": "antenna", "blog-tv-wall-mounting-perth.html": "tv_mounting",
+                "blog-whole-home-wifi-wifi-7.html": "wifi"}
+PAGE_TYPE = {"index.html": "home", "about.html": "about", "blog.html": "blog_index", "quote.html": "quote",
+             "thankyou.html": "thank_you", "404.html": "not_found"}
+
+
+def analytics_context(page):
+    """(page_type, page_service, page_suburb) for GA4 - see analytics.js."""
+    sec = section_of(page)
+    if suburb_of(page):
+        svc, sub = suburb_of(page)
+        return "suburb", ANALYTICS_SERVICE[sec], sub
+    if page in BLOG_SERVICE: return "blog_post", BLOG_SERVICE[page], "none"
+    if sec in ANALYTICS_SERVICE: return "service", ANALYTICS_SERVICE[sec], "none"
+    return PAGE_TYPE.get(page, "other"), "general", "none"
+
+
+def tag_body(t, page):
+    ptype, svc, sub = analytics_context(page)
+    def rep(m):
+        attrs = re.sub(r'\sdata-page-(?:type|service|suburb)="[^"]*"', "", m.group(1))
+        return f'<body{attrs} data-page-type="{ptype}" data-page-service="{svc}" data-page-suburb="{sub}">'
+    return re.sub(r"<body((?:\s[^>]*)?)>", rep, t, count=1)
+
 
 # Which nav item is "current" for each page (exact page -> aria-current="page", section -> "true").
 SECTION = {"index.html": "home", "about.html": "about", "blog.html": "blog", "blog": "blog", "quote.html": "quote",
@@ -271,7 +305,7 @@ def build_page(page, t):
     t = put_block(t, "header", hdr, adopt_pattern=r"(?:<!-- HEADER -->\s*)?(?:<a class=\"skip-link\"[^>]*>.*?</a>\s*)?<header\b.*?</header>")
     # 3. Footer
     ftr = partial("footer").replace("{{year}}", str(datetime.date.today().year))
-    gbp = (f'<p class="footer-reviews"><a href="{html.escape(GBP_URL)}" target="_blank" rel="noopener">Read our Google reviews</a></p>'
+    gbp = (f'<p class="footer-reviews"><a href="{html.escape(GBP_URL)}" target="_blank" rel="noopener" data-gbp-link>Read our Google reviews</a></p>'
            if GBP_URL else "")
     ftr = ftr.replace("{{gbp_link}}", gbp)
     ftr = re.sub(r"\n\s*\n", "\n", ftr)
@@ -302,6 +336,8 @@ def build_page(page, t):
     # 11. Thank-you page marks itself so analytics.js only counts genuine submissions there
     if page == "thankyou.html" and "data-lead-confirmation" not in t:
         t = t.replace("<body>", '<body data-lead-confirmation>', 1)
+    # 12. GA4 page context on <body> (service / suburb / page type) for enquiry reporting
+    t = tag_body(t, page)
     return t
 
 
