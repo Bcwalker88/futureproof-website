@@ -1,7 +1,10 @@
 # Deployment plan: performance + GA4-only tracking + internal linking (Dec 2026)
 
-**Status (2026-12-05):** approved by the owner on 2026-12-05 (deploy if all checks pass).
-Live site = GitHub `main` = `1ef7ad0` (deployed 27 Nov 2026; the November audit deployment is complete).
+**Status (2026-12-05): DEPLOYED** – `main` = `c44e7a0` (fast-forward from `1ef7ad0`, owner-approved 2026-12-05).
+Verified: `postdeploy_verify.py` PASS (159/159 files identical), all 35 sitemap URLs 200 + self-canonical + indexable,
+live GA4 events delivered, live form dry run PASS, post-deploy Lighthouse saved in the perf-audit report folder.
+Rollback tag (local): `pre-deploy-2026-12` = `1ef7ad0`.
+Previous live site: `1ef7ad0` (deployed 27 Nov 2026).
 This deployment is a **normal fast-forward push** of `dev/audit-improvements-2026-11` to `main` (no force-push,
 no history rewrite, no hosting/DNS/email change). GitHub Pages rebuilds automatically, usually within 1–2 minutes.
 
