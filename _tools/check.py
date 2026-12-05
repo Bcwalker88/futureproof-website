@@ -37,6 +37,12 @@ BANNED = {
     'class="sr-only" aria-hidden="true"': "hidden keyword text (Google spam policy)",
     "$499": "standard Starlink install is from $399 (owner-confirmed)",
     "$499 flat": "standard Starlink install is from $399",
+    # Unverified job stories / suburb photo captions replaced 2026-12-05 (owner request). Restore a suburb only
+    # once the owner confirms where the photo/job really was (see _docs/LOCAL-SEO-STRATEGY.md).
+    "Recent result •": "unverified job story - use 'Typical job' or a confirmed case study",
+    "Recent Result •": "unverified job story - use 'Typical job' or a confirmed case study",
+    "on-site precision fitting": "templated suburb caption", "bedroom wall mount": "templated suburb caption",
+    "Double brick lounge install in": "templated suburb caption", "salt-proof upgrade": "unverified caption",
 }
 
 class P(HTMLParser):
