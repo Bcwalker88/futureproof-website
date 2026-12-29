@@ -1,0 +1,7 @@
+# Explicit GitHub Pages / Jekyll exclusion list so internal docs and build tools are never published
+exclude:
+  - _archive
+  - _docs
+  - _partials
+  - _tools
+  - README.md
