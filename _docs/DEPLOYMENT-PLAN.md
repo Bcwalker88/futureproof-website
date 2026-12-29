@@ -47,7 +47,7 @@ git fetch origin
 git status -sb                                   # clean, on dev/audit-improvements-2026-11
 test "$(git rev-parse origin/main)" = "$(git rev-parse 1ef7ad0)" && echo "GitHub unchanged"
 python3 _tools/build.py --check && ~/Development/.venv-futureproof/bin/python _tools/check.py   # 0 error(s)
-FORCE=1 ~/Development/futureproof-tools/futureproof-backup.sh       # fresh snapshot
+# Create a verified full backup archive before merging/deploying
 git tag -a pre-deploy-2026-12 1ef7ad0 -m "Live site before Dec 2026 performance/GA4-only deploy"   # local only
 git checkout main && git merge --ff-only dev/audit-improvements-2026-11
 git push origin main                             # normal push (NOT --force)

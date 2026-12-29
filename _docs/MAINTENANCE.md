@@ -3,8 +3,7 @@
 Plain static HTML hosted on **GitHub Pages** (`main` branch → https://futureproofantenna.com.au).
 Folders starting with `_` (`_partials`, `_tools`, `_docs`) are **never published** (GitHub Pages/Jekyll skips them).
 
-Primary development copy: `home-ai:/home/brnadon/Development/futureproof-website` (local SSD).
-The UGREEN NAS keeps backups only (see *Backups*).
+Primary development copy is maintained on the owner's private workstation/server with offline backups kept outside this public repository.
 
 ## Everyday edits
 
@@ -76,15 +75,7 @@ anything after it) and runs the desktop **hover-then-click** test on the Service
 
 ## Backups
 
-* `~/Development/futureproof-tools/futureproof-backup.sh` runs every 6 h (systemd user timer
-  `futureproof-backup.timer`): git bundle of all branches + working tree (incl. uncommitted) in
-  `~/backups/futureproof-website/<timestamp>/`, skipped when nothing changed, last 60 kept locally.
-* Copies to the NAS (`Future Proof Cabling Backups/server-snapshots/`) once `~/.config/futureproof-backup/nas.cred`
-  exists. Never deletes anything on the NAS.
-* Restore: `git clone <snapshot>/repo.bundle restored && tar -xzf <snapshot>/worktree.tar.gz`.
+Automated repository and working-tree backups are managed privately outside this public repository.
 
 ## Visual preview in VS Code (Home AI copy)
-Open `Desktop\Future Proof Website (Home AI).code-workspace` on the Windows PC (Remote-SSH host
-`futureproof-homeai`). Click **Go Live** in the status bar, then open `http://localhost:5500` (port forwarded
-automatically; see the PORTS panel). The old NAS folder is archived; its Live Server shows a warning page.
-Live Server does not imitate GitHub Pages exactly (no 404.html or extensionless URLs); `_tools/regress.py` does.
+Preview locally using any static HTTP server (e.g. `python3 -m http.server 8000 --bind 127.0.0.1`) or `_tools/regress.py` to test GitHub Pages behaviour.

@@ -66,21 +66,64 @@ def suburb_of(page):
     return (m.group(1), m.group(2)) if m else None
 
 
+SUBURB_LOCAL_NOTES = {
+    "butler": {
+        "antenna-installation": "Homes around Butler’s coastal estates along Marmion Avenue and Lukin Drive face salt-laden sea breezes and modern Colorbond roofs, so corrosion-resistant mounts and metered signal checks help prevent dropouts.",
+        "starlink-installation": "For single and double-storey brick and Colorbond homes across Butler, Jindalee and Ridgewood, we plan clean roof-mount placements with concealed cable paths away from eaves and solar arrays.",
+        "wifi-installation": "Double-brick walls and larger family floorplans in Butler estates often cause Wi-Fi dead zones between the garage NBN point and living areas; hardwired access points keep coverage steady room to room.",
+        "nbn-relocation": "Many Butler estates have the NBN box installed inside the garage where router signal struggles to reach bedrooms and studies. Relocating the NTD or adding a Cat6 link improves reliability.",
+        "data-cabling": "We install ACMA-compliant Cat6 and Cat6a wall points across Butler homes for home offices, gaming setups, smart TVs and security camera runs.",
+        "tv-wall-mounting": "Whether mounting onto plasterboard over brick or stud frames in Butler living rooms and alfresco spaces, we match the bracket and fasteners to the wall construction and keep cables tidy.",
+    },
+    "joondalup": {
+        "antenna-installation": "Established homes around Lake Joondalup and the Wanneroo corridor often deal with ageing masts, splitters or tree-canopy signal shadows; we meter-test existing cabling before recommending replacement.",
+        "starlink-installation": "Mature trees and multi-storey rooflines around Joondalup can obstruct Starlink line-of-sight. We check sky clearance on site and select a roof or pole mount that keeps cables neat.",
+        "wifi-installation": "Multi-storey homes and brick renovations around Joondalup benefit from ceiling-mounted access points wired back to your router so upstairs bedrooms and home offices stay fast.",
+        "nbn-relocation": "In established Joondalup and Wanneroo properties, relocating an awkward NBN wall socket or repairing weathered lead-in conduit can resolve dropouts and simplify modem placement.",
+        "data-cabling": "We run structured Cat6/Cat6a cabling for Joondalup home offices, small business suites and multi-room residential networks, tested to ACMA standards.",
+        "tv-wall-mounting": "From older double-brick living rooms to modern renovations in Joondalup, we handle masonry anchoring, recessed cable management and soundbar mounting.",
+    },
+    "yanchep": {
+        "antenna-installation": "Outer northern coastal suburbs like Yanchep, Two Rocks and Eglinton sit further from Perth broadcast towers and face stronger coastal winds and salt spray, making marine-grade hardware and accurate meter alignment essential.",
+        "starlink-installation": "Larger coastal blocks and outer-metro locations around Yanchep and Two Rocks are well suited to Starlink; we use wind-rated roof mounts and weather-sealed cable entries built for WA coastal weather.",
+        "wifi-installation": "Sprawling coastal homes, granny flats and sheds around Yanchep and Eglinton often need hardwired access points or point-to-point links to extend reliable Wi-Fi beyond the main router.",
+        "nbn-relocation": "For Yanchep and Eglinton properties with NBN boxes tucked in garages or front rooms, we relocate connections cleanly and inspect lead-in pathways for coastal wear.",
+        "data-cabling": "We install Cat6 and Cat6a data points across Yanchep, Eglinton and Two Rocks for reliable remote work, streaming and PoE security camera cabling.",
+        "tv-wall-mounting": "We wall-mount TVs cleanly in Yanchep homes and sheltered coastal alfresco areas, using appropriate anchors and concealed cabling.",
+    },
+}
+
+SERVICE_GUIDE_LINKS = {
+    "antenna-installation": ("blog-tv-antenna-reception-perth-coastal-suburbs.html", "TV Reception Problems in Perth’s Coastal Suburbs"),
+    "starlink-installation": ("blog-starlink-roof-installation-perth.html", "Starlink Roof Installation in Perth"),
+    "wifi-installation": ("blog-whole-home-wifi-wifi-7.html", "Whole-Home Wi-Fi &amp; Wi-Fi 7 Upgrades"),
+    "nbn-relocation": ("blog-nbn-connection-relocation-perth.html", "NBN Connection &amp; Box Relocation in Perth"),
+    "data-cabling": ("blog-cat6-cat6a-data-cabling.html", "Cat6 &amp; Cat6a Data Cabling Guide"),
+    "tv-wall-mounting": ("blog-tv-wall-mounting-perth.html", "TV Wall Mounting Perth: Brackets &amp; Cables"),
+}
+
+
 def area_links(page):
     svc, sub = suburb_of(page)
     name, parent, _ = SUBURB_SERVICES[svc]
     town, nearby = SUBURBS[sub]
     others = [s for s in SUBURBS if s != sub]
+    local_note = SUBURB_LOCAL_NOTES.get(sub, {}).get(svc, "")
+    guide_href, guide_title = SERVICE_GUIDE_LINKS[svc]
     # lowercase only generic nouns ("Data cabling"); keep TV, Starlink, Wi-Fi, NBN as written
     lower = name[0].lower() + name[1:] if name.split()[0] in ("Data",) else name
     items = [f'<li><a href="{parent}">{name} across Perth’s northern suburbs</a></li>']
+    items += [f'<li><a href="alkimos.html">Local services from our Alkimos home base</a></li>']
     items += [f'<li><a href="{svc}-{o}.html">{name} in {SUBURBS[o][0]}</a></li>' for o in others]
+    items += [f'<li><a href="{guide_href}">Read our guide: {guide_title}</a></li>']
     more = " · ".join(f'<a href="{s}-{sub}.html">{SUBURB_SERVICES[s][2]}</a>' for s in SUBURB_SERVICES if s != svc)
+    note_p = f'        <p>{local_note}</p>\n' if local_note else ""
     return (f'<section class="area-links" aria-labelledby="area-links-heading">\n'
             f'      <div class="section-inner">\n'
             f'        <h2 id="area-links-heading">{name} in {town} and nearby suburbs</h2>\n'
             f'        <p>Based in Alkimos, we provide {lower} in {town} and nearby {nearby}. '
             f'Same-day and next-day appointments may be available, subject to technician availability and location.</p>\n'
+            f'{note_p}'
             f'        <ul class="area-links-list">\n          ' + "\n          ".join(items) + "\n        </ul>\n"
             f'        <p class="area-links-more">Other services in {town}: {more}</p>\n'
             f'      </div>\n    </section>')
@@ -94,7 +137,7 @@ BLOG_SERVICE = {"blog-cat6-cat6a-data-cabling.html": "data_cabling", "blog-cctv-
                 "blog-tv-antenna-reception-perth-coastal-suburbs.html": "antenna", "blog-tv-wall-mounting-perth.html": "tv_mounting",
                 "blog-whole-home-wifi-wifi-7.html": "wifi"}
 PAGE_TYPE = {"index.html": "home", "about.html": "about", "blog.html": "blog_index", "quote.html": "quote",
-             "thankyou.html": "thank_you", "404.html": "not_found"}
+             "thankyou.html": "thank_you", "404.html": "not_found", "privacy.html": "privacy", "alkimos.html": "suburb"}
 
 
 def analytics_context(page):
@@ -288,6 +331,56 @@ def fix_heading_levels(t):
     return head + body
 
 
+
+BREADCRUMB_TOP_PAGES = {
+    "about.html": "About Us",
+    "blog.html": "Blog",
+    "quote.html": "Request a Quote",
+    "alkimos.html": "Alkimos Services",
+    "privacy.html": "Privacy Policy",
+    "antenna.html": "TV Antenna Installation & Repairs",
+    "starlink.html": "Starlink Installation",
+    "homewifi.html": "Home & Wi-Fi Upgrades",
+    "nbn.html": "NBN Relocation & Troubleshooting",
+    "datait.html": "Data Cabling & I.T. Services",
+    "tvmount.html": "TV Wall Mounting",
+}
+
+
+def breadcrumb_jsonld(page, t):
+    """Return a clean BreadcrumbList JSON-LD <script> block for indexable subpages, or None."""
+    if page in ("index.html", "404.html", "thankyou.html", "wifi.html"):
+        return None
+    items = [("Home", SITE)]
+    sub = suburb_of(page)
+    if sub:
+        svc_slug, sub_slug = sub
+        svc_name, parent, _ = SUBURB_SERVICES[svc_slug]
+        town = SUBURBS[sub_slug][0]
+        items.append((BREADCRUMB_TOP_PAGES.get(parent, svc_name), SITE + parent))
+        items.append((f"{svc_name} {town}", SITE + page))
+    elif page in BLOG_SERVICE:
+        items.append(("Blog", SITE + "blog.html"))
+        m = re.search(r"<h1[^>]*>(.*?)</h1>", t, flags=re.S)
+        label = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip() if m else page
+        items.append((label, SITE + page))
+    elif page in BREADCRUMB_TOP_PAGES:
+        items.append((BREADCRUMB_TOP_PAGES[page], SITE + page))
+    else:
+        return None
+
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": idx, "name": name, "item": url_str}
+            for idx, (name, url_str) in enumerate(items, start=1)
+        ],
+    }
+    body = json.dumps(ld, indent=2, ensure_ascii=False)
+    body = "\n".join("  " + line for line in body.splitlines())
+    return f'<script type="application/ld+json">\n{body}\n  </script>'
+
 # ---------- page transform ----------
 def build_page(page, t):
     sec = section_of(page)
@@ -310,6 +403,10 @@ def build_page(page, t):
     ftr = ftr.replace("{{gbp_link}}", gbp)
     ftr = re.sub(r"\n\s*\n", "\n", ftr)
     t = put_block(t, "footer", ftr, adopt_pattern=r"(?:<!-- FOOTER -->\s*)?<footer\b.*?</footer>")
+    # 3b. BreadcrumbList JSON-LD structured data
+    bc = breadcrumb_jsonld(page, t)
+    if bc:
+        t = put_block(t, "breadcrumbs", bc, insert_before="</head>")
     # 4. Font Awesome was only used for the Facebook icon (now inline SVG)
     t = re.sub(r'\s*<!-- Font Awesome -->', "", t)
     t = re.sub(r'\s*<link rel="stylesheet"\s+href="https://cdnjs\.cloudflare\.com/ajax/libs/font-awesome/[^"]+"[^>]*>', "", t)
