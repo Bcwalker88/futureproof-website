@@ -1,26 +1,27 @@
 /* Future Proof - GA4 analytics events.
  * The gtag() loader/config is in each page's <head> (_partials/gtag.html).
- * The Google Ads tag and Ads conversions were removed in Dec 2026 (no paid campaigns). If Ads campaigns
- * restart, import the GA4 key event generate_lead into Google Ads (GA4 <-> Ads link) instead of re-adding a tag.
  *
- * What is measured (GA4):
+ * Google Ads status (Dec 2026):
+ *  - Google Ads tag and Ads conversion calls remain intentionally disabled (no paid campaigns).
+ *  - Future-ready: when paid campaigns start, either (a) link GA4 <-> Google Ads and import the
+ *    GA4 key event 'generate_lead' directly (recommended, zero code changes), or (b) add a single
+ *    conversion dispatch inside onGenuineLead() below without modifying any HTML page.
+ *
+ * What is measured (GA4, genuine customer visits only):
  *  - click_to_call : someone tapped/clicked a phone link. This is INTENT, not a completed call.
  *  - form_start    : first interaction with a quote form.
  *  - gbp_link_click: click on the footer "Read our Google reviews" link (only once GBP_URL is set).
- *  - generate_lead : fired on thankyou.html ONLY after a successful form submission in this browser
- *                    tab, exactly once, with a transaction_id (unique per lead).
+ *  - generate_lead : fired on thankyou.html ONLY after a genuine (non-test) form submission in this
+ *                    browser tab, exactly once, with a unique transaction_id.
  *
- * Every one of these events also carries (Dec 2026) - register them as GA4 custom dimensions (event scope),
- * see _docs/GA4-ENQUIRY-TRACKING.md:
- *  - page_type / page_service / page_suburb : the page the visitor acted on (read from <body data-page-*>, which
- *        _tools/build.py sets from the file name). For generate_lead this is the page the form was SENT FROM,
- *        not the thank-you page. Non-suburb pages use page_suburb "none".
- *  - entry_page / entry_service / entry_suburb : the landing (first) page of the visit. Kept in this browser
- *        (localStorage, falls back to this tab only) and renewed after 30 minutes without a page view, the same
- *        inactivity rule GA4 uses for sessions.
- *  - lead_page (generate_lead only): path of the page whose form was submitted.
- * Privacy: only fixed page labels and page paths (no query string) are added. Nothing typed into a form is sent
- * except the Service dropdown choice (a fixed list); name, phone, email, address and suburb fields never are.
+ * Test enquiry exclusion (?fp_test=1):
+ *  - Opening any page with ?fp_test=1 (persists for this tab; ?fp_test=0 clears it) labels the
+ *    Formspree email as a test AND completely excludes the session and submission from GA4
+ *    generate_lead, form_start and click_to_call reporting so test enquiries never inflate lead counts.
+ *
+ * Privacy: only fixed page labels and page paths (no query string) are added. Nothing typed into a
+ * form is sent except the Service dropdown choice (a fixed list); name, phone, email, address and
+ * suburb fields never are.
  */
 (function () {
   'use strict';
@@ -34,9 +35,8 @@
     try { return window[kind]; } catch (e) { return null; }
   }
 
-  // Controlled test mode: open any page with ?fp_test=1 (persists for this tab). GA4 events are sent with
-  // debug_mode (visible in GA4 DebugView) and script.js labels the enquiry email as a test.
-  // Use ?fp_test=0 to switch it off.
+  // Controlled test mode: open any page with ?fp_test=1 (persists for this tab).
+  // Formspree emails are clearly labelled as tests and GA4 conversion events are suppressed.
   var TEST = (function () {
     var ss = store('sessionStorage');
     var m = /[?&]fp_test=([01])/.exec(window.location.search);
@@ -45,6 +45,15 @@
       return !!(ss && ss.getItem('fp_test') === '1');
     } catch (e) { return !!(m && m[1] === '1'); }
   })();
+
+  function isTestFormValues(form) {
+    if (!form) return false;
+    var nameEl = form.querySelector('#name');
+    var emailEl = form.querySelector('#email');
+    var nameVal = nameEl ? String(nameEl.value || '').trim() : '';
+    var emailVal = emailEl ? String(emailEl.value || '').trim() : '';
+    return /^(?:test\s+enquiry|automated\s+test)\b/i.test(nameVal) || /^test[-_.]/i.test(emailVal);
+  }
 
   // ---- Page context + landing page --------------------------------------------------------------------------
   var LANDING_KEY = 'fp_landing';
@@ -55,7 +64,6 @@
     return v || fallback;
   }
   function cleanPath(p) {
-    // Path only (never query string or hash). Extensionless URLs (/tvmount) are reported as /tvmount.html.
     p = String(p || '/').split(/[?#]/)[0];
     if (p !== '/' && !/\.[a-z0-9]+$/i.test(p) && p.slice(-1) !== '/') p += '.html';
     return clip(p, '/');
@@ -77,7 +85,6 @@
     if (!s) return PAGE;
     try { saved = JSON.parse(s.getItem(LANDING_KEY) || 'null'); } catch (e) { saved = null; }
     var fresh = saved && saved.path && (now - saved.t) < VISIT_GAP_MS;
-    // The thank-you and 404 pages never start a visit's landing record.
     var landing = fresh ? saved : (PAGE.type === 'thank_you' || PAGE.type === 'not_found' ? null : PAGE);
     if (!landing) return { path: '(unknown)', type: 'other', service: 'general', suburb: 'none' };
     try {
@@ -100,14 +107,21 @@
   }
 
   function track() {
-    if (typeof window.gtag !== 'function') return;
     var args = Array.prototype.slice.call(arguments);
-    if (TEST && args[0] === 'event') {
-      args[2] = args[2] || {};
-      args[2].debug_mode = true;
-      args[2].fp_test = true;
+    if (TEST) {
+      if (typeof console !== 'undefined' && console.info) {
+        console.info('[FPTracking] Test mode active — excluded from GA4:', args[1], args[2] || {});
+      }
+      return;
     }
+    if (typeof window.gtag !== 'function') return;
     window.gtag.apply(window, args);
+  }
+
+  // Future-ready single dispatch point for genuine lead conversions.
+  // GA4 'generate_lead' can be imported directly into Google Ads via GA4 <-> Ads linking.
+  function onGenuineLead(payload, fromPage) {
+    track('event', 'generate_lead', withContext(payload, fromPage));
   }
 
   // 1) Phone-link clicks (intent).
@@ -147,31 +161,56 @@
   // Called by script.js after Formspree confirms the submission, right before redirecting.
   window.FPTracking = {
     isTest: function () { return TEST; },
+    lastExcludedTestLead: null,
     markLeadPending: function (form) {
       var ss = store('sessionStorage');
       if (!ss) return;
       var service = form && form.querySelector('#service') ? form.querySelector('#service').value : '';
       var id = 'lead-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+      var isTestLead = TEST || isTestFormValues(form);
       try {
-        // Page context + landing page are captured here, on the page the form was sent from.
-        ss.setItem(CFG.LEAD_KEY, JSON.stringify({ id: id, form: form ? formName(form) : '', service: service, t: Date.now(),
-                                                  page: PAGE, landing: LANDING }));
-      } catch (e) { /* storage full/blocked: the lead event simply will not be recorded */ }
+        ss.setItem(CFG.LEAD_KEY, JSON.stringify({
+          id: id,
+          form: form ? formName(form) : '',
+          service: service,
+          t: Date.now(),
+          test: isTestLead,
+          page: PAGE,
+          landing: LANDING
+        }));
+      } catch (e) { /* storage full/blocked */ }
     }
   };
 
-  // 3) Thank-you page: record the lead once, only if a genuine submission just happened.
+  // 3) Thank-you page: record the lead once, ONLY for genuine (non-test) submissions.
   if (document.body && document.body.hasAttribute('data-lead-confirmation')) {
     var ss = store('sessionStorage');
     var lead = null;
     try { lead = ss && JSON.parse(ss.getItem(CFG.LEAD_KEY) || 'null'); } catch (e) { lead = null; }
     if (ss) { try { ss.removeItem(CFG.LEAD_KEY); } catch (e) { /* ignore */ } }
     if (lead && lead.id && (Date.now() - lead.t) < CFG.LEAD_MAX_AGE_MS) {
-      var from = lead.page || { path: '(unknown)', type: 'other', service: 'general', suburb: 'none' };
-      if (lead.landing && lead.landing.path) LANDING = lead.landing;
-      track('event', 'generate_lead', withContext({ form_name: lead.form, service: lead.service, transaction_id: lead.id,
-                                                    lead_page: clip(from.path, '(unknown)') }, {
-        type: clip(from.type, 'other'), service: clip(from.service, 'general'), suburb: clip(from.suburb, 'none') }));
+      if (TEST || lead.test) {
+        window.FPTracking.lastExcludedTestLead = lead;
+        if (typeof console !== 'undefined' && console.info) {
+          console.info('[FPTracking] Test enquiry excluded from GA4 generate_lead reporting:', lead.id);
+        }
+      } else {
+        var from = lead.page || { path: '(unknown)', type: 'other', service: 'general', suburb: 'none' };
+        if (lead.landing && lead.landing.path) LANDING = lead.landing;
+        onGenuineLead(
+          {
+            form_name: lead.form,
+            service: lead.service,
+            transaction_id: lead.id,
+            lead_page: clip(from.path, '(unknown)')
+          },
+          {
+            type: clip(from.type, 'other'),
+            service: clip(from.service, 'general'),
+            suburb: clip(from.suburb, 'none')
+          }
+        );
+      }
     }
   }
 })();

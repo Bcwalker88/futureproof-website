@@ -331,6 +331,56 @@ def fix_heading_levels(t):
     return head + body
 
 
+
+BREADCRUMB_TOP_PAGES = {
+    "about.html": "About Us",
+    "blog.html": "Blog",
+    "quote.html": "Request a Quote",
+    "alkimos.html": "Alkimos Services",
+    "privacy.html": "Privacy Policy",
+    "antenna.html": "TV Antenna Installation & Repairs",
+    "starlink.html": "Starlink Installation",
+    "homewifi.html": "Home & Wi-Fi Upgrades",
+    "nbn.html": "NBN Relocation & Troubleshooting",
+    "datait.html": "Data Cabling & I.T. Services",
+    "tvmount.html": "TV Wall Mounting",
+}
+
+
+def breadcrumb_jsonld(page, t):
+    """Return a clean BreadcrumbList JSON-LD <script> block for indexable subpages, or None."""
+    if page in ("index.html", "404.html", "thankyou.html", "wifi.html"):
+        return None
+    items = [("Home", SITE)]
+    sub = suburb_of(page)
+    if sub:
+        svc_slug, sub_slug = sub
+        svc_name, parent, _ = SUBURB_SERVICES[svc_slug]
+        town = SUBURBS[sub_slug][0]
+        items.append((BREADCRUMB_TOP_PAGES.get(parent, svc_name), SITE + parent))
+        items.append((f"{svc_name} {town}", SITE + page))
+    elif page in BLOG_SERVICE:
+        items.append(("Blog", SITE + "blog.html"))
+        m = re.search(r"<h1[^>]*>(.*?)</h1>", t, flags=re.S)
+        label = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip() if m else page
+        items.append((label, SITE + page))
+    elif page in BREADCRUMB_TOP_PAGES:
+        items.append((BREADCRUMB_TOP_PAGES[page], SITE + page))
+    else:
+        return None
+
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": idx, "name": name, "item": url_str}
+            for idx, (name, url_str) in enumerate(items, start=1)
+        ],
+    }
+    body = json.dumps(ld, indent=2, ensure_ascii=False)
+    body = "\n".join("  " + line for line in body.splitlines())
+    return f'<script type="application/ld+json">\n{body}\n  </script>'
+
 # ---------- page transform ----------
 def build_page(page, t):
     sec = section_of(page)
@@ -353,6 +403,10 @@ def build_page(page, t):
     ftr = ftr.replace("{{gbp_link}}", gbp)
     ftr = re.sub(r"\n\s*\n", "\n", ftr)
     t = put_block(t, "footer", ftr, adopt_pattern=r"(?:<!-- FOOTER -->\s*)?<footer\b.*?</footer>")
+    # 3b. BreadcrumbList JSON-LD structured data
+    bc = breadcrumb_jsonld(page, t)
+    if bc:
+        t = put_block(t, "breadcrumbs", bc, insert_before="</head>")
     # 4. Font Awesome was only used for the Facebook icon (now inline SVG)
     t = re.sub(r'\s*<!-- Font Awesome -->', "", t)
     t = re.sub(r'\s*<link rel="stylesheet"\s+href="https://cdnjs\.cloudflare\.com/ajax/libs/font-awesome/[^"]+"[^>]*>', "", t)
