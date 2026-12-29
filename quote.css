@@ -247,14 +247,17 @@ body.quote-page-body header {
   transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
-.service-chip:hover {
-  transform: translateY(-1px);
-  border-color: rgba(84, 210, 255, 0.7);
+@media (hover: hover) and (pointer: fine) {
+  .service-chip:hover {
+    transform: translateY(-1px);
+    border-color: rgba(84, 210, 255, 0.7);
+  }
 }
 
 .service-chip.is-active {
-  background: rgba(84, 210, 255, 0.2);
-  border-color: rgba(84, 210, 255, 0.9);
+  background: rgba(84, 210, 255, 0.24);
+  border-color: rgba(84, 210, 255, 0.95);
+  box-shadow: 0 0 0 1px rgba(84, 210, 255, 0.35);
 }
 
 #quote-form {
@@ -407,9 +410,11 @@ body.quote-page-body header {
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-.btn-quote-submit:hover {
-  transform: translateY(-2px);
-  opacity: 0.95;
+@media (hover: hover) and (pointer: fine) {
+  .btn-quote-submit:hover {
+    transform: translateY(-2px);
+    opacity: 0.95;
+  }
 }
 
 .btn-quote-submit.is-submitting {

@@ -440,16 +440,7 @@ body.nbn-page header {
 	cursor: zoom-in;
 }
 
-.nbn-page .lightbox {
-	position: fixed;
-	inset: 0;
-	display: none;
-	z-index: 9999;
-}
-
-.nbn-page .lightbox.is-open {
-	display: block;
-}
+/* Lightbox open/close animation & layout handled globally by style.css */
 
 .nbn-page .lightbox-backdrop {
 	position: absolute;
@@ -460,7 +451,7 @@ body.nbn-page header {
 .nbn-page .lightbox-content {
 	position: relative;
 	max-width: min(1000px, 92vw);
-	margin: 6vh auto 0;
+	margin: 0;
 	background: #000;
 	border-radius: 14px;
 	overflow: hidden;

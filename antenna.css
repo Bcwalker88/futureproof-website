@@ -540,16 +540,7 @@ body.antenna-page main {
   color: rgba(245,247,255,0.85);
 }
 
-.antenna-page .lightbox {
-  position: fixed;
-  inset: 0;
-  display: none;
-  z-index: 9999;
-}
-
-.antenna-page .lightbox.is-open {
-  display: block;
-}
+/* Lightbox open/close animation & layout handled globally by style.css */
 
 .antenna-page .lightbox-backdrop {
   position: absolute;
@@ -560,7 +551,7 @@ body.antenna-page main {
 .antenna-page .lightbox-content {
   position: relative;
   max-width: min(1000px, 92vw);
-  margin: 6vh auto 0;
+  margin: 0;
   background: #000;
   border-radius: 14px;
   overflow: hidden;
@@ -653,7 +644,6 @@ body.antenna-page .rating-text {
 [data-reveal] {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 0.9s ease, transform 0.9s ease;
 }
 
 [data-reveal].is-visible {

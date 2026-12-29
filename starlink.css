@@ -517,18 +517,7 @@ body.starlink-page main {
 }
 
 /* Lightbox */
-.starlink-page .lightbox {
-  position: fixed;
-  inset: 0;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 120;
-}
-
-.starlink-page .lightbox.is-open {
-  display: flex;
-}
+/* Lightbox open/close animation & layout handled globally by style.css */
 
 .starlink-page .lightbox-backdrop {
   position: absolute;
@@ -600,7 +589,6 @@ body.starlink-page main {
 [data-reveal] {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 0.9s ease, transform 0.9s ease;
 }
 
 [data-reveal].is-visible {

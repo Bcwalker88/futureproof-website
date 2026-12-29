@@ -314,7 +314,6 @@ body.jobs-page main {
 [data-reveal] {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 0.9s ease, transform 0.9s ease;
 }
 
 [data-reveal].is-visible {

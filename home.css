@@ -1,7 +1,5 @@
 /* home.css - Homepage-only styles */
 
-html { scroll-behavior: smooth; }
-
 body.home-page {
   background: radial-gradient(circle at 16% 20%, #141f41, #050814 70%);
   color: var(--brand-white);
@@ -174,8 +172,10 @@ body.home-page header {
   color: var(--brand-white);
 }
 
-.home-page .hero-cta:hover {
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .home-page .hero-cta:hover {
+    transform: translateY(-2px);
+  }
 }
 
 .home-page .hero-meta {
@@ -223,12 +223,22 @@ body.home-page header {
   transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
-.home-page .service-chip:hover,
-.home-page .service-chip:focus-visible,
+@media (hover: hover) and (pointer: fine) {
+  .home-page .service-chip:hover {
+    background: rgba(84, 210, 255, 0.14);
+    border-color: rgba(84, 210, 255, 0.55);
+    transform: translateY(-1px);
+  }
+}
+
+.home-page .service-chip:focus-visible {
+  border-color: rgba(84, 210, 255, 0.8);
+}
+
 .home-page .service-chip.is-active {
-  background: rgba(84, 210, 255, 0.18);
-  border-color: rgba(84, 210, 255, 0.65);
-  transform: translateY(-1px);
+  background: rgba(84, 210, 255, 0.24);
+  border-color: rgba(84, 210, 255, 0.92);
+  box-shadow: 0 0 0 1px rgba(84, 210, 255, 0.35);
 }
 
 .home-page .hero-quick-form {
@@ -324,9 +334,10 @@ body.home-page header {
   box-shadow: 0 22px 45px rgba(12, 93, 255, 0.35);
 }
 
-.home-page .btn-quote-submit:hover,
-.home-page .btn-quote-submit:focus-visible {
-  transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+  .home-page .btn-quote-submit:hover {
+    transform: translateY(-1px);
+  }
 }
 
 .home-page .btn-quote-submit.is-submitting,
@@ -873,8 +884,13 @@ body.home-page header {
     flex-direction: column;
   }
 
+  .home-page .hero-meta {
+    margin-bottom: 14px;
+  }
+
   .home-page .hero-kicker {
     order: 1;
+    margin-top: 2px;
     margin-bottom: 6px;
     font-size: 0.78rem;
   }
@@ -931,16 +947,7 @@ body.home-page header {
 }
 
 /* Lightbox */
-.home-page .lightbox {
-  position: fixed;
-  inset: 0;
-  display: none;
-  z-index: 9999;
-}
-
-.home-page .lightbox.is-open {
-  display: block;
-}
+/* Lightbox open/close animation & layout handled globally by style.css */
 
 .home-page .lightbox-backdrop {
   position: absolute;
@@ -951,7 +958,7 @@ body.home-page header {
 .home-page .lightbox-content {
   position: relative;
   max-width: min(1000px, 92vw);
-  margin: 6vh auto 0;
+  margin: 0;
   background: #000;
   border-radius: 14px;
   overflow: hidden;
@@ -1015,11 +1022,10 @@ body.home-page header {
   letter-spacing: 2px;
 }
 
-/* Reveal on scroll */
+/* Reveal on scroll (handled globally by style.css) */
 [data-reveal] {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 0.9s ease, transform 0.9s ease;
 }
 
 [data-reveal].is-visible {
