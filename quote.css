@@ -411,21 +411,56 @@ body.quote-page-body header {
   text-align: center;
 }
 
+#quote-form,
+#quote,
+.quote-form-card {
+  scroll-margin-top: 130px;
+}
+
+.quote-hero-inner > *,
+.quote-layout > * {
+  min-width: 0;
+}
+
 @media (max-width: 980px) {
   .quote-hero-inner,
   .quote-layout {
     grid-template-columns: 1fr;
   }
 
-  .hero-right,
-  .quote-left-rail {
+  .quote-form-card {
     order: -1;
   }
 }
 
 @media (max-width: 700px) {
   .quote-hero {
-    padding: 118px 16px 26px;
+    padding: 24px 16px 18px;
+  }
+
+  .quote-hero h1 {
+    font-size: clamp(1.65rem, 6.2vw, 2.15rem);
+  }
+
+  .hero-trust {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .hero-trust article {
+    padding: 10px 8px;
+  }
+
+  .trust-value {
+    font-size: 1rem;
+  }
+
+  .trust-label {
+    font-size: 0.76rem;
+  }
+
+  .hero-right {
+    display: none;
   }
 
   .quote-builder {

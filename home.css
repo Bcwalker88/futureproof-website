@@ -865,7 +865,45 @@ body.home-page header {
 
 @media (max-width: 600px) {
   .home-page .hero {
-    padding: 90px 16px 70px;
+    padding: 20px 16px 52px;
+  }
+
+  .home-page .hero-content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .home-page .hero-kicker {
+    order: 1;
+    margin-bottom: 6px;
+    font-size: 0.78rem;
+  }
+
+  .home-page .hero h1 {
+    order: 2;
+    font-size: clamp(1.65rem, 6.2vw, 2.15rem);
+    margin: 4px 0 10px;
+  }
+
+  .home-page .hero-subtitle {
+    order: 3;
+    font-size: 0.98rem;
+    margin-bottom: 14px;
+  }
+
+  .home-page .hero-actions {
+    order: 4;
+    margin: 6px 0 16px;
+  }
+
+  .home-page .rating-social {
+    order: 5;
+    margin-top: 4px;
+  }
+
+  .home-page .hero-response-grid {
+    order: 6;
+    margin-top: 14px;
   }
 
   .home-page .hero-card {

@@ -286,8 +286,28 @@ body.wifi-page main {
 .hero-panel dl {
   margin: 12px 0 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(120px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
+}
+
+.hero-panel dl > div {
+  min-width: 0;
+}
+
+@media (max-width: 520px) {
+  .hero-panel dl {
+    gap: 8px;
+  }
+
+  .hero-panel dt {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+  }
+
+  .hero-panel dd {
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+  }
 }
 
 .hero-panel dt {

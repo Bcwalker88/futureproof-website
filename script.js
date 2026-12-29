@@ -226,15 +226,78 @@ document.addEventListener("DOMContentLoaded", () => {
         updateActiveChip();
         updateConditionalFields();
       });
+      // Prefill service and suburb from URL query parameters (?service=...&suburb=...)
+      const params = new URLSearchParams(window.location.search);
+      const serviceParam = (params.get("service") || "").trim().toLowerCase();
+      if (serviceParam) {
+        const aliasMap = {
+          antenna: "Antenna Installation",
+          "antenna-installation": "Antenna Installation",
+          starlink: "Starlink Installation",
+          "starlink-installation": "Starlink Installation",
+          wifi: "Home & Wi-Fi Upgrades",
+          homewifi: "Home & Wi-Fi Upgrades",
+          "wifi-installation": "Home & Wi-Fi Upgrades",
+          nbn: "NBN Relocation & Troubleshooting",
+          "nbn-relocation": "NBN Relocation & Troubleshooting",
+          data: "Data Cabling & I.T. Services",
+          datait: "Data Cabling & I.T. Services",
+          "data-cabling": "Data Cabling & I.T. Services",
+          tvmount: "TV Wall Mounting",
+          "tv-wall-mounting": "TV Wall Mounting",
+          tv: "TV Wall Mounting",
+          cctv: "CCTV & Security Cameras",
+          security: "CCTV & Security Cameras"
+        };
+        const mapped = aliasMap[serviceParam];
+        const options = Array.from(serviceSelect.options);
+        const match = options.find((opt) =>
+          (mapped && opt.value === mapped) ||
+          opt.value.toLowerCase() === serviceParam ||
+          opt.text.toLowerCase() === serviceParam
+        );
+        if (match) serviceSelect.value = match.value;
+      }
+      const suburbParam = (params.get("suburb") || "").trim();
+      const suburbInput = quoteForm.querySelector("#suburb");
+      if (suburbParam && suburbInput && !suburbInput.value) {
+        suburbInput.value = suburbParam;
+      }
+
       updateActiveChip();
       updateConditionalFields();
     }
 
+    const normaliseAustralianPhone = (raw) => {
+      const cleaned = (raw || "").trim().replace(/[\s().-]+/g, "");
+      if (!cleaned) return "";
+      let digits = cleaned;
+      if (digits.startsWith("+61")) digits = "0" + digits.slice(3);
+      else if (digits.startsWith("0061")) digits = "0" + digits.slice(4);
+      else if (/^61[23478]\d{8}$/.test(digits)) digits = "0" + digits.slice(2);
+      return digits;
+    };
+
+    const isValidAustralianPhone = (raw) => {
+      const norm = normaliseAustralianPhone(raw);
+      if (!/^\d+$/.test(norm)) return false;
+      // Reject obvious fake repeated digits (e.g. 0400000000, 0811111111)
+      if (/^0[23478](\d)\1{7}$/.test(norm)) return false;
+      // Mobile: 04XX XXX XXX
+      if (/^04\d{8}$/.test(norm)) return true;
+      // Landline (NSW/ACT 02, VIC/TAS 03, QLD 07, WA/SA/NT 08)
+      if (/^0[2378]\d{8}$/.test(norm)) return true;
+      // 1300 / 1800 (10 digits) and 13 (6 digits)
+      if (/^(?:1300|1800)\d{6}$/.test(norm) || /^13\d{4}$/.test(norm)) return true;
+      return false;
+    };
+
     const validatePhone = () => {
       if (!phoneInput) return true;
-      const digits = phoneInput.value.replace(/\D/g, "");
-      const isValid = digits.length >= 9 && digits.length <= 10;
-      phoneInput.setCustomValidity(isValid ? "" : "Please enter a valid Australian phone number.");
+      const isValid = isValidAustralianPhone(phoneInput.value);
+      phoneInput.setCustomValidity(
+        isValid ? "" : "Please enter a valid Australian phone number (e.g. 04XX XXX XXX, +61 4XX XXX XXX, or 08 XXXX XXXX)."
+      );
       return isValid;
     };
 
