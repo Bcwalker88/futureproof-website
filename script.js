@@ -276,11 +276,19 @@ document.addEventListener("DOMContentLoaded", () => {
           payload.append("_subject", "TEST enquiry - please ignore (website form test)");
           payload.append("Test submission", "YES - website form test, please ignore");
         }
-        const response = await fetch(quoteForm.action, {
-          method: "POST",
-          body: payload,
-          headers: { Accept: "application/json" }
-        });
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 15000);
+        let response;
+        try {
+          response = await fetch(quoteForm.action, {
+            method: "POST",
+            body: payload,
+            headers: { Accept: "application/json" },
+            signal: controller.signal
+          });
+        } finally {
+          clearTimeout(timeoutId);
+        }
 
         if (!response.ok) {
           throw new Error("Quote request failed");
@@ -291,7 +299,9 @@ document.addEventListener("DOMContentLoaded", () => {
         window.location.href = redirectUrl;
       } catch (error) {
         if (feedback) {
-          feedback.textContent = "Something went wrong sending your request. Please try again or call 0493 819 163.";
+          feedback.textContent = (error && error.name === "AbortError")
+            ? "The request timed out. Please try again or call 0493 819 163."
+            : "Something went wrong sending your request. Please try again or call 0493 819 163.";
           feedback.classList.remove("is-success");
         }
 

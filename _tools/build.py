@@ -94,7 +94,7 @@ BLOG_SERVICE = {"blog-cat6-cat6a-data-cabling.html": "data_cabling", "blog-cctv-
                 "blog-tv-antenna-reception-perth-coastal-suburbs.html": "antenna", "blog-tv-wall-mounting-perth.html": "tv_mounting",
                 "blog-whole-home-wifi-wifi-7.html": "wifi"}
 PAGE_TYPE = {"index.html": "home", "about.html": "about", "blog.html": "blog_index", "quote.html": "quote",
-             "thankyou.html": "thank_you", "404.html": "not_found"}
+             "thankyou.html": "thank_you", "404.html": "not_found", "privacy.html": "privacy"}
 
 
 def analytics_context(page):

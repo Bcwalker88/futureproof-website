@@ -210,17 +210,17 @@
               <div class="form-grid two-col">
                 <div class="form-row">
                   <label for="name">Full name</label>
-                  <input type="text" id="name" name="Name" autocomplete="name" required />
+                  <input type="text" id="name" name="Name" autocomplete="name" maxlength="100" required />
                 </div>
 
                 <div class="form-row">
                   <label for="phone">Mobile number</label>
-                  <input type="tel" id="phone" name="Phone" placeholder="04XXXXXXXX" autocomplete="tel" required />
+                  <input type="tel" id="phone" name="Phone" placeholder="04XXXXXXXX" autocomplete="tel" maxlength="25" required />
                 </div>
 
                 <div class="form-row wide">
                   <label for="email">Email address</label>
-                  <input type="email" id="email" name="Email" autocomplete="email" required />
+                  <input type="email" id="email" name="Email" autocomplete="email" maxlength="120" required />
                 </div>
               </div>
             </fieldset>
@@ -243,7 +243,7 @@
 
                 <div class="form-row wide">
                   <label for="address">Property address</label>
-                  <input type="text" id="address" name="Address" autocomplete="street-address" required />
+                  <input type="text" id="address" name="Address" autocomplete="street-address" maxlength="200" required />
                   <small class="field-hint">Enter the property's street address, suburb and postcode.</small>
                 </div>
 
@@ -279,7 +279,7 @@
 
               <div class="form-row">
                 <label for="message">Project details</label>
-                <textarea id="message" name="Message" rows="5"
+                <textarea id="message" name="Message" rows="5" maxlength="2000"
                   placeholder="Describe the issue, current setup, and what result you want."></textarea>
               </div>
             </fieldset>
@@ -288,7 +288,7 @@
 
             <label class="consent-row" for="consent">
               <input type="checkbox" id="consent" name="Consent" required>
-              <span>I agree to be contacted about this quote request.</span>
+              <span>I agree to be contacted about this quote request and have read the <a href="privacy.html">Privacy Policy</a>.</span>
             </label>
 
             <p class="form-feedback" id="quote-feedback" aria-live="polite"></p>
@@ -329,7 +329,7 @@
         </ul>
       </nav>
     </div>
-    <p class="footer-legal">&copy; 2026 Future Proof Antenna &amp; Cabling Services · ACMA cabling registration <span class="footer-license">T44288</span></p>
+    <p class="footer-legal">&copy; 2026 Future Proof Antenna &amp; Cabling Services · ACMA cabling registration <span class="footer-license">T44288</span> · <a href="privacy.html">Privacy Policy</a></p>
   </footer>
   <!-- fp:footer:end -->
 
