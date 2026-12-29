@@ -1,0 +1,28 @@
+name: Site Build & Quality Checks
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow for image EXIF verification
+        run: python3 -m pip install --quiet pillow
+
+      - name: Verify shared partials are in sync
+        run: python3 _tools/build.py --check
+
+      - name: Run full site integrity, SEO, link and EXIF checks
+        run: python3 _tools/check.py

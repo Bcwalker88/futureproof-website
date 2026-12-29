@@ -103,33 +103,65 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // === Lightbox (ONLY if it exists on the page) ===
+  // === Unified accessible lightbox (WebP with JPEG fallback, focus trap, Escape, focus restore) ===
   const lightbox = document.querySelector(".lightbox");
 
   if (lightbox) {
-    const lightboxImage = lightbox.querySelector(".lightbox-image");
-    const lightboxCaption = lightbox.querySelector(".lightbox-caption");
+    const lightboxImage = lightbox.querySelector(".lightbox-image, #lightbox-img");
+    const lightboxCaption = lightbox.querySelector(".lightbox-caption, #lightbox-caption");
+    const lightboxContent = lightbox.querySelector(".lightbox-content");
+    const closeBtn = lightbox.querySelector(".lightbox-close, button[data-close='true']");
     const lightboxTriggers = document.querySelectorAll(".starlink-page .hero-frame");
-    const galleryLightboxLinks = document.querySelectorAll(".gallery-lightbox");
+    const galleryLightboxLinks = document.querySelectorAll(".gallery-lightbox, .job-lightbox");
     let lastFocus = null;
 
-    const openLightbox = (src, alt, caption) => {
-      if (!lightboxImage) return;
+    const getFocusable = () => {
+      if (!lightboxContent) return closeBtn ? [closeBtn] : [];
+      return Array.from(
+        lightboxContent.querySelectorAll(
+          'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((el) => !el.hasAttribute("hidden"));
+    };
+
+    const toWebpCandidate = (src) => {
+      if (!src || /\.webp(?:\?|$)/i.test(src)) return src;
+      return src.replace(/\.(?:jpe?g|png)(?=\?|$)/i, ".webp");
+    };
+
+    const openLightbox = (src, alt, caption, fallbackSrc) => {
+      if (!lightboxImage || !src) return;
       lastFocus = document.activeElement;
-      lightboxImage.src = src;
+      const webpSrc = toWebpCandidate(src);
+      const fallback = fallbackSrc || src;
+      lightboxImage.onerror = () => {
+        if (lightboxImage.src !== fallback && fallback !== webpSrc) {
+          lightboxImage.onerror = null;
+          lightboxImage.src = fallback;
+        }
+      };
+      lightboxImage.src = webpSrc;
       lightboxImage.alt = alt || "";
       if (lightboxCaption) {
         lightboxCaption.textContent = caption || "";
       }
       lightbox.classList.add("is-open");
       lightbox.setAttribute("aria-hidden", "false");
-      const closeBtn = lightbox.querySelector("[data-close='true']");
+      document.body.style.overflow = "hidden";
       if (closeBtn && closeBtn.focus) closeBtn.focus();
     };
 
     const closeLightbox = () => {
+      if (!lightbox.classList.contains("is-open")) return;
       lightbox.classList.remove("is-open");
       lightbox.setAttribute("aria-hidden", "true");
+      if (lightboxImage) {
+        lightboxImage.onerror = null;
+        lightboxImage.removeAttribute("src");
+        lightboxImage.alt = "";
+      }
+      if (lightboxCaption) lightboxCaption.textContent = "";
+      document.body.style.overflow = "";
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     };
 
@@ -139,7 +171,12 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!image) return;
 
       const openFromFigure = () => {
-        openLightbox(image.getAttribute("src"), image.getAttribute("alt"), caption ? caption.textContent : "");
+        openLightbox(
+          image.getAttribute("src"),
+          image.getAttribute("alt"),
+          caption ? caption.textContent : "",
+          image.getAttribute("src")
+        );
       };
 
       figure.addEventListener("click", openFromFigure);
@@ -157,10 +194,12 @@ document.addEventListener("DOMContentLoaded", () => {
         const image = link.querySelector("img");
         const figure = link.closest("figure");
         const caption = figure ? figure.querySelector("figcaption") : null;
+        const href = link.getAttribute("href");
         openLightbox(
-          link.getAttribute("href"),
+          link.dataset.webp || href,
           image ? image.getAttribute("alt") : "",
-          link.dataset.caption || (caption ? caption.textContent : "")
+          link.dataset.caption || (caption ? caption.textContent : ""),
+          link.dataset.fallback || href
         );
       });
     });
@@ -172,8 +211,27 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && lightbox.classList.contains("is-open")) {
+      if (!lightbox.classList.contains("is-open")) return;
+      if (e.key === "Escape") {
         closeLightbox();
+        return;
+      }
+      if (e.key === "Tab") {
+        const focusable = getFocusable();
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !lightbox.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last || !lightbox.contains(document.activeElement)) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
       }
     });
   }

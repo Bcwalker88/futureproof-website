@@ -42,11 +42,6 @@
   <!-- Space Grotesk, self-hosted (same Google Fonts v22 files, SIL OFL - fonts/OFL.txt): no third-party
        render-blocking request, and the preload lets the font arrive before first paint (no layout shift) -->
   <link rel="preload" as="font" href="fonts/space-grotesk-latin.woff2" type="font/woff2" crossorigin>
-  <style>
-    @font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/space-grotesk-vietnamese.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
-    @font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/space-grotesk-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-    @font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/space-grotesk-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-  </style>
 
   <!-- Local Business Schema -->
   <script type="application/ld+json">
@@ -540,7 +535,7 @@
     <div class="jobs-grid">
 
       <figure class="job-card">
-        <a href="images/tv-antenna-installation-butler-wa.jpeg" class="job-lightbox"
+        <a href="images/tv-antenna-installation-butler-wa.webp" data-fallback="images/tv-antenna-installation-butler-wa.jpeg" class="job-lightbox"
           data-caption="TV Antenna Upgrade • Perth, WA">
           <picture><source type="image/webp" srcset="images/tv-antenna-installation-butler-wa-480.webp 360w, images/tv-antenna-installation-butler-wa-960.webp 720w, images/tv-antenna-installation-butler-wa.webp 1200w" sizes="(max-width: 600px) 92vw, 480px"><img src="images/tv-antenna-installation-butler-wa.jpeg"
             alt="TV antenna on a Colorbond roof in a new estate"
@@ -556,7 +551,7 @@
       </figure>
 
       <figure class="job-card">
-        <a href="images/tv-antenna-installation-perth-wa.jpeg" class="job-lightbox"
+        <a href="images/tv-antenna-installation-perth-wa.webp" data-fallback="images/tv-antenna-installation-perth-wa.jpeg" class="job-lightbox"
           data-caption="TV Antenna Upgrade • Perth, WA">
           <picture><source type="image/webp" srcset="images/tv-antenna-installation-perth-wa-480.webp 360w, images/tv-antenna-installation-perth-wa-960.webp 720w, images/tv-antenna-installation-perth-wa.webp 1200w" sizes="(max-width: 600px) 92vw, 480px"><img src="images/tv-antenna-installation-perth-wa.jpeg"
             alt="TV antenna installation in Perth WA"
@@ -572,7 +567,7 @@
       </figure>
 
       <figure class="job-card">
-        <a href="images/starlink-installation-eglinton-wa.jpg" class="job-lightbox"
+        <a href="images/starlink-installation-eglinton-wa.webp" data-fallback="images/starlink-installation-eglinton-wa.jpg" class="job-lightbox"
           data-caption="Starlink Install • Perth, WA">
           <picture><source type="image/webp" srcset="images/starlink-installation-eglinton-wa-480.webp 480w, images/starlink-installation-eglinton-wa-960.webp 960w, images/starlink-installation-eglinton-wa.webp 1600w" sizes="(max-width: 600px) 92vw, 480px"><img src="images/starlink-installation-eglinton-wa.jpg"
             alt="Starlink dish mounted on a Colorbond roof"
@@ -588,7 +583,7 @@
       </figure>
 
       <figure class="job-card">
-        <a href="images/home-wifi-upgrade.jpeg" class="job-lightbox"
+        <a href="images/home-wifi-upgrade.webp" data-fallback="images/home-wifi-upgrade.jpeg" class="job-lightbox"
           data-caption="Wi-Fi Upgrade • Perth, WA">
           <picture><source type="image/webp" srcset="images/home-wifi-upgrade-480.webp 360w, images/home-wifi-upgrade-960.webp 720w, images/home-wifi-upgrade.webp 1200w" sizes="(max-width: 600px) 92vw, 480px"><img src="images/home-wifi-upgrade.jpeg"
             alt="Ceiling-mounted Wi-Fi access point"
@@ -709,86 +704,6 @@
 
   <!-- Scripts -->
   <script src="script.js" defer></script>
-
-  <script>
-    (function () {
-      const lightbox = document.getElementById('lightbox');
-      const lightboxContent = lightbox.querySelector('.lightbox-content');
-      const closeButton = lightbox.querySelector('.lightbox-close');
-      const lbImg = document.getElementById('lightbox-img');
-      const lbCaption = document.getElementById('lightbox-caption');
-      let lastFocusedElement = null;
-
-      const getFocusableElements = () => {
-        return Array.from(lightboxContent.querySelectorAll(
-          'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
-        )).filter((el) => !el.hasAttribute('hidden'));
-      };
-
-      function openLightbox(src, caption, alt) {
-        lastFocusedElement = document.activeElement;
-        lbImg.src = src;
-        lbImg.alt = alt || '';
-        lbCaption.textContent = caption || '';
-        lightbox.classList.add('is-open');
-        lightbox.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-        if (closeButton) closeButton.focus();
-      }
-
-      function closeLightbox() {
-        lightbox.classList.remove('is-open');
-        lightbox.setAttribute('aria-hidden', 'true');
-        lbImg.src = '';
-        lbImg.alt = '';
-        lbCaption.textContent = '';
-        document.body.style.overflow = '';
-        if (lastFocusedElement) lastFocusedElement.focus();
-      }
-
-      document.querySelectorAll('.job-lightbox').forEach(link => {
-        link.addEventListener('click', e => {
-          e.preventDefault();
-          const img = link.querySelector('img');
-          openLightbox(
-            link.getAttribute('href'),
-            link.dataset.caption || '',
-            img ? img.alt : ''
-          );
-        });
-      });
-
-      lightbox.addEventListener('click', e => {
-        if (e.target.dataset.close === 'true') closeLightbox();
-      });
-
-      document.addEventListener('keydown', e => {
-        if (!lightbox.classList.contains('is-open')) return;
-
-        if (e.key === 'Escape') {
-          closeLightbox();
-          return;
-        }
-
-        if (e.key === 'Tab') {
-          const focusable = getFocusableElements();
-          if (!focusable.length) return;
-
-          const first = focusable[0];
-          const last = focusable[focusable.length - 1];
-          const active = document.activeElement;
-
-          if (e.shiftKey && active === first) {
-            e.preventDefault();
-            last.focus();
-          } else if (!e.shiftKey && active === last) {
-            e.preventDefault();
-            first.focus();
-          }
-        }
-      });
-    })();
-  </script>
 
 </body>
 </html>
