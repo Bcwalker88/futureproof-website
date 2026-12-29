@@ -1026,3 +1026,8 @@ body.home-page header {
   opacity: 1;
   transform: translateY(0);
 }
+
+.consent-row a {
+  color: #54d2ff;
+  text-decoration: underline;
+}

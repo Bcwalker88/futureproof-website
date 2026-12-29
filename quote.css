@@ -355,6 +355,19 @@ body.quote-page-body header {
   border: 0;
 }
 
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+}
+
+.consent-row a {
+  color: #54d2ff;
+  text-decoration: underline;
+}
+
 .consent-row {
   display: flex;
   gap: 10px;
