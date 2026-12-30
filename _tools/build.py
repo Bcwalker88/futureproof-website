@@ -24,7 +24,7 @@ SITE = "https://futureproofantenna.com.au/"
 # Google Business Profile URL (e.g. https://maps.app.goo.gl/... or https://g.page/r/...). Empty = nothing shown.
 # When set, the next build adds a "Read our Google reviews" link to every footer (GA4 event gbp_link_click) and the
 # profile to the LocalBusiness "sameAs" structured data. Steps: _docs/GA4-ENQUIRY-TRACKING.md section 6.
-GBP_URL = ""
+GBP_URL = "https://www.google.com/maps/place/Future+Proof+Antenna+and+Cabling/@-31.7853155,116.0937433,10z/data=!4m8!3m7!1s0x2b3bba41448664b1:0x37b36f3abed71dd7!8m2!3d-31.7853155!4d116.0937433!9m1!1b1!16s%2Fg%2F11ymsntrs_"
 BUSINESS = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
