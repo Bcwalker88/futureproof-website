@@ -1,0 +1,253 @@
+/* Recent Starlink Gen 3 installation in Yanchep, WA */
+.install-showcase {
+  padding: 76px 0;
+  scroll-margin-top: 120px;
+}
+
+.home-install-showcase {
+  max-width: 1100px;
+  margin: 40px auto 0;
+  padding: 28px;
+  border: 1px solid var(--surface-border);
+  border-top: 4px solid var(--brand-amber);
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: var(--shadow-card);
+  text-align: left;
+}
+
+.home-install-showcase + .jobs-grid {
+  margin-top: 24px;
+}
+
+.install-heading {
+  margin-bottom: 28px;
+  text-align: left;
+}
+
+main .install-showcase .install-kicker,
+main .home-install-showcase .install-kicker {
+  display: inline-flex;
+  margin: 0 0 12px;
+  padding: 5px 12px;
+  border: 1px solid var(--brand-amber-border);
+  border-radius: 999px;
+  background: var(--brand-amber-soft);
+  color: #92400e;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+.install-heading h2,
+.install-heading h3 {
+  margin: 0 0 12px;
+  color: var(--text-dark);
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  line-height: 1.2;
+}
+
+.home-install-showcase .install-heading h3 {
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+}
+
+main .install-showcase .install-lede,
+main .home-install-showcase .install-lede {
+  max-width: none;
+  margin: 0;
+  color: var(--text-body);
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.install-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 0.75fr) minmax(0, 0.49fr) minmax(0, 0.49fr);
+  gap: 18px;
+  text-align: left;
+}
+
+main .install-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--surface-border);
+  border-radius: 18px;
+  background: #ffffff;
+  color: var(--text-dark);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+main .install-card .install-photo {
+  display: block;
+  flex: 0 0 auto;
+  overflow: hidden;
+  background: #e8edf3;
+  cursor: zoom-in;
+  text-decoration: none;
+}
+
+main .install-card.install-screen .install-photo {
+  background: #050505;
+}
+
+main .install-card .install-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+main .install-card .install-caption {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 15px 16px 16px;
+  background: #ffffff;
+  color: var(--text-body);
+  line-height: 1.4;
+}
+
+.install-caption strong {
+  color: var(--text-dark);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.install-caption span {
+  color: var(--text-subtle);
+  font-size: 0.87rem;
+}
+
+.install-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: 20px;
+  text-align: left;
+}
+
+main .install-showcase .install-footer p,
+main .home-install-showcase .install-footer p {
+  margin: 0;
+  color: var(--text-subtle);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+main .install-showcase .install-footer a,
+main .home-install-showcase .install-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--brand-link);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+main .install-card .install-photo:focus-visible {
+  outline: 3px solid var(--brand-link);
+  outline-offset: -3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  main .install-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--brand-amber);
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+  }
+}
+
+main .install-card .install-photo:active {
+  opacity: 0.88;
+}
+
+@media (max-width: 980px) {
+  .install-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .install-showcase {
+    padding: 48px 0;
+  }
+  .install-showcase .section-inner {
+    padding: 0 16px;
+  }
+  .home-install-showcase {
+    margin-top: 28px;
+    padding: 14px;
+    border-radius: 18px;
+  }
+  .install-heading {
+    margin-bottom: 20px;
+  }
+  .install-grid {
+    gap: 10px;
+  }
+  main .install-card {
+    border-radius: 12px;
+  }
+  main .install-card .install-photo img {
+    height: auto;
+    aspect-ratio: 3 / 4;
+  }
+  main .install-card.install-screen .install-photo img {
+    aspect-ratio: 1 / 2;
+  }
+  main .install-card .install-caption {
+    padding: 10px;
+  }
+  .install-caption strong {
+    font-size: 0.88rem;
+  }
+  .install-caption span {
+    font-size: 0.78rem;
+  }
+  .install-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin-top: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main .install-card {
+    transition: none;
+  }
+  main .install-card:hover {
+    transform: none;
+  }
+}
+
+/* Give Starlink FAQ controls a comfortably sized tap and click area. */
+.starlink-page .starlink-faq details {
+  padding: 0 20px;
+}
+.starlink-page .starlink-faq details + details {
+  margin-top: 10px;
+}
+.starlink-page .starlink-faq summary {
+  min-height: 48px;
+  padding: 12px 0;
+  cursor: pointer;
+}
+.starlink-page .starlink-faq details > p {
+  margin: 0 0 16px;
+}
