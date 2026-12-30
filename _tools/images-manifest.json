@@ -288,6 +288,66 @@
    "starlink-installation-eglinton-wa.webp": 116366
   }
  },
+ "starlink-installation-yanchep-aligned.jpg": {
+  "bytes_after": 71667,
+  "bytes_before": 445518,
+  "out_sha": "f18d96c426d59ffa8dd947561fa151e0c8f1fbef4d4bec62368f3c7e036aa6fa",
+  "size": [
+   588,
+   1200
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "starlink-installation-yanchep-aligned-480.webp": 12968,
+   "starlink-installation-yanchep-aligned-960.webp": 31698,
+   "starlink-installation-yanchep-aligned.webp": 41096
+  }
+ },
+ "starlink-installation-yanchep-colorbond-top.jpg": {
+  "bytes_after": 216676,
+  "bytes_before": 5699831,
+  "out_sha": "bb5480c5a2dca85d7c4c5235fde9c155cb5eb4475d2f4e086464288f9099b069",
+  "size": [
+   900,
+   1200
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "starlink-installation-yanchep-colorbond-top-480.webp": 32000,
+   "starlink-installation-yanchep-colorbond-top-960.webp": 100908,
+   "starlink-installation-yanchep-colorbond-top.webp": 147036
+  }
+ },
+ "starlink-installation-yanchep-roof-mount.jpg": {
+  "bytes_after": 178084,
+  "bytes_before": 4209925,
+  "out_sha": "7d55bcb5ba0a86c947e083d0ae9d4b3a816105fba213a4b291635cc81f101876",
+  "size": [
+   900,
+   1200
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "starlink-installation-yanchep-roof-mount-480.webp": 25270,
+   "starlink-installation-yanchep-roof-mount-960.webp": 81124,
+   "starlink-installation-yanchep-roof-mount.webp": 117740
+  }
+ },
+ "starlink-installation-yanchep-speed-test.jpg": {
+  "bytes_after": 40115,
+  "bytes_before": 259320,
+  "out_sha": "6c36086a1fcedd37fad9018f68aff4b4eff282247f32a7ec161c781cd88aaf40",
+  "size": [
+   584,
+   1200
+  ],
+  "src_sha_before": null,
+  "webp": {
+   "starlink-installation-yanchep-speed-test-480.webp": 6660,
+   "starlink-installation-yanchep-speed-test-960.webp": 16068,
+   "starlink-installation-yanchep-speed-test.webp": 21410
+  }
+ },
  "tv-antenna-installation-butler-wa.jpeg": {
   "bytes_after": 247047,
   "bytes_before": 689926,
