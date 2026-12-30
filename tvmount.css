@@ -33,7 +33,15 @@ body.tvmount-page header {
 }
 
 .tvmount-page [data-reveal] {
-  animation: tmFade 0.5s ease both;
+  animation: tmFade 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tvmount-page [data-reveal] {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* The hero is the first thing seen: show it immediately (the 0.5s fade made it feel ~0.5s slower than other pages) */
@@ -662,3 +670,88 @@ body.tvmount-page.js-ready [data-reveal].is-visible {
 .tvmount-page main .mount-cta p a:not(.hero-cta):not(.pricing-cta),
 .tvmount-page main .mount-cta p a:not(.hero-cta):not(.pricing-cta):hover,
 .tvmount-page main .mount-cta p a:not(.hero-cta):not(.pricing-cta):focus-visible { color: #ffffff; }
+
+
+/* === Clean Light + Slate Navy + Warm Amber Refresh === */
+body.tvmount-page {
+  background: var(--brand-soft);
+  color: var(--text-dark);
+}
+.tvmount-page .tvmount-hero {
+  background: linear-gradient(145deg, #0b1120 0%, #16223d 62%, #1d3563 100%);
+  color: #ffffff;
+}
+.tvmount-page .tvmount-hero .hero-kicker {
+  color: #fcd34d;
+  border-color: rgba(252, 211, 77, 0.35);
+}
+.tvmount-page .hero-cta.phone { background: var(--brand-amber); color: var(--brand-midnight); border-color: var(--brand-amber); font-weight: 800; }
+.tvmount-page .hero-cta.quote { background: #ffffff; color: var(--brand-midnight); border-color: #ffffff; font-weight: 700; }
+
+.tvmount-page main section:not(.tvmount-hero):not(.mount-cta) {
+  background: var(--brand-soft);
+  color: var(--text-dark);
+}
+.tvmount-page main section:not(.tvmount-hero):not(.mount-cta):nth-of-type(even) {
+  background: #ffffff;
+}
+.tvmount-page main section:not(.tvmount-hero):not(.mount-cta) .section-kicker {
+  background: var(--brand-amber-soft);
+  color: #92400e;
+  border: 1px solid var(--brand-amber-border);
+}
+.tvmount-page main section:not(.tvmount-hero):not(.mount-cta) h2,
+.tvmount-page main section:not(.tvmount-hero):not(.mount-cta) h3,
+.tvmount-page .pricing-price {
+  color: var(--text-dark);
+}
+.tvmount-page main section:not(.tvmount-hero):not(.mount-cta) p,
+.tvmount-page main section:not(.tvmount-hero):not(.mount-cta) li,
+.tvmount-page .proof-grid figcaption {
+  color: var(--text-body);
+}
+.tvmount-page .pricing-card,
+.tvmount-page .service-grid article,
+.tvmount-page .process-grid article,
+.tvmount-page .faq-grid article,
+.tvmount-page .proof-grid figure {
+  background: #ffffff;
+  color: var(--text-dark);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-card);
+}
+.tvmount-page .pricing-card.featured {
+  background: #ffffff;
+  border: 2px solid var(--brand-amber);
+}
+.tvmount-page .pricing-card.featured .pricing-tag {
+  background: var(--brand-amber-soft);
+  color: #92400e;
+  border: 1px solid var(--brand-amber-border);
+}
+.tvmount-page .pricing-cta,
+.tvmount-page .pricing-card.featured .pricing-cta {
+  background: var(--brand-amber);
+  color: var(--brand-midnight);
+  border-color: var(--brand-amber);
+  font-weight: 800;
+}
+.tvmount-page main section:not(.tvmount-hero):not(.mount-cta) a:not(.hero-cta):not(.pricing-cta) {
+  color: var(--brand-link);
+}
+.tvmount-page .mount-cta {
+  background: linear-gradient(135deg, #0b1120 0%, #16223d 100%);
+  color: #ffffff;
+}
+.tvmount-page .mount-cta h2,
+.tvmount-page .mount-cta p { color: #ffffff; }
+.tvmount-page main .mount-cta p a:not(.hero-cta):not(.pricing-cta) { color: #fcd34d; }
+
+.tvmount-page .mount-process li,
+.tvmount-page .process-list li,
+.tvmount-page .process-steps li {
+  background: #ffffff;
+  color: var(--text-dark);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-card);
+}

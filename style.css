@@ -5,17 +5,30 @@
 
 /* === Global Styles === */
 :root {
-  --brand-midnight: #040713;
+  /* Clean Light + Slate Navy + Warm Amber palette */
+  --brand-midnight: #0b1120;
+  --brand-navy-deep: #16223d;
+  --brand-slate: #0f172a;
+  --brand-white: #ffffff;
+  --brand-soft: #f8fafc;
+  --surface-border: #e2e8f0;
+  --text-dark: #0f172a;
+  --text-body: #334155;
+  --text-subtle: #475569;
+  --brand-amber: #f59e0b;
+  --brand-amber-hover: #d97706;
+  --brand-amber-text: #b45309;
+  --brand-amber-soft: #fffbeb;
+  --brand-amber-border: #fcd34d;
   --brand-blue: #0c5dff;
+  --brand-link: #0b4fd6;
   --brand-cyan: #54d2ff;
   --brand-indigo: #2a2f6b;
-  --brand-slate: #0f172a;
-  --brand-soft: #f4f6fb;
-  --brand-white: #ffffff;
-  --text-muted: rgba(255, 255, 255, 0.82);
-  --card-border: rgba(255, 255, 255, 0.12);
-  --shadow-strong: 0 30px 80px rgba(5, 8, 15, 0.5);
-  --radius-lg: 28px;
+  --text-muted: rgba(255, 255, 255, 0.84);
+  --card-border: rgba(255, 255, 255, 0.14);
+  --shadow-strong: 0 24px 60px rgba(11, 17, 32, 0.22);
+  --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.06);
+  --radius-lg: 24px;
   --header-height: 110px;
 }
 
@@ -23,13 +36,24 @@
   box-sizing: border-box;
 }
 
-html,
+html {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   padding: 0;
   max-width: 100%;
-  overflow-x: hidden;
-  height: 100%;
+  overflow-x: clip;
+}
+
+html.is-scroll-locked,
+body.is-scroll-locked {
+  overflow: hidden;
 }
 
 body {
@@ -45,47 +69,47 @@ body {
   padding-top: var(--header-height);
 }
 
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.18), transparent 20%, transparent 80%, rgba(0, 0, 0, 0.18));
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  z-index: 15;
-}
-
-body.scroll-fade-active::after {
-  opacity: 1;
-}
-
+/* Crisp, fast scroll reveal (GPU-composited opacity + transform only; no blur) */
 body.js-ready [data-reveal] {
   opacity: 0;
-  transform: translateY(24px);
-  filter: blur(6px);
-  transition: opacity 0.7s ease, transform 0.7s ease, filter 0.7s ease;
+  transform: translateY(14px);
+  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body.js-ready [data-reveal].is-visible {
   opacity: 1;
   transform: translateY(0);
-  filter: blur(0);
 }
 
-/* Hiding below-the-fold content on load is instant (it is off-screen, so nothing visible changes); only the
-   reveal animates. Avoids ~0.7s of off-screen blur/opacity animation work while the page is loading. */
+/* Hiding below-the-fold content on load is instant; only the reveal animates. */
 body.js-ready [data-reveal]:not(.is-visible) {
   transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   body.js-ready [data-reveal],
   body.js-ready [data-reveal].is-visible {
     opacity: 1;
     transform: none;
-    filter: none;
     transition: none;
+  }
+
+  .mobile-nav,
+  .mobile-nav-backdrop,
+  .mobile-sub,
+  .mobile-group-arrow,
+  .dropdown-content,
+  .mobile-sticky-cta,
+  .lightbox,
+  .lightbox-backdrop,
+  .lightbox-content,
+  details summary::after {
+    transition: none !important;
+    animation: none !important;
   }
 }
 
@@ -104,6 +128,12 @@ header {
   width: 100%;
   z-index: 60;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+body.is-scrolled header {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+  border-bottom-color: rgba(255, 255, 255, 0.14);
 }
 
 .header-container {
@@ -188,16 +218,21 @@ header {
 }
 
 .dropdown-content {
-  display: none;
+  display: block;
   position: absolute;
   top: 100%;
   right: 0;
   background: white;
   min-width: 220px;
   padding: 10px 0;
-  border-radius: 6px;
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
   z-index: 25;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-6px);
+  transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.18s;
 }
 
 .dropdown-content a {
@@ -205,18 +240,27 @@ header {
   padding: 10px 15px;
   text-decoration: none;
   color: #333;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .dropdown-content a:hover {
   background: #f3f3f3;
 }
 
-.dropdown:hover .dropdown-content {
-  display: block;
+@media (hover: hover) and (pointer: fine) {
+  .dropdown:hover .dropdown-content {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
 }
 
 .dropdown:focus-within .dropdown-content {
-  display: block;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
 .facebook-link:hover {
@@ -263,21 +307,51 @@ header {
   cursor: pointer;
 }
 
-.mobile-nav {
-  display: none;
-  background: #060607;
-  border-top: 1px solid #333;
+.mobile-nav-backdrop {
   position: fixed;
-  top: var(--header-height);
+  inset: 0;
+  background: rgba(2, 6, 18, 0.62);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  z-index: 52;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.mobile-nav-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.mobile-nav {
+  display: block;
+  background: rgba(6, 8, 16, 0.98);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+  position: fixed;
+  top: var(--mobile-nav-top, var(--header-height));
   left: 0;
   right: 0;
-  max-height: calc(100vh - var(--header-height));
+  max-height: calc(100dvh - var(--mobile-nav-top, var(--header-height)));
   overflow-y: auto;
+  overscroll-behavior: contain;
   z-index: 55;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s ease;
 }
 
 .mobile-nav.open {
-  display: block;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
 .mobile-nav ul {
@@ -467,7 +541,7 @@ footer p {
   }
 
   :root {
-    --header-height: 90px;
+    --header-height: 101px;
   }
 
   .nav-toggle {
@@ -1079,7 +1153,12 @@ summary:focus-visible,
 }
 
 /* Services dropdown also opens on click/tap (touch tablets have no hover) */
-.dropdown.open .dropdown-content { display: block; }
+.dropdown.open .dropdown-content {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
 .main-nav a[aria-current="page"],
 .main-nav a[aria-current="true"] { color: #f8c43f; }
 .dropdown-content a[aria-current="page"],
@@ -1092,8 +1171,24 @@ summary:focus-visible,
 }
 .mobile-group-arrow { display: inline-block; transition: transform 0.2s ease; }
 .mobile-group.open .mobile-group-arrow { transform: rotate(180deg); }
-.mobile-nav ul.mobile-sub { padding: 0 0 4px 14px; margin: 0 0 4px; border-left: 2px solid #333; }
-body.js-ready .mobile-group:not(.open) .mobile-sub { display: none; }
+.mobile-nav ul.mobile-sub {
+  padding: 0 0 4px 14px;
+  margin: 0 0 4px;
+  border-left: 2px solid #333;
+  overflow: hidden;
+  max-height: 420px;
+  opacity: 1;
+  transition: max-height 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease, margin 0.2s ease, padding 0.2s ease;
+}
+body.js-ready .mobile-group:not(.open) .mobile-sub {
+  max-height: 0;
+  opacity: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-bottom: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
 .mobile-nav a.mobile-nav-call { color: #f8c43f; margin-top: 6px; }
 
 /* Tablet & small laptop: the centred logo collided with the desktop nav below ~1180px
@@ -1164,7 +1259,12 @@ footer.site-footer {
    without JS the hover/focus-within fallback above still works.
    :not(:hover) matters: pressing the mouse on a menu link focuses it, and without it the menu was hidden
    between mousedown and mouseup, so hover-then-click on a service did nothing. */
-body.js-ready .main-nav .dropdown:not(.open):not(:hover):focus-within .dropdown-content { display: none; }
+body.js-ready .main-nav .dropdown:not(.open):not(:hover):focus-within .dropdown-content {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-6px);
+}
 
 /* Consent checkbox sat centred on its own line: "#quote-form input {width:100%}" (ID specificity)
    overrode the page rules. Keep checkbox and label side by side. */
@@ -1212,6 +1312,14 @@ main .area-links .area-links-more a:hover { color: #f8c43f !important; }
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  }
+
+  body.mobile-nav-open .mobile-sticky-cta,
+  body.form-input-focused .mobile-sticky-cta {
+    transform: translateY(115%);
+    opacity: 0;
+    pointer-events: none;
   }
 
   .mobile-sticky-cta a {
@@ -1237,4 +1345,381 @@ main .area-links .area-links-more a:hover { color: #f8c43f !important; }
     color: #ffffff;
     border: 1px solid rgba(255, 255, 255, 0.25);
   }
+}
+
+
+/* === Touch feedback & crisp micro-interactions === */
+a,
+button,
+summary,
+.service-chip,
+.hero-cta,
+.btn-quote-submit,
+.mobile-sticky-cta a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-cta:active,
+.btn-quote-submit:active,
+.service-chip:active,
+.mobile-sticky-cta a:active,
+.pricing-cta:active,
+.nav-toggle:active,
+.lightbox-close:active,
+.lightbox-nav:active {
+  transform: scale(0.97) !important;
+  opacity: 0.92;
+}
+
+/* === Smooth unified lightbox transitions & swipe/arrow navigation === */
+body .lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+}
+
+body .lightbox.is-open {
+  display: flex;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.2s ease, visibility 0s;
+}
+
+body .lightbox .lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 6, 18, 0.84);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+body .lightbox .lightbox-content {
+  position: relative;
+  z-index: 1;
+  width: min(94vw, 1020px);
+  max-width: min(94vw, 1020px);
+  max-height: 90dvh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: #060914;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.65);
+  transform: scale(0.95);
+  opacity: 0;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+body .lightbox.is-open .lightbox-content {
+  transform: scale(1);
+  opacity: 1;
+}
+
+body .lightbox .lightbox-content img {
+  display: block;
+  width: 100%;
+  max-height: calc(90dvh - 64px);
+  min-height: 180px;
+  object-fit: contain;
+  background: #000;
+  transition: opacity 0.16s ease;
+}
+
+body .lightbox .lightbox-caption {
+  margin: 0;
+  padding: 12px 16px;
+  color: #f4f7ff;
+  font-size: 0.94rem;
+  background: rgba(6, 10, 24, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lightbox-counter {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(6, 10, 24, 0.72);
+  color: #ffffff;
+  font-size: 1.65rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+}
+
+.lightbox-nav-prev { left: 12px; }
+.lightbox-nav-next { right: 12px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .lightbox-nav:hover {
+    background: rgba(6, 10, 24, 0.92);
+  }
+}
+
+/* === Smooth FAQ <details> styling === */
+details summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+details summary::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  flex-shrink: 0;
+  opacity: 0.78;
+  margin-top: -3px;
+}
+
+details[open] > summary::after {
+  transform: rotate(-135deg);
+  margin-top: 3px;
+}
+
+details .faq-panel {
+  overflow: hidden;
+}
+
+/* === Inline quote form validation & neutral sending spinner === */
+.field-error {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: #ffb8b8;
+  font-weight: 500;
+}
+
+#quote-form [aria-invalid="true"] {
+  border-color: #ff8a8a !important;
+  box-shadow: 0 0 0 3px rgba(255, 138, 138, 0.18) !important;
+}
+
+.form-feedback.is-sending {
+  color: #dbeafe !important;
+}
+
+.form-feedback.is-error {
+  color: #ffb8b8 !important;
+}
+
+.btn-quote-submit.is-submitting {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-quote-submit.is-submitting::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  display: inline-block;
+  animation: fp-spin 0.7s linear infinite;
+}
+
+@keyframes fp-spin {
+  to { transform: rotate(360deg); }
+}
+
+
+/* ============================================================================
+   Clean Light + Slate Navy + Warm Amber Global Theme Layer
+   ============================================================================ */
+body {
+  background: var(--brand-soft);
+  color: var(--text-dark);
+}
+
+header,
+body.home-page header,
+body.quote-page-body header,
+body.antenna-page header,
+body.starlink-page header,
+body.wifi-page header,
+body.nbn-page header,
+body.datait-page header,
+body.tvmount-page header,
+body.about-page header,
+body.jobs-page header {
+  background: #05070e !important;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.mobile-nav {
+  background: rgba(11, 17, 32, 0.98);
+}
+
+.mobile-nav a.mobile-nav-call {
+  margin-top: 10px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: var(--brand-amber);
+  color: var(--brand-midnight);
+  text-align: center;
+  font-weight: 800;
+}
+
+.dropdown-content a[aria-current="page"],
+.dropdown-content a[aria-current="true"] {
+  color: var(--brand-link);
+}
+
+/* Sticky mobile bar: Warm Amber Call + crisp secondary Quote */
+@media (max-width: 768px) {
+  .mobile-sticky-cta {
+    background: rgba(11, 17, 32, 0.97);
+    border-top: 1px solid rgba(245, 158, 11, 0.3);
+  }
+
+  .sticky-cta-call {
+    background: var(--brand-amber);
+    color: var(--brand-midnight);
+  }
+
+  .sticky-cta-quote {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+  }
+}
+
+/* Shared footer: Slate Navy with warm amber accents */
+footer.site-footer {
+  background: linear-gradient(180deg, #0b1120 0%, #070c17 100%);
+  color: #dbe4f3;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.site-footer .footer-call {
+  color: #fbbf24;
+  font-weight: 700;
+}
+
+.site-footer a:hover {
+  color: #fbbf24;
+}
+
+/* Shared suburb area-links band on light surface */
+main .area-links {
+  background: var(--brand-soft);
+  color: var(--text-dark);
+  border-top: 1px solid var(--surface-border);
+  border-bottom: 1px solid var(--surface-border);
+}
+
+main .area-links h2,
+main .area-links p {
+  color: var(--text-body);
+}
+
+main .area-links h2 {
+  color: var(--text-dark);
+}
+
+main .area-links .area-links-list a {
+  background: var(--brand-white);
+  color: var(--text-dark) !important;
+  border: 1px solid #cbd5e1;
+}
+
+main .area-links .area-links-list a:hover {
+  background: var(--brand-amber-soft);
+  border-color: var(--brand-amber);
+  color: var(--brand-amber-text) !important;
+}
+
+main .area-links .area-links-more a {
+  color: var(--brand-link) !important;
+}
+
+/* SMS photo helper link beside quote forms */
+.sms-helper {
+  margin: 10px 0 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--brand-amber-soft);
+  border: 1px solid var(--brand-amber-border);
+  color: var(--text-dark);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.sms-helper a {
+  color: var(--brand-amber-text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Crisp light-card inline validation & sending states */
+.hero-quick-quote .field-error,
+.quote-form-card .field-error {
+  color: #b91c1c;
+}
+
+.hero-quick-quote #quote-form [aria-invalid="true"],
+.quote-form-card #quote-form [aria-invalid="true"] {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14) !important;
+}
+
+.hero-quick-quote .form-feedback.is-sending,
+.quote-form-card .form-feedback.is-sending {
+  color: var(--text-body) !important;
+}
+
+.hero-quick-quote .form-feedback.is-error,
+.quote-form-card .form-feedback.is-error {
+  color: #b91c1c !important;
+}
+
+.hero-quick-quote .form-feedback.is-success,
+.quote-form-card .form-feedback.is-success {
+  color: #047857 !important;
 }

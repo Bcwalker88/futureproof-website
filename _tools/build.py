@@ -407,6 +407,14 @@ def build_page(page, t):
     bc = breadcrumb_jsonld(page, t)
     if bc:
         t = put_block(t, "breadcrumbs", bc, insert_before="</head>")
+    # 3c. Preload Space Grotesk latin subset on all pages to prevent inner-page font flicker
+    if 'href="fonts/space-grotesk-latin.woff2"' not in t:
+        t = re.sub(
+            r'(<link\s+rel="stylesheet"\s+href="style\.css"\s*/?>)',
+            r'<link rel="preload" as="font" href="fonts/space-grotesk-latin.woff2" type="font/woff2" crossorigin>\n  \1',
+            t,
+            count=1,
+        )
     # 4. Font Awesome was only used for the Facebook icon (now inline SVG)
     t = re.sub(r'\s*<!-- Font Awesome -->', "", t)
     t = re.sub(r'\s*<link rel="stylesheet"\s+href="https://cdnjs\.cloudflare\.com/ajax/libs/font-awesome/[^"]+"[^>]*>', "", t)

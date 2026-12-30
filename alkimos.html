@@ -8,37 +8,44 @@
   <link rel="canonical" href="https://futureproofantenna.com.au/alkimos.html" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="preload" as="font" href="fonts/space-grotesk-latin.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css" />
   <style>
     .alkimos-page main {
-      background: linear-gradient(180deg, #040b1d 0%, #07142e 100%);
-      color: #e8eef5;
+      background: #f8fafc;
+      color: #0f172a;
     }
     .alkimos-hero {
+      max-width: none;
+      margin: 0;
+      padding: 56px 20px 44px;
+      background: linear-gradient(145deg, #0b1120 0%, #16223d 100%);
+      color: #ffffff;
+    }
+    .alkimos-hero > * {
       max-width: 1080px;
-      margin: 0 auto;
-      padding: 48px 20px 32px;
+      margin-left: auto;
+      margin-right: auto;
     }
     .alkimos-kicker {
       text-transform: uppercase;
       letter-spacing: 2.5px;
       font-size: 0.8rem;
-      color: #54d2ff;
-      margin: 0 0 10px;
+      color: #fcd34d;
+      margin: 0 auto 10px;
       font-weight: 700;
     }
     .alkimos-hero h1 {
       font-size: clamp(1.9rem, 4.2vw, 2.8rem);
       line-height: 1.15;
-      margin: 0 0 14px;
+      margin: 0 auto 14px;
       color: #ffffff;
     }
     .alkimos-lede {
-      max-width: 760px;
       font-size: 1.05rem;
       line-height: 1.65;
-      color: rgba(255, 255, 255, 0.84);
-      margin: 0 0 22px;
+      color: rgba(255, 255, 255, 0.86);
+      margin: 0 auto 22px;
     }
     .alkimos-actions {
       display: flex;
@@ -51,26 +58,34 @@
       justify-content: center;
       padding: 12px 22px;
       border-radius: 999px;
-      font-weight: 700;
+      font-weight: 800;
       text-decoration: none;
     }
     .alkimos-btn.primary {
-      background: #54d2ff;
-      color: #041933;
+      background: #f59e0b;
+      color: #0b1120;
     }
     .alkimos-btn.secondary {
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      color: #ffffff;
+      background: #ffffff;
+      color: #0b1120;
+      border: 1px solid #ffffff;
     }
     .alkimos-section {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 24px 20px 44px;
+      padding: 36px 20px 44px;
     }
     .alkimos-section h2 {
       font-size: 1.55rem;
-      margin: 0 0 14px;
-      color: #ffffff;
+      margin: 0 0 16px;
+      color: #0f172a;
+    }
+    .alkimos-section p {
+      color: #334155;
+    }
+    .alkimos-section a {
+      color: #0b4fd6;
+      font-weight: 600;
     }
     .alkimos-grid {
       display: grid;
@@ -78,23 +93,24 @@
       gap: 16px;
     }
     .alkimos-card {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
       border-radius: 16px;
-      padding: 20px;
+      padding: 22px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
     }
     .alkimos-card h3 {
       margin: 0 0 8px;
       font-size: 1.15rem;
-      color: #ffffff;
+      color: #0f172a;
     }
     .alkimos-card p {
       margin: 0 0 12px;
-      color: rgba(255, 255, 255, 0.82);
+      color: #334155;
       line-height: 1.55;
     }
     .alkimos-card a {
-      color: #54d2ff;
+      color: #0b4fd6;
       font-weight: 600;
     }
   </style>
@@ -256,10 +272,10 @@
       </p>
       <p>
         Explore nearby suburb pages:
-        <a href="antenna-installation-butler.html" style="color:#54d2ff;">Butler</a> ·
-        <a href="antenna-installation-yanchep.html" style="color:#54d2ff;">Yanchep</a> ·
-        <a href="antenna-installation-joondalup.html" style="color:#54d2ff;">Joondalup</a> ·
-        <a href="quote.html?suburb=Alkimos" style="color:#54d2ff;">Book an Alkimos quote</a>
+        <a href="antenna-installation-butler.html">Butler</a> ·
+        <a href="antenna-installation-yanchep.html">Yanchep</a> ·
+        <a href="antenna-installation-joondalup.html">Joondalup</a> ·
+        <a href="quote.html?suburb=Alkimos">Book an Alkimos quote</a>
       </p>
     </section>
   </main>

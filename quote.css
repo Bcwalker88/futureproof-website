@@ -247,14 +247,17 @@ body.quote-page-body header {
   transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
-.service-chip:hover {
-  transform: translateY(-1px);
-  border-color: rgba(84, 210, 255, 0.7);
+@media (hover: hover) and (pointer: fine) {
+  .service-chip:hover {
+    transform: translateY(-1px);
+    border-color: rgba(84, 210, 255, 0.7);
+  }
 }
 
 .service-chip.is-active {
-  background: rgba(84, 210, 255, 0.2);
-  border-color: rgba(84, 210, 255, 0.9);
+  background: rgba(84, 210, 255, 0.24);
+  border-color: rgba(84, 210, 255, 0.95);
+  box-shadow: 0 0 0 1px rgba(84, 210, 255, 0.35);
 }
 
 #quote-form {
@@ -407,9 +410,11 @@ body.quote-page-body header {
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-.btn-quote-submit:hover {
-  transform: translateY(-2px);
-  opacity: 0.95;
+@media (hover: hover) and (pointer: fine) {
+  .btn-quote-submit:hover {
+    transform: translateY(-2px);
+    opacity: 0.95;
+  }
 }
 
 .btn-quote-submit.is-submitting {
@@ -546,3 +551,157 @@ body.quote-page-body header {
     gap: 0;
   }
 }
+
+
+/* ============================================================================
+   Quote Page Refresh: Slate Navy Hero + Crisp Light Body & Form + Warm Amber
+   ============================================================================ */
+body.quote-page-body {
+  background: var(--brand-soft);
+  color: var(--text-dark);
+}
+
+.quote-hero {
+  background: linear-gradient(145deg, #0b1120 0%, #16223d 65%, #1d3563 100%);
+  color: #ffffff;
+}
+
+.quote-hero .hero-kicker {
+  color: #fcd34d;
+  font-weight: 700;
+}
+
+.quote-hero .hero-cta.phone {
+  background: var(--brand-amber);
+  color: var(--brand-midnight);
+  font-weight: 800;
+}
+
+.quote-hero .hero-cta.quote {
+  background: #ffffff;
+  color: var(--brand-midnight);
+}
+
+.quote-builder {
+  background: var(--brand-soft);
+  color: var(--text-dark);
+}
+
+.quote-left-rail,
+.quote-form-card {
+  background: #ffffff;
+  color: var(--text-dark);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-card);
+}
+
+.quote-left-rail h3,
+.quote-form-card h2 {
+  color: var(--text-dark);
+}
+
+.quote-left-rail p,
+.quote-form-card .form-lede,
+.service-list li {
+  color: var(--text-body);
+}
+
+.service-list li {
+  border-bottom-color: var(--surface-border);
+}
+
+.service-list strong {
+  color: var(--text-dark);
+}
+
+.rail-divider {
+  background: var(--surface-border);
+}
+
+.side-call {
+  background: var(--brand-amber);
+  color: var(--brand-midnight);
+  font-weight: 800;
+}
+
+.quote-form-card .service-chip {
+  background: var(--brand-soft);
+  color: var(--text-dark);
+  border: 1px solid #cbd5e1;
+  font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .quote-form-card .service-chip:hover {
+    background: var(--brand-amber-soft);
+    border-color: var(--brand-amber);
+    color: var(--brand-amber-text);
+  }
+}
+
+.quote-form-card .service-chip.is-active {
+  background: var(--brand-amber-soft);
+  border-color: var(--brand-amber);
+  color: #92400e;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.22);
+}
+
+.form-section {
+  border-color: var(--surface-border);
+  background: var(--brand-soft);
+}
+
+.form-section legend {
+  color: var(--brand-amber-text);
+  font-weight: 700;
+}
+
+#quote-form label {
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+#quote-form input,
+#quote-form select,
+#quote-form textarea {
+  background: #ffffff;
+  color: var(--text-dark);
+  border: 1px solid #cbd5e1;
+}
+
+#quote-form input::placeholder,
+#quote-form textarea::placeholder {
+  color: #64748b;
+}
+
+#quote-form input:focus,
+#quote-form select:focus,
+#quote-form textarea:focus {
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 3px rgba(12, 93, 255, 0.14);
+}
+
+.quote-form-card .consent-row,
+.quote-form-card .consent-row label {
+  color: var(--text-body);
+  font-weight: 400;
+}
+
+.quote-form-card .consent-row a {
+  color: var(--brand-link);
+}
+
+.quote-form-card .btn-quote-submit {
+  background: var(--brand-amber);
+  color: var(--brand-midnight);
+  font-weight: 800;
+  box-shadow: 0 12px 26px rgba(245, 158, 11, 0.26);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .quote-form-card .btn-quote-submit:hover {
+    background: var(--brand-amber-hover);
+  }
+}
+
+.quote-form-card small, #quote-form small { color: var(--text-subtle); }

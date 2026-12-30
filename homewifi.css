@@ -680,7 +680,6 @@ body.wifi-page main {
 [data-reveal] {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 0.9s ease, transform 0.9s ease;
 }
 
 [data-reveal].is-visible {
@@ -740,3 +739,70 @@ body.wifi-page main {
 
 /* Suburb page links in the closing call-to-action (internal linking, Dec 2026) */
 .wifi-cta p a { color: inherit; text-decoration: underline; text-underline-offset: 2px; font-weight: 600; }
+
+
+/* === Clean Light + Slate Navy + Warm Amber Refresh === */
+body.wifi-page {
+  background: var(--brand-soft);
+  color: var(--text-dark);
+}
+.wifi-hero {
+  background: linear-gradient(145deg, #0b1120 0%, #16223d 62%, #1d3563 100%);
+  color: #ffffff;
+}
+.wifi-hero .hero-kicker { color: #fcd34d; font-weight: 700; }
+.wifi-page .hero-cta.phone { background: var(--brand-amber); color: var(--brand-midnight); border-color: var(--brand-amber); font-weight: 800; }
+.wifi-page .hero-cta.quote { background: #ffffff; color: var(--brand-midnight); border-color: #ffffff; font-weight: 700; }
+.wifi-page .stars { color: #fbbf24; }
+
+.wifi-page main section:not(.wifi-hero):not(.wifi-cta) {
+  background: var(--brand-soft);
+  color: var(--text-dark);
+}
+.wifi-page main section:not(.wifi-hero):not(.wifi-cta):nth-of-type(odd) {
+  background: #ffffff;
+}
+.wifi-page main section:not(.wifi-hero):not(.wifi-cta) h2,
+.wifi-page main section:not(.wifi-hero):not(.wifi-cta) h3,
+.wifi-page main section:not(.wifi-hero):not(.wifi-cta) th,
+.wifi-page main section:not(.wifi-hero):not(.wifi-cta) strong {
+  color: var(--text-dark);
+}
+.wifi-page main section:not(.wifi-hero):not(.wifi-cta) p,
+.wifi-page main section:not(.wifi-hero):not(.wifi-cta) li,
+.wifi-page main section:not(.wifi-hero):not(.wifi-cta) td,
+.wifi-page main section:not(.wifi-hero):not(.wifi-cta) dd {
+  color: var(--text-body);
+}
+.wifi-page main section:not(.wifi-hero):not(.wifi-cta) article,
+.wifi-page .matrix,
+.wifi-page .matrix-row {
+  background: #ffffff;
+  color: var(--text-dark);
+  border-color: var(--surface-border);
+}
+.wifi-page .matrix-row.header,
+.wifi-page .matrix-head {
+  background: #f1f5f9;
+  color: var(--text-dark);
+}
+.wifi-page .section-kicker { color: var(--brand-amber-text); font-weight: 700; }
+.wifi-page main section:not(.wifi-hero):not(.wifi-cta) a:not(.hero-cta):not(.pricing-cta) { color: var(--brand-link); }
+.wifi-page .pricing-cta {
+  background: var(--brand-amber);
+  color: var(--brand-midnight) !important;
+  font-weight: 800;
+}
+.wifi-page .pricing-card.featured {
+  border: 2px solid var(--brand-amber);
+}
+
+.wifi-page .wifi-cta {
+  background: linear-gradient(135deg, #0b1120 0%, #16223d 100%);
+  color: #ffffff;
+}
+.wifi-page .wifi-cta h2,
+.wifi-page .wifi-cta p { color: #ffffff; }
+.wifi-page .wifi-cta .hero-cta.phone { background: var(--brand-amber); color: var(--brand-midnight); border-color: var(--brand-amber); }
+.wifi-page .wifi-cta .hero-cta.quote { background: #ffffff; color: var(--brand-midnight); border-color: #ffffff; }
+.wifi-page .wifi-cta a:not(.hero-cta) { color: #fcd34d; }
