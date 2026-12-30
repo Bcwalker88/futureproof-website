@@ -635,3 +635,10 @@ body.about-page header {
   .about-page [data-reveal] { opacity: 1; transform: none; filter: none; transition: none; }
   .about-page .hero-cta, .about-page .about-service-grid a { transition: none; }
 }
+
+/* Hide duplicate hero Call/Quote buttons on mobile where floating sticky bar is shown */
+@media (max-width: 768px) {
+  .about-page .about-hero .hero-actions {
+    display: none;
+  }
+}
