@@ -35,10 +35,8 @@
     content="TV antenna repairs, Starlink installation, Wi-Fi upgrades and data cabling across Perth’s northern suburbs.">
   <meta name="twitter:image"
     content="https://futureproofantenna.com.au/images/tv-antenna-installation-butler-wa.jpeg">
-  <!-- Performance: the hero photo (LCP) is a CSS background, so announce it early at high priority -->
-  <!-- (phones get the 960 variant - see the max-width: 600px rule in home.css) -->
-  <link rel="preload" as="image" href="images/tv-antenna-installation-butler-wa-960.webp" type="image/webp" media="(max-width: 600px)" fetchpriority="high">
-  <link rel="preload" as="image" href="images/tv-antenna-installation-butler-wa.webp" type="image/webp" media="(min-width: 601px)" fetchpriority="high">
+  <!-- Performance: the hero showcase photo (LCP) is announced early at high priority -->
+  <link rel="preload" as="image" href="images/starlink-installation-yanchep-roof-mount-960.webp" type="image/webp" fetchpriority="high">
   <!-- Space Grotesk, self-hosted (same Google Fonts v22 files, SIL OFL - fonts/OFL.txt): no third-party
        render-blocking request, and the preload lets the font arrive before first paint (no layout shift) -->
   <link rel="preload" as="font" href="fonts/space-grotesk-latin.woff2" type="font/woff2" crossorigin>
@@ -245,165 +243,92 @@
 
   <main id="main-content">
 
-  <!-- HERO -->
-  <section id="home" class="hero">
-    <div class="hero-glow" aria-hidden="true"></div>
+  <!-- HERO: bright editorial split with real install photos -->
+  <section id="home" class="hero hero-editorial">
     <div class="hero-inner">
       <div class="hero-grid">
         <div class="hero-content" data-reveal>
-          <p class="hero-kicker">Antenna repairs, Starlink &amp; Wi-Fi across Perth north</p>
-          <h1>TV Antenna Repairs, Starlink &amp; Wi-Fi Installation in Perth Northern Suburbs</h1>
+          <p class="hero-pill"><span class="hero-pill-dot" aria-hidden="true"></span>Alkimos &amp; Perth Northern Suburbs · ACMA Registered</p>
+          <h1><span class="hero-accent">TV Antenna, Starlink &amp; Wi-Fi</span> Done Properly.</h1>
           <p class="hero-subtitle">
-            We fix weak TV signal, install clean Starlink mounts, upgrade whole-home Wi-Fi and run tidy data cabling so streaming, sport, work and smart devices stay stable.
+            Local antenna repairs, clean Starlink roof mounts and whole-home Wi-Fi upgrades across Perth’s northern suburbs — tested before we leave.
           </p>
-
-          <a href="#google-reviews" class="rating-social rating-social-link">
-            <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
-            <span class="rating-text">5.0 Rated on Google · 7 Verified Reviews</span>
-          </a>
 
           <div class="hero-actions">
             <a href="tel:0493819163" class="hero-cta phone">
-              <span aria-hidden="true">📞</span>
-              0493 819 163
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.5.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.2.2 2.4.57 3.5a1 1 0 0 1-.25 1z"/></svg>
+              Call 0493 819 163
             </a>
-            <a href="quote.html" class="hero-cta quote">
-              <span aria-hidden="true">📝</span>
-              Request a Quote
+            <a href="#quick-quote" class="hero-cta quote">
+              Get a 60-Second Quote
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
             </a>
           </div>
 
-          <div class="hero-response-grid" role="group" aria-label="Service highlights">
-            <article class="hero-response">
-              <p class="hero-response-label">Same/next-day appointments</p>
-              <p class="hero-response-value">May be available</p>
-            </article>
-            <article class="hero-response">
-              <p class="hero-response-label">Workmanship warranty</p>
-              <p class="hero-response-value">12 months</p>
-            </article>
-            <article class="hero-response">
-              <p class="hero-response-label">Jobs done right</p>
-              <p class="hero-response-value">1100+</p>
-            </article>
-          </div>
-
-
+          <a href="#google-reviews" class="rating-social rating-social-link">
+            <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+            <span class="rating-text">5.0 on Google (7 Reviews)</span>
+          </a>
 
           <p class="hero-meta">
             Covering Alkimos, Butler, Jindalee, Quinns Rocks, Mindarie, Joondalup and surrounding estates.
           </p>
-          <p class="hero-links">
-            <a href="#completed-jobs">See completed jobs <span aria-hidden="true">↓</span></a>
-            <a href="#quick-quote" class="hero-links-quote">Send a quick quote <span aria-hidden="true">↓</span></a>
-          </p>
         </div>
 
-        <aside class="hero-quick-quote hero-card" id="quick-quote" data-reveal aria-label="Quick quote form">
-          <p class="hero-card-title">Quick Quote</p>
-          <h2>Send the job in under 60 seconds.</h2>
-          <p class="hero-quick-lede">Pick the service, add your suburb and contact details, and we’ll reply with the next available slot and practical pricing guidance.</p>
+        <div class="hero-showcase" data-reveal aria-label="Recent local installations">
+          <figure class="showcase-photo showcase-main">
+            <picture><source type="image/webp" srcset="images/starlink-installation-yanchep-roof-mount-480.webp 360w, images/starlink-installation-yanchep-roof-mount-960.webp 720w, images/starlink-installation-yanchep-roof-mount.webp 900w" sizes="(max-width: 600px) 60vw, (max-width: 1000px) 50vw, 380px"><img src="images/starlink-installation-yanchep-roof-mount.jpg" alt="Starlink Gen 3 on a stayed Colorbond roof mount beside solar panels in Yanchep, WA" width="900" height="1200" fetchpriority="high" decoding="async" data-fp-img></picture>
+            <figcaption class="showcase-caption">Starlink Gen 3 · Yanchep</figcaption>
+          </figure>
+          <figure class="showcase-photo showcase-top">
+            <picture><source type="image/webp" srcset="images/tv-antenna-installation-butler-wa-480.webp 360w, images/tv-antenna-installation-butler-wa-960.webp 720w, images/tv-antenna-installation-butler-wa.webp 1200w" sizes="(max-width: 600px) 36vw, 240px"><img src="images/tv-antenna-installation-butler-wa.jpeg" alt="TV antenna on a Colorbond roof in a new estate" width="1200" height="1600" decoding="async" data-fp-img></picture>
+            <figcaption class="showcase-caption">TV antenna</figcaption>
+          </figure>
+          <figure class="showcase-photo showcase-bottom">
+            <picture><source type="image/webp" srcset="images/home-wifi-upgrade-480.webp 360w, images/home-wifi-upgrade-960.webp 720w, images/home-wifi-upgrade.webp 1200w" sizes="(max-width: 600px) 36vw, 240px"><img src="images/home-wifi-upgrade.jpeg" alt="Ceiling-mounted Wi-Fi access point" width="1200" height="1600" decoding="async" data-fp-img></picture>
+            <figcaption class="showcase-caption">Home Wi-Fi</figcaption>
+          </figure>
 
-          <div class="service-chips" role="group" aria-label="Quick service select">
-            <button type="button" class="service-chip" data-service="Antenna Installation">Antenna</button>
-            <button type="button" class="service-chip" data-service="Starlink Installation">Starlink</button>
-            <button type="button" class="service-chip" data-service="Home &amp; Wi-Fi Upgrades">Wi-Fi</button>
-            <button type="button" class="service-chip" data-service="NBN Relocation &amp; Troubleshooting">NBN</button>
-            <button type="button" class="service-chip" data-service="Data Cabling &amp; I.T. Services">Data / IT</button>
-            <button type="button" class="service-chip" data-service="TV Wall Mounting">TV Mount</button>
-            <button type="button" class="service-chip" data-service="CCTV &amp; Security Cameras">CCTV</button>
-          </div>
-
-          <form id="quote-form" class="hero-quick-form" action="https://formspree.io/f/mjkpvyop" method="POST"
-            data-redirect="/thankyou.html">
-            <input type="hidden" name="Page" value="Homepage Quick Quote">
-            <input class="hp-field" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-            <div class="hero-form-grid">
-              <div class="hero-form-row">
-                <label for="name">Name</label>
-                <input type="text" id="name" name="Name" autocomplete="name" maxlength="100" required>
-              </div>
-
-              <div class="hero-form-row">
-                <label for="phone">Phone / Mobile</label>
-                <input type="tel" id="phone" name="Phone" placeholder="04XX XXX XXX or +61 4XX XXX XXX" autocomplete="tel" maxlength="25" required>
-              </div>
-
-              <div class="hero-form-row hero-form-row-wide">
-                <label for="service">Service</label>
-                <select id="service" name="Service" required>
-                  <option value="">Select service</option>
-                  <option>Antenna Installation</option>
-                  <option>Starlink Installation</option>
-                  <option>Home &amp; Wi-Fi Upgrades</option>
-                  <option>NBN Relocation &amp; Troubleshooting</option>
-                  <option>Data Cabling &amp; I.T. Services</option>
-                  <option>TV Wall Mounting</option>
-                  <option>CCTV &amp; Security Cameras</option>
-                </select>
-              </div>
-
-              <div class="hero-form-row hero-form-row-wide">
-                <label for="suburb">Suburb</label>
-                <input type="text" id="suburb" name="Suburb" autocomplete="address-level2" placeholder="Butler, Clarkson, Joondalup..." maxlength="80" required>
-              </div>
-            </div>
-
-            <div class="hero-form-row">
-              <label for="message">Job details</label>
-              <textarea id="message" name="Message" rows="4" maxlength="2000" placeholder="Briefly describe the issue or install you need."></textarea>
-            </div>
-
-            <label class="consent-row" for="consent">
-              <input type="checkbox" id="consent" name="Consent" required>
-              <span>I agree to be contacted about this quote request and have read the <a href="privacy.html">Privacy Policy</a>.</span>
-            </label>
-
-            <p class="form-feedback" id="quote-feedback" aria-live="polite"></p>
-            <button type="submit" class="btn-quote-submit">Get Fast Quote</button>
-            <p class="sms-helper">Prefer to text a photo? <a href="sms:0493819163" data-call-source="home_form_sms">SMS 0493 819 163</a></p>
-            <p class="hero-form-meta">Need more detail? Open the <a href="quote.html">full quote form</a> or call <a href="tel:0493819163" data-call-source="home_form_meta">0493 819 163</a>.</p>
-          </form>
-        </aside>
-
+          <p class="showcase-chip chip-jobs">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+            <span><strong>1,100+</strong> Perth Jobs</span>
+          </p>
+          <p class="showcase-chip chip-warranty">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3 4.5 6v5.5c0 4.6 3.1 8.3 7.5 9.5 4.4-1.2 7.5-4.9 7.5-9.5V6z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg>
+            <span><strong>12-Month</strong> Warranty</span>
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- HOW IT WORKS -->
-  <section class="how-it-works" aria-labelledby="how-it-works-title" data-reveal>
-    <div class="section-inner">
-      <div class="section-head">
-        <p class="section-kicker">How it works</p>
-        <h2 id="how-it-works-title">Three simple steps to a tidy, tested install</h2>
-      </div>
-      <ol class="hero-steps" aria-label="How we work">
-        <li>
-          <span class="hero-step-number">1</span>
-          <div>
-            <h3>Inspect &amp; test</h3>
-            <p>Signal mapping, roof hardware check and Wi-Fi heat reading.</p>
-          </div>
-        </li>
-        <li>
-          <span class="hero-step-number">2</span>
-          <div>
-            <h3>Install &amp; tidy</h3>
-            <p>Marine-grade mounts, weather seals and cable reroutes for stealth.</p>
-          </div>
-        </li>
-        <li>
-          <span class="hero-step-number">3</span>
-          <div>
-            <h3>Verify &amp; handover</h3>
-            <p>Channel scans, mesh tuning and training so every room streams.</p>
-          </div>
-        </li>
-      </ol>
-    </div>
+  <!-- TRUST & METRICS STRIP -->
+  <section class="trust-strip" aria-label="Why Perth locals choose Future Proof">
+    <ul class="trust-strip-list">
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 7.5V12l3 2"/></svg>
+        <span><strong>Same / Next-Day</strong> appointments may be available</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3 4.5 6v5.5c0 4.6 3.1 8.3 7.5 9.5 4.4-1.2 7.5-4.9 7.5-9.5V6z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg>
+        <span><strong>12-Month</strong> workmanship warranty</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 11 12 4l9 7"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5.5 9.5V20h13V9.5"/><path fill="none" stroke="currentColor" stroke-width="2" d="M10 20v-5.5h4V20"/></svg>
+        <span><strong>1,100+</strong> local installs</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z"/></svg>
+        <span><strong>5.0 ★</strong> Google rated</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3.5" width="16" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 8.5h8M8 12h8M8 15.5h5"/></svg>
+        <span><strong>ACMA Registered</strong> cabler T44288</span>
+      </li>
+    </ul>
   </section>
 
+  <!-- SERVICES: bento grid -->
   <section class="trust-section services-section" id="services" aria-labelledby="why-future-proof" data-reveal>
     <div class="section-inner">
       <p class="section-kicker">Our services</p>
@@ -412,41 +337,85 @@
         Local, ACMA-registered and obsessed with clean cabling, we deliver stable reception in windy coastal
         suburbs and inland estates alike. Every install is tested for peak dB levels before we leave.
       </p>
-      <div class="trust-grid">
-        <article class="trust-card service-tile">
+      <div class="bento-grid">
+        <article class="bento-card bento-feature bento-antenna">
+          <div class="bento-feature-top">
+            <span class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 21V9"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 21h8"/><circle cx="12" cy="7" r="1.6" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8.2 3.6a5.4 5.4 0 0 0 0 6.8M15.8 3.6a5.4 5.4 0 0 1 0 6.8M5.4 1.6a9 9 0 0 0 0 10.8M18.6 1.6a9 9 0 0 1 0 10.8"/></svg>
+            </span>
+            <p class="bento-price">From $299</p>
+          </div>
           <h3>Antenna upgrades &amp; repairs</h3>
-          <p class="service-tile-price">From $299</p>
           <p>Replace rusted masts, re-terminate F-connectors and align antennas for Perth’s broadcast map.</p>
-          <a class="service-tile-link" href="antenna.html">TV antenna installation &amp; repairs <span aria-hidden="true">→</span></a>
+          <ul class="bento-points">
+            <li>Weak, pixelating or missing TV channels fixed</li>
+            <li>Australian-made antennas for coastal corrosion resistance</li>
+            <li>Channel scan and signal test before handover</li>
+          </ul>
+          <a class="bento-link" href="antenna.html">TV antenna installation &amp; repairs <span aria-hidden="true">→</span></a>
         </article>
-        <article class="trust-card service-tile">
+
+        <article class="bento-card bento-feature bento-starlink">
+          <div class="bento-feature-top">
+            <span class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="12" cy="12" rx="9.5" ry="4" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-30 12 12)"/><circle cx="20" cy="7" r="1.4" fill="currentColor"/></svg>
+            </span>
+            <p class="bento-price">From $399</p>
+          </div>
           <h3>Starlink &amp; satellite</h3>
-          <p class="service-tile-price">From $399</p>
           <p>Custom mounts, tidy cable runs and router placement to squeeze every Mbps from your kit.</p>
-          <a class="service-tile-link" href="starlink.html">Starlink installation <span aria-hidden="true">→</span></a>
+          <ul class="bento-points">
+            <li>Roof, gable or pole mounts with stainless hardware</li>
+            <li>Hidden cabling and weather-sealed penetrations</li>
+            <li>Aligned, speed-tested and linked to your Wi-Fi</li>
+          </ul>
+          <a class="bento-link" href="starlink.html">Starlink installation <span aria-hidden="true">→</span></a>
         </article>
-        <article class="trust-card service-tile">
+
+        <article class="bento-card bento-small">
+          <span class="bento-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.3" r="1.3" fill="currentColor"/></svg>
+          </span>
           <h3>Whole-home Wi-Fi</h3>
           <p>Mesh design, controller tuning and ethernet backhaul for consistent speeds upstairs &amp; out back.</p>
-          <a class="service-tile-link" href="homewifi.html">Home &amp; Wi-Fi upgrades <span aria-hidden="true">→</span></a>
+          <a class="bento-link" href="homewifi.html">Wi-Fi upgrades <span aria-hidden="true">→</span></a>
         </article>
-        <article class="trust-card service-tile">
-          <h3>Data &amp; TV points</h3>
-          <p>Add smart TV, CCTV or gaming data outlets without visible conduit or messy patching.</p>
-          <a class="service-tile-link" href="datait.html">Data cabling &amp; I.T. services <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="trust-card service-tile">
+
+        <article class="bento-card bento-small">
+          <span class="bento-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 20h8M12 16v4"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9.5 10.5h5"/></svg>
+          </span>
           <h3>NBN relocation &amp; troubleshooting</h3>
           <p>Relocate your NBN box, repair lead-ins and fix unstable NBN performance with compliant, tidy cabling.</p>
-          <a class="service-tile-link" href="nbn.html">NBN relocation &amp; troubleshooting <span aria-hidden="true">→</span></a>
+          <a class="bento-link" href="nbn.html">NBN services <span aria-hidden="true">→</span></a>
         </article>
-        <article class="trust-card service-tile">
+
+        <article class="bento-card bento-small">
+          <span class="bento-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="9" r="1.5" fill="currentColor"/><circle cx="15" cy="9" r="1.5" fill="currentColor"/><circle cx="9" cy="15" r="1.5" fill="currentColor"/><circle cx="15" cy="15" r="1.5" fill="currentColor"/></svg>
+          </span>
+          <h3>Data &amp; TV points</h3>
+          <p>Add smart TV, CCTV or gaming data outlets without visible conduit or messy patching.</p>
+          <a class="bento-link" href="datait.html">Data &amp; I.T. services <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="bento-card bento-small">
+          <span class="bento-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><rect x="2.5" y="4" width="19" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 20h6M12 16v4"/></svg>
+          </span>
           <h3>TV wall mounting</h3>
           <p>Level TV wall mounting on brick, stud and cavity walls, with cables hidden cleanly and soundbars aligned.</p>
-          <a class="service-tile-link" href="tvmount.html">TV wall mounting <span aria-hidden="true">→</span></a>
+          <a class="bento-link" href="tvmount.html">TV wall mounting <span aria-hidden="true">→</span></a>
         </article>
+
+        <a class="bento-cctv" href="#quick-quote">
+          <span class="bento-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 8.5 17 5l1.2 4.6L4.2 13z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m18.2 9.6 2.8-.7M7 12.4 6 19h5l.4-5.4"/></svg>
+          </span>
+          <span class="bento-cctv-text"><strong>CCTV &amp; security camera quotes</strong><span>Choose CCTV &amp; Security Cameras in the quick quote form and we’ll scope it with you.</span></span>
+          <span class="bento-cctv-cta">Get a CCTV quote <span aria-hidden="true">→</span></span>
+        </a>
       </div>
-      <p class="services-cctv">Also need CCTV or security cameras? Choose <strong>CCTV &amp; Security Cameras</strong> in the <a href="#quick-quote">quick quote form</a> and we’ll scope it with you.</p>
     </div>
   </section>
 
@@ -547,22 +516,30 @@
     <p>Recent antenna installs, Starlink setups and cabling work across Perth’s northern suburbs.</p>
 
     <div class="home-install-showcase">
-      <div class="install-heading">
-        <p class="install-kicker">Recent install • Yanchep, WA</p>
-        <h3 id="yanchep-install-title">Starlink Gen 3 roof installation in Yanchep</h3>
-        <p class="install-lede">Starlink Gen 3 installed on a stayed mount on a Colorbond tin roof alongside solar panels in Yanchep, WA. The Starlink app confirmed the dish alignment, and the speed test showed 94 Mbps download, 26 Mbps upload and 60 ms latency.</p>
+      <div class="install-spotlight">
+            <figure class="spotlight-photo">
+              <a href="images/starlink-installation-yanchep-roof-mount.webp" data-fallback="images/starlink-installation-yanchep-roof-mount.jpg" class="job-lightbox install-photo"
+                data-caption="Colorbond roof mount • Starlink Gen 3 • Yanchep, WA">
+                <picture><source type="image/webp" srcset="images/starlink-installation-yanchep-roof-mount-480.webp 360w, images/starlink-installation-yanchep-roof-mount-960.webp 720w, images/starlink-installation-yanchep-roof-mount.webp 900w" sizes="(max-width: 900px) 92vw, 560px"><img src="images/starlink-installation-yanchep-roof-mount.jpg" alt="Starlink Gen 3 on a stayed Colorbond roof mount beside solar panels in Yanchep, WA" loading="lazy" width="900" height="1200" decoding="async" data-fp-img></picture>
+              </a>
+              <figcaption class="install-caption">
+                <strong>Colorbond roof mount</strong>
+                <span>Side view</span>
+              </figcaption>
+            </figure>
+        <div class="install-spotlight-copy">
+          <p class="install-kicker">Recent install • Yanchep, WA</p>
+          <h3 id="yanchep-install-title">Starlink Gen 3 Colorbond roof install in Yanchep</h3>
+          <p class="install-lede">Starlink Gen 3 installed on a stayed mount on a Colorbond tin roof alongside solar panels in Yanchep, WA. The Starlink app confirmed the dish alignment, and the speed test showed 94 Mbps download, 26 Mbps upload and 60 ms latency.</p>
+          <ul class="spec-badges" aria-label="Install details">
+            <li>Colorbond Roof Mount</li>
+            <li>Dish Alignment Confirmed</li>
+            <li>94 Mbps Verified Speed</li>
+          </ul>
+          <a class="spotlight-link" href="starlink-installation-yanchep.html">Starlink installation in Yanchep <span aria-hidden="true">→</span></a>
+        </div>
       </div>
       <div class="install-grid" role="group" aria-labelledby="yanchep-install-title">
-        <figure class="install-card job-card">
-          <a href="images/starlink-installation-yanchep-roof-mount.webp" data-fallback="images/starlink-installation-yanchep-roof-mount.jpg" class="job-lightbox install-photo"
-            data-caption="Colorbond roof mount • Starlink Gen 3 • Yanchep, WA">
-            <picture><source type="image/webp" srcset="images/starlink-installation-yanchep-roof-mount-480.webp 360w, images/starlink-installation-yanchep-roof-mount-960.webp 720w, images/starlink-installation-yanchep-roof-mount.webp 900w" sizes="(max-width: 600px) 92vw, 480px"><img src="images/starlink-installation-yanchep-roof-mount.jpg" alt="Starlink Gen 3 on a stayed Colorbond roof mount beside solar panels in Yanchep, WA" loading="lazy" width="900" height="1200" decoding="async" data-fp-img></picture>
-          </a>
-          <figcaption class="install-caption">
-            <strong>Colorbond roof mount</strong>
-            <span>Side view</span>
-          </figcaption>
-        </figure>
         <figure class="install-card job-card">
           <a href="images/starlink-installation-yanchep-colorbond-top.webp" data-fallback="images/starlink-installation-yanchep-colorbond-top.jpg" class="job-lightbox install-photo"
             data-caption="Top-down view • Starlink Gen 3 • Yanchep, WA">
@@ -669,6 +646,117 @@
     </div>
   </section>
 
+
+  <!-- HOW WE WORK + QUICK QUOTE: dark slate split band -->
+  <section class="quote-band" aria-labelledby="how-it-works-title" data-reveal>
+    <div class="section-inner quote-band-grid">
+      <div class="quote-band-copy">
+        <p class="section-kicker">How we work</p>
+        <h2 id="how-it-works-title">Three simple steps to a tidy, tested install</h2>
+        <p class="quote-band-lede">Send the job through in under 60 seconds, or call us. We’ll reply with the next available slot and practical pricing guidance.</p>
+        <ol class="work-steps" aria-label="How we work">
+          <li>
+            <span class="work-step-number" aria-hidden="true">01</span>
+            <div>
+              <h3>Inspect &amp; test</h3>
+              <p>Signal mapping, roof hardware check and Wi-Fi heat reading.</p>
+            </div>
+          </li>
+          <li>
+            <span class="work-step-number" aria-hidden="true">02</span>
+            <div>
+              <h3>Install &amp; tidy</h3>
+              <p>Marine-grade mounts, weather seals and cable reroutes for stealth.</p>
+            </div>
+          </li>
+          <li>
+            <span class="work-step-number" aria-hidden="true">03</span>
+            <div>
+              <h3>Verify &amp; handover</h3>
+              <p>Channel scans, mesh tuning and training so every room streams.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="sms-card">
+          <span class="sms-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H9l-5 4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 9h8M8 12h5"/></svg>
+          </span>
+          <div>
+            <p class="sms-card-title">Prefer to text a roof photo?</p>
+            <p class="sms-card-text">Send a photo of your roof, antenna or TV wall and we’ll come back with advice. <a href="sms:0493819163" data-call-source="home_band_sms">SMS 0493 819 163</a></p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-quick-quote hero-card" id="quick-quote" aria-label="Quick quote form">
+        <p class="hero-card-title">Quick Quote</p>
+        <h2>Send the job in under 60 seconds.</h2>
+        <p class="hero-quick-lede">Pick the service, add your suburb and contact details, and we’ll reply with the next available slot and practical pricing guidance.</p>
+
+        <div class="service-chips" role="group" aria-label="Quick service select">
+          <button type="button" class="service-chip" data-service="Antenna Installation">Antenna</button>
+          <button type="button" class="service-chip" data-service="Starlink Installation">Starlink</button>
+          <button type="button" class="service-chip" data-service="Home &amp; Wi-Fi Upgrades">Wi-Fi</button>
+          <button type="button" class="service-chip" data-service="NBN Relocation &amp; Troubleshooting">NBN</button>
+          <button type="button" class="service-chip" data-service="Data Cabling &amp; I.T. Services">Data / IT</button>
+          <button type="button" class="service-chip" data-service="TV Wall Mounting">TV Mount</button>
+          <button type="button" class="service-chip" data-service="CCTV &amp; Security Cameras">CCTV</button>
+        </div>
+
+        <form id="quote-form" class="hero-quick-form" action="https://formspree.io/f/mjkpvyop" method="POST"
+          data-redirect="/thankyou.html">
+          <input type="hidden" name="Page" value="Homepage Quick Quote">
+          <input class="hp-field" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="hero-form-grid">
+            <div class="hero-form-row">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="Name" autocomplete="name" maxlength="100" required>
+            </div>
+
+            <div class="hero-form-row">
+              <label for="phone">Phone / Mobile</label>
+              <input type="tel" id="phone" name="Phone" placeholder="04XX XXX XXX" autocomplete="tel" maxlength="25" required>
+            </div>
+
+            <div class="hero-form-row hero-form-row-wide">
+              <label for="service">Service</label>
+              <select id="service" name="Service" required>
+                <option value="">Select service</option>
+                <option>Antenna Installation</option>
+                <option>Starlink Installation</option>
+                <option>Home &amp; Wi-Fi Upgrades</option>
+                <option>NBN Relocation &amp; Troubleshooting</option>
+                <option>Data Cabling &amp; I.T. Services</option>
+                <option>TV Wall Mounting</option>
+                <option>CCTV &amp; Security Cameras</option>
+              </select>
+            </div>
+
+            <div class="hero-form-row hero-form-row-wide">
+              <label for="suburb">Suburb</label>
+              <input type="text" id="suburb" name="Suburb" autocomplete="address-level2" placeholder="e.g. Butler or Yanchep" maxlength="80" required>
+            </div>
+          </div>
+
+          <div class="hero-form-row">
+            <label for="message">Job details</label>
+            <textarea id="message" name="Message" rows="4" maxlength="2000" placeholder="Briefly describe the issue or install you need."></textarea>
+          </div>
+
+          <label class="consent-row" for="consent">
+            <input type="checkbox" id="consent" name="Consent" required>
+            <span>I agree to be contacted about this quote request and have read the <a href="privacy.html">Privacy Policy</a>.</span>
+          </label>
+
+          <p class="form-feedback" id="quote-feedback" aria-live="polite"></p>
+          <button type="submit" class="btn-quote-submit">Get Fast Quote</button>
+          <p class="sms-helper">Prefer to text a photo? <a href="sms:0493819163" data-call-source="home_form_sms">SMS 0493 819 163</a></p>
+          <p class="hero-form-meta">Need more detail? Open the <a href="quote.html">full quote form</a> or call <a href="tel:0493819163" data-call-source="home_form_meta">0493 819 163</a>.</p>
+        </form>
+      </aside>
+    </div>
+  </section>
 
   <section class="google-reviews-section" id="google-reviews" aria-labelledby="reviews-heading" data-reveal>
     <div class="section-inner">
