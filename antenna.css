@@ -690,3 +690,84 @@ body.antenna-page .rating-text {
 
 /* Suburb page links in the closing call-to-action (internal linking, Dec 2026) */
 .antenna-cta p a { color: inherit; text-decoration: underline; text-underline-offset: 2px; font-weight: 600; }
+
+
+/* === Clean Light + Slate Navy + Warm Amber Refresh === */
+body.antenna-page {
+  background: var(--brand-soft);
+  color: var(--text-dark);
+}
+.antenna-hero {
+  background: linear-gradient(145deg, #0b1120 0%, #16223d 62%, #1d3563 100%);
+  color: #ffffff;
+}
+.antenna-hero .hero-kicker { color: #fcd34d; font-weight: 700; }
+.antenna-page .hero-cta.phone { background: var(--brand-amber); color: var(--brand-midnight); border-color: var(--brand-amber); font-weight: 800; }
+.antenna-page .hero-cta.quote { background: #ffffff; color: var(--brand-midnight); border-color: #ffffff; font-weight: 700; }
+.antenna-page .stars { color: #fbbf24; }
+
+.antenna-page .antenna-options,
+.antenna-page .antenna-gallery,
+.antenna-page .antenna-signal,
+.antenna-page .antenna-benefits,
+.antenna-page .antenna-faq {
+  background: var(--brand-soft);
+  color: var(--text-dark);
+}
+.antenna-page .antenna-benefits,
+.antenna-page .antenna-faq {
+  background: #ffffff;
+}
+.antenna-page .antenna-options h2,
+.antenna-page .antenna-options h3,
+.antenna-page .antenna-gallery h2,
+.antenna-page .antenna-signal h2,
+.antenna-page .antenna-signal h3,
+.antenna-page .antenna-benefits h2,
+.antenna-page .antenna-benefits h3,
+.antenna-page .antenna-faq h2,
+.antenna-page .antenna-faq h3 {
+  color: var(--text-dark);
+}
+.antenna-page .antenna-options p,
+.antenna-page .antenna-options li,
+.antenna-page .antenna-gallery p,
+.antenna-page .antenna-gallery figcaption,
+.antenna-page .antenna-signal p,
+.antenna-page .antenna-signal li,
+.antenna-page .antenna-benefits p,
+.antenna-page .antenna-faq p {
+  color: var(--text-body);
+}
+.antenna-page .section-kicker { color: var(--brand-amber-text); font-weight: 700; }
+.antenna-page .option-grid article,
+.antenna-page .signal-grid article,
+.antenna-page .benefit-grid article,
+.antenna-page .gallery-grid figure {
+  background: #ffffff;
+  color: var(--text-dark);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-card);
+}
+.antenna-page .option-grid article::after { display: none; }
+.antenna-page .option-grid article.featured { border: 2px solid var(--brand-amber); }
+.antenna-page .price-tag,
+.antenna-page .option-price { color: var(--text-dark); }
+.antenna-page .badge,
+.antenna-page .option-tag { background: var(--brand-amber-soft); color: #92400e; border: 1px solid var(--brand-amber-border); }
+.antenna-page main a:not(.hero-cta):not(.service-cta):not(.gallery-lightbox) { color: var(--brand-link); }
+
+.antenna-page .antenna-cta {
+  background: linear-gradient(135deg, #0b1120 0%, #16223d 100%);
+  color: #ffffff;
+}
+.antenna-page .antenna-cta h2,
+.antenna-page .antenna-cta p { color: #ffffff; }
+.antenna-page .antenna-cta .cta-review-strip {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+.antenna-page .antenna-cta .hero-cta.phone { background: var(--brand-amber); color: var(--brand-midnight); border-color: var(--brand-amber); }
+.antenna-page .antenna-cta .hero-cta.quote { background: #ffffff; color: var(--brand-midnight); border-color: #ffffff; }
+.antenna-page .antenna-cta p a:not(.hero-cta) { color: #fcd34d; }

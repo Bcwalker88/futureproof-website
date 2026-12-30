@@ -5,17 +5,30 @@
 
 /* === Global Styles === */
 :root {
-  --brand-midnight: #040713;
+  /* Clean Light + Slate Navy + Warm Amber palette */
+  --brand-midnight: #0b1120;
+  --brand-navy-deep: #16223d;
+  --brand-slate: #0f172a;
+  --brand-white: #ffffff;
+  --brand-soft: #f8fafc;
+  --surface-border: #e2e8f0;
+  --text-dark: #0f172a;
+  --text-body: #334155;
+  --text-subtle: #475569;
+  --brand-amber: #f59e0b;
+  --brand-amber-hover: #d97706;
+  --brand-amber-text: #b45309;
+  --brand-amber-soft: #fffbeb;
+  --brand-amber-border: #fcd34d;
   --brand-blue: #0c5dff;
+  --brand-link: #0b4fd6;
   --brand-cyan: #54d2ff;
   --brand-indigo: #2a2f6b;
-  --brand-slate: #0f172a;
-  --brand-soft: #f4f6fb;
-  --brand-white: #ffffff;
-  --text-muted: rgba(255, 255, 255, 0.82);
-  --card-border: rgba(255, 255, 255, 0.12);
-  --shadow-strong: 0 30px 80px rgba(5, 8, 15, 0.5);
-  --radius-lg: 28px;
+  --text-muted: rgba(255, 255, 255, 0.84);
+  --card-border: rgba(255, 255, 255, 0.14);
+  --shadow-strong: 0 24px 60px rgba(11, 17, 32, 0.22);
+  --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.06);
+  --radius-lg: 24px;
   --header-height: 110px;
 }
 
@@ -1549,4 +1562,164 @@ details .faq-panel {
 
 @keyframes fp-spin {
   to { transform: rotate(360deg); }
+}
+
+
+/* ============================================================================
+   Clean Light + Slate Navy + Warm Amber Global Theme Layer
+   ============================================================================ */
+body {
+  background: var(--brand-soft);
+  color: var(--text-dark);
+}
+
+header,
+body.home-page header,
+body.quote-page-body header,
+body.antenna-page header,
+body.starlink-page header,
+body.wifi-page header,
+body.nbn-page header,
+body.datait-page header,
+body.tvmount-page header,
+body.about-page header,
+body.jobs-page header {
+  background: #05070e !important;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.mobile-nav {
+  background: rgba(11, 17, 32, 0.98);
+}
+
+.mobile-nav a.mobile-nav-call {
+  margin-top: 10px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: var(--brand-amber);
+  color: var(--brand-midnight);
+  text-align: center;
+  font-weight: 800;
+}
+
+.dropdown-content a[aria-current="page"],
+.dropdown-content a[aria-current="true"] {
+  color: var(--brand-link);
+}
+
+/* Sticky mobile bar: Warm Amber Call + crisp secondary Quote */
+@media (max-width: 768px) {
+  .mobile-sticky-cta {
+    background: rgba(11, 17, 32, 0.97);
+    border-top: 1px solid rgba(245, 158, 11, 0.3);
+  }
+
+  .sticky-cta-call {
+    background: var(--brand-amber);
+    color: var(--brand-midnight);
+  }
+
+  .sticky-cta-quote {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+  }
+}
+
+/* Shared footer: Slate Navy with warm amber accents */
+footer.site-footer {
+  background: linear-gradient(180deg, #0b1120 0%, #070c17 100%);
+  color: #dbe4f3;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.site-footer .footer-call {
+  color: #fbbf24;
+  font-weight: 700;
+}
+
+.site-footer a:hover {
+  color: #fbbf24;
+}
+
+/* Shared suburb area-links band on light surface */
+main .area-links {
+  background: var(--brand-soft);
+  color: var(--text-dark);
+  border-top: 1px solid var(--surface-border);
+  border-bottom: 1px solid var(--surface-border);
+}
+
+main .area-links h2,
+main .area-links p {
+  color: var(--text-body);
+}
+
+main .area-links h2 {
+  color: var(--text-dark);
+}
+
+main .area-links .area-links-list a {
+  background: var(--brand-white);
+  color: var(--text-dark) !important;
+  border: 1px solid #cbd5e1;
+}
+
+main .area-links .area-links-list a:hover {
+  background: var(--brand-amber-soft);
+  border-color: var(--brand-amber);
+  color: var(--brand-amber-text) !important;
+}
+
+main .area-links .area-links-more a {
+  color: var(--brand-link) !important;
+}
+
+/* SMS photo helper link beside quote forms */
+.sms-helper {
+  margin: 10px 0 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--brand-amber-soft);
+  border: 1px solid var(--brand-amber-border);
+  color: var(--text-dark);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.sms-helper a {
+  color: var(--brand-amber-text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Crisp light-card inline validation & sending states */
+.hero-quick-quote .field-error,
+.quote-form-card .field-error {
+  color: #b91c1c;
+}
+
+.hero-quick-quote #quote-form [aria-invalid="true"],
+.quote-form-card #quote-form [aria-invalid="true"] {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14) !important;
+}
+
+.hero-quick-quote .form-feedback.is-sending,
+.quote-form-card .form-feedback.is-sending {
+  color: var(--text-body) !important;
+}
+
+.hero-quick-quote .form-feedback.is-error,
+.quote-form-card .form-feedback.is-error {
+  color: #b91c1c !important;
+}
+
+.hero-quick-quote .form-feedback.is-success,
+.quote-form-card .form-feedback.is-success {
+  color: #047857 !important;
 }

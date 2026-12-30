@@ -649,3 +649,73 @@ body.starlink-page main {
 .starlink-page main .starlink-cta p a:not(.hero-cta):not(.service-cta),
 .starlink-page main .starlink-cta p a:not(.hero-cta):not(.service-cta):hover,
 .starlink-page main .starlink-cta p a:not(.hero-cta):not(.service-cta):focus-visible { color: inherit; font-weight: 600; }
+
+
+/* === Clean Light + Slate Navy + Warm Amber Refresh === */
+body.starlink-page {
+  background: var(--brand-soft);
+  color: var(--text-dark);
+}
+.starlink-hero {
+  background: linear-gradient(145deg, #0b1120 0%, #16223d 62%, #1d3563 100%);
+  color: #ffffff;
+}
+.starlink-hero .hero-kicker { color: #fcd34d; font-weight: 700; }
+.starlink-page .hero-cta.phone { background: var(--brand-amber); color: var(--brand-midnight); border-color: var(--brand-amber); font-weight: 800; }
+.starlink-page .hero-cta.quote { background: #ffffff; color: var(--brand-midnight); border-color: #ffffff; font-weight: 700; }
+.starlink-page .stars { color: #fbbf24; }
+
+.starlink-page .starlink-kits,
+.starlink-page .starlink-mounting,
+.starlink-page .starlink-routing,
+.starlink-page .starlink-faq,
+.starlink-page .starlink-packages,
+.starlink-page .starlink-process,
+.starlink-page .starlink-benefits {
+  background: var(--brand-soft);
+  color: var(--text-dark);
+}
+.starlink-page .starlink-routing,
+.starlink-page .starlink-faq {
+  background: #ffffff;
+}
+.starlink-page main section:not(.starlink-hero):not(.starlink-cta) h2,
+.starlink-page main section:not(.starlink-hero):not(.starlink-cta) h3 {
+  color: var(--text-dark);
+}
+.starlink-page main section:not(.starlink-hero):not(.starlink-cta) p,
+.starlink-page main section:not(.starlink-hero):not(.starlink-cta) li,
+.starlink-page main section:not(.starlink-hero):not(.starlink-cta) figcaption {
+  color: var(--text-body);
+}
+.starlink-page main section:not(.starlink-hero):not(.starlink-cta) article,
+.starlink-page .starlink-faq details {
+  background: #ffffff;
+  color: var(--text-dark);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-card);
+}
+.starlink-page .starlink-faq details {
+  background: var(--brand-soft);
+}
+.starlink-page .section-kicker { color: var(--brand-amber-text); font-weight: 700; }
+.starlink-page main section:not(.starlink-hero):not(.starlink-cta) a:not(.hero-cta):not(.service-cta) {
+  color: var(--brand-link);
+}
+.starlink-page .starlink-cta {
+  background: linear-gradient(135deg, #0b1120 0%, #16223d 100%);
+  color: #ffffff;
+}
+.starlink-page .starlink-cta h2,
+.starlink-page .starlink-cta p { color: #ffffff; }
+.starlink-page .starlink-cta .hero-cta.phone { background: var(--brand-amber); color: var(--brand-midnight); border-color: var(--brand-amber); }
+.starlink-page .starlink-cta .hero-cta.quote { background: #ffffff; color: var(--brand-midnight); border-color: #ffffff; }
+.starlink-page main .starlink-cta p a:not(.hero-cta):not(.service-cta) { color: #fcd34d; }
+
+.starlink-page main section:not(.starlink-hero):not(.starlink-cta) {
+  background: var(--brand-soft);
+  color: var(--text-dark);
+}
+.starlink-page main section:not(.starlink-hero):not(.starlink-cta):nth-of-type(even) {
+  background: #ffffff;
+}

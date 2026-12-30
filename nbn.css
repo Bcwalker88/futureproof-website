@@ -563,3 +563,61 @@ body.nbn-page header {
 		align-items: center;
 	}
 }
+
+
+/* === Clean Light + Slate Navy + Warm Amber Refresh === */
+body.nbn-page {
+  background: var(--brand-soft);
+  color: var(--text-dark);
+}
+.nbn-hero {
+  background: linear-gradient(145deg, #0b1120 0%, #16223d 62%, #1d3563 100%);
+  color: #ffffff;
+}
+.nbn-hero .hero-kicker { color: #fcd34d; font-weight: 700; }
+.nbn-page .hero-cta.phone { background: var(--brand-amber); color: var(--brand-midnight); border-color: var(--brand-amber); font-weight: 800; }
+.nbn-page .hero-cta.quote { background: #ffffff; color: var(--brand-midnight); border-color: #ffffff; font-weight: 700; }
+
+.nbn-page main section:not(.nbn-hero):not(.nbn-cta) {
+  background: var(--brand-soft);
+  color: var(--text-dark);
+}
+.nbn-page main section:not(.nbn-hero):not(.nbn-cta):nth-of-type(even) {
+  background: #ffffff;
+}
+.nbn-page main section:not(.nbn-hero):not(.nbn-cta) h2,
+.nbn-page main section:not(.nbn-hero):not(.nbn-cta) h3,
+.nbn-page main section:not(.nbn-hero):not(.nbn-cta) .price {
+  color: var(--text-dark);
+}
+.nbn-page main section:not(.nbn-hero):not(.nbn-cta) p,
+.nbn-page main section:not(.nbn-hero):not(.nbn-cta) li,
+.nbn-page main section:not(.nbn-hero):not(.nbn-cta) figcaption {
+  color: var(--text-body);
+}
+.nbn-page main section:not(.nbn-hero):not(.nbn-cta) article,
+.nbn-page .gallery-grid figure {
+  background: #ffffff;
+  color: var(--text-dark);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-card);
+}
+.nbn-page .pricing-card.featured {
+  background: #ffffff;
+  border: 2px solid var(--brand-amber);
+}
+.nbn-page .pricing-cta {
+  background: var(--brand-amber);
+  color: var(--brand-midnight);
+  font-weight: 800;
+}
+.nbn-page main section:not(.nbn-hero):not(.nbn-cta) a:not(.hero-cta):not(.pricing-cta):not(.gallery-lightbox) {
+  color: var(--brand-link);
+}
+.nbn-page .nbn-cta {
+  background: linear-gradient(135deg, #0b1120 0%, #16223d 100%);
+  color: #ffffff;
+}
+.nbn-page .nbn-cta h2,
+.nbn-page .nbn-cta p { color: #ffffff; }
+.nbn-page .nbn-cta a:not(.hero-cta) { color: #fcd34d; }

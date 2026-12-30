@@ -377,3 +377,47 @@ body.jobs-page main {
 .article-related { margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(15, 23, 42, 0.12); }
 .article-related h2 { margin-top: 0; }
 .article-related ul { list-style: none; padding: 0; display: grid; gap: 10px; }
+
+
+/* === Clean Light + Slate Navy + Warm Amber Refresh === */
+body.jobs-page {
+  background: var(--brand-soft);
+  color: var(--text-dark);
+}
+.jobs-hero {
+  background: linear-gradient(145deg, #0b1120 0%, #16223d 62%, #1d3563 100%);
+  color: #ffffff;
+}
+.jobs-hero .hero-kicker { color: #fcd34d; font-weight: 700; }
+.jobs-page .hero-cta.phone { background: var(--brand-amber); color: var(--brand-midnight); border-color: var(--brand-amber); font-weight: 800; }
+.jobs-page .hero-cta.quote { background: #ffffff; color: var(--brand-midnight); border-color: #ffffff; font-weight: 700; }
+
+.jobs-page main section:not(.jobs-hero):not(.jobs-cta) {
+  background: var(--brand-soft);
+  color: var(--text-dark);
+}
+.jobs-page .job-card,
+.jobs-page .article-body,
+.jobs-page .article-card {
+  background: #ffffff;
+  color: var(--text-dark);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-card);
+}
+.jobs-page main section:not(.jobs-hero):not(.jobs-cta) h2,
+.jobs-page main section:not(.jobs-hero):not(.jobs-cta) h3 {
+  color: var(--text-dark);
+}
+.jobs-page main section:not(.jobs-hero):not(.jobs-cta) p,
+.jobs-page main section:not(.jobs-hero):not(.jobs-cta) li {
+  color: var(--text-body);
+}
+.jobs-page main section:not(.jobs-hero):not(.jobs-cta) a:not(.hero-cta) {
+  color: var(--brand-link);
+}
+.jobs-cta {
+  background: linear-gradient(135deg, #0b1120 0%, #16223d 100%);
+  color: #ffffff;
+}
+.jobs-cta h2,
+.jobs-cta p { color: #ffffff; }

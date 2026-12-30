@@ -922,6 +922,17 @@ body.home-page header {
     margin-top: 14px;
   }
 
+  .home-page .hero-steps {
+    order: 7;
+    margin-top: 18px;
+  }
+
+  .home-page .hero-meta {
+    order: 8;
+    margin-top: 8px;
+    margin-bottom: 0;
+  }
+
   .home-page .hero-card {
     padding: 20px;
   }
@@ -1037,3 +1048,362 @@ body.home-page header {
   color: #54d2ff;
   text-decoration: underline;
 }
+
+
+/* ============================================================================
+   Homepage Refresh: Slate Navy Hero + Crisp White Quote Card + Light Body + Warm Amber
+   ============================================================================ */
+body.home-page {
+  background: var(--brand-soft);
+  color: var(--text-dark);
+}
+
+.home-page .hero {
+  background: linear-gradient(145deg, #0b1120 0%, #16223d 62%, #1d3563 100%);
+  color: #ffffff;
+}
+
+.home-page .hero::after {
+  background: radial-gradient(circle at 18% 18%, rgba(245, 158, 11, 0.16), transparent 46%),
+              radial-gradient(circle at 82% 8%, rgba(12, 93, 255, 0.22), transparent 50%),
+              linear-gradient(180deg, rgba(11, 17, 32, 0.72), rgba(11, 17, 32, 0.88));
+}
+
+.home-page .hero-kicker {
+  color: #fcd34d;
+  font-weight: 700;
+}
+
+.home-page .stars {
+  color: #fbbf24;
+}
+
+.home-page .hero-cta.phone {
+  background: var(--brand-amber);
+  color: var(--brand-midnight);
+  font-weight: 800;
+  box-shadow: 0 12px 28px rgba(245, 158, 11, 0.3);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-page .hero-cta.phone:hover {
+    background: var(--brand-amber-hover);
+    color: var(--brand-midnight);
+  }
+}
+
+.home-page .hero-cta.quote {
+  background: #ffffff;
+  color: var(--brand-midnight);
+  border-color: #ffffff;
+  font-weight: 700;
+}
+
+.home-page .hero-cta.scroll {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+/* Inviting Crisp White Quick Quote Card */
+.home-page .hero-quick-quote {
+  background: #ffffff;
+  color: var(--text-dark);
+  border: 1px solid var(--surface-border);
+  box-shadow: 0 28px 64px rgba(11, 17, 32, 0.38);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.home-page .hero-card-title {
+  color: var(--brand-amber-text);
+  font-weight: 700;
+}
+
+.home-page .hero-quick-quote h2 {
+  color: var(--text-dark);
+}
+
+.home-page .hero-quick-lede {
+  color: var(--text-body);
+}
+
+.home-page .service-chip {
+  background: var(--brand-soft);
+  color: var(--text-dark);
+  border: 1px solid #cbd5e1;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-page .service-chip:hover {
+    background: var(--brand-amber-soft);
+    border-color: var(--brand-amber);
+    color: var(--brand-amber-text);
+    transform: translateY(-1px);
+  }
+}
+
+.home-page .service-chip.is-active {
+  background: var(--brand-amber-soft);
+  border-color: var(--brand-amber);
+  color: #92400e;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.22);
+}
+
+.home-page .hero-form-row label,
+.home-page .consent-row {
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.home-page .consent-row {
+  font-weight: 400;
+  color: var(--text-body);
+}
+
+.home-page .consent-row a {
+  color: var(--brand-link);
+}
+
+.home-page .hero-quick-form input,
+.home-page .hero-quick-form select,
+.home-page .hero-quick-form textarea {
+  background: #ffffff;
+  color: var(--text-dark);
+  border: 1px solid #cbd5e1;
+}
+
+.home-page .hero-quick-form input::placeholder,
+.home-page .hero-quick-form textarea::placeholder {
+  color: #64748b;
+}
+
+.home-page .hero-quick-form input:focus,
+.home-page .hero-quick-form select:focus,
+.home-page .hero-quick-form textarea:focus {
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 3px rgba(12, 93, 255, 0.14);
+  outline: none;
+}
+
+.home-page .btn-quote-submit {
+  background: var(--brand-amber);
+  color: var(--brand-midnight);
+  font-weight: 800;
+  box-shadow: 0 12px 26px rgba(245, 158, 11, 0.28);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-page .btn-quote-submit:hover {
+    background: var(--brand-amber-hover);
+  }
+}
+
+.home-page .hero-form-meta {
+  color: var(--text-subtle);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.home-page .hero-form-meta a {
+  background: transparent;
+  color: var(--brand-link);
+  padding: 0;
+  border-radius: 0;
+  text-decoration: underline;
+  font-weight: 600;
+  display: inline;
+  width: auto;
+  margin-top: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-page .hero-form-meta a:hover {
+    background: transparent;
+    color: var(--brand-midnight);
+  }
+}
+
+/* Alternating Crisp Light Body Sections */
+.home-page .trust-section {
+  background: var(--brand-soft);
+  color: var(--text-dark);
+}
+
+.home-page .trust-section .section-lede,
+.home-page .trust-card p {
+  color: var(--text-body);
+}
+
+.home-page .trust-card {
+  background: #ffffff;
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-card);
+}
+
+.home-page .service-focus {
+  background: #ffffff;
+  color: var(--text-dark);
+  border-top: 1px solid var(--surface-border);
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.home-page .service-focus h2,
+.home-page .service-card h3 {
+  color: var(--text-dark);
+}
+
+.home-page .service-card {
+  background: var(--brand-soft);
+  color: var(--text-body);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-card);
+}
+
+.home-page .service-card a {
+  color: var(--brand-link);
+  font-weight: 600;
+}
+
+.home-page .package-compare {
+  background: var(--brand-soft);
+  color: var(--text-dark);
+}
+
+.home-page .package-compare .section-lede,
+.home-page .package-meta,
+.home-page .package-foot p,
+.home-page .package-note {
+  color: var(--text-body);
+}
+
+.home-page .package-card {
+  background: #ffffff;
+  color: var(--text-dark);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-card);
+}
+
+.home-page .package-card.featured {
+  background: #ffffff;
+  border: 2px solid var(--brand-amber);
+  box-shadow: 0 18px 42px rgba(245, 158, 11, 0.14);
+}
+
+.home-page .package-tag {
+  background: var(--brand-amber-soft);
+  color: #92400e;
+  border: 1px solid var(--brand-amber-border);
+  font-weight: 700;
+}
+
+.home-page .package-list li::before {
+  color: var(--brand-amber-text);
+}
+
+.home-page .package-foot {
+  border-top-color: var(--surface-border);
+}
+
+.home-page .package-cta {
+  background: var(--brand-midnight);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.home-page .package-card.featured .package-cta {
+  background: var(--brand-amber);
+  color: var(--brand-midnight);
+  font-weight: 800;
+}
+
+.home-page .service-areas {
+  background: #ffffff;
+  color: var(--text-dark);
+  border-top: 1px solid var(--surface-border);
+}
+
+.home-page .area-list li {
+  background: var(--brand-soft);
+  color: var(--text-dark);
+  border: 1px solid var(--surface-border);
+}
+
+.home-page #completed-jobs {
+  background: var(--brand-soft);
+  color: var(--text-dark);
+  border-top: 1px solid var(--surface-border);
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.home-page #completed-jobs h2 {
+  color: var(--text-dark);
+}
+
+.home-page #completed-jobs .section-lede {
+  color: var(--text-body);
+}
+
+.home-page .job-card {
+  background: #ffffff;
+  color: var(--text-dark);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-card);
+}
+
+.home-page .job-card figcaption {
+  color: var(--text-body);
+}
+
+.home-page .seo-section {
+  background: #ffffff;
+  color: var(--text-dark);
+}
+
+.home-page .seo-section h2,
+.home-page .seo-section h3 {
+  color: var(--text-dark);
+}
+
+.home-page .seo-section p,
+.home-page .seo-section .section-lede {
+  color: var(--text-body);
+}
+
+.home-page .seo-section a {
+  color: var(--brand-link);
+}
+
+.home-page .faq-grid details {
+  background: var(--brand-soft);
+  color: var(--text-dark);
+  border: 1px solid var(--surface-border);
+}
+
+.home-page .faq-grid details p {
+  color: var(--text-body);
+}
+
+/* Rich Slate Navy Closing CTA Ribbon */
+.home-page .cta-ribbon {
+  background: linear-gradient(135deg, #0b1120 0%, #16223d 100%);
+  color: #ffffff;
+}
+
+.home-page .cta-ribbon p {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.home-page .cta-ribbon .hero-cta.phone {
+  background: var(--brand-amber);
+  color: var(--brand-midnight);
+}
+
+.home-page .cta-ribbon .hero-cta.quote {
+  background: #ffffff;
+  color: var(--brand-midnight);
+}
+
+.home-page .job-card .job-location { color: var(--text-subtle); opacity: 1; }
