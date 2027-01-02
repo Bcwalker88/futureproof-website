@@ -325,3 +325,9 @@ body.about-page {
 }
 .about-cta h2,
 .about-cta p { color: #ffffff; }
+
+/* SEO on-page updates: hero panel heading promoted from h3 to h2 (same look) */
+.about-hero-panel h2 {
+  margin: 0 0 10px;
+  font-size: 1.17em;
+}

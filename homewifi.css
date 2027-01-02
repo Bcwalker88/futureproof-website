@@ -806,3 +806,13 @@ body.wifi-page {
 .wifi-page .wifi-cta .hero-cta.phone { background: var(--brand-amber); color: var(--brand-midnight); border-color: var(--brand-amber); }
 .wifi-page .wifi-cta .hero-cta.quote { background: #ffffff; color: var(--brand-midnight); border-color: #ffffff; }
 .wifi-page .wifi-cta a:not(.hero-cta) { color: #fcd34d; }
+
+/* SEO on-page updates: hero panel heading promoted from h3 to h2 (same look), FAQ cards use full column width */
+.hero-panel-copy h2.hero-panel-heading,
+.hero-panel h2.hero-panel-heading {
+  margin: 6px 0 10px;
+  font-size: 1.17em;
+}
+.proof-grid.wifi-faq-grid article {
+  max-width: none;
+}

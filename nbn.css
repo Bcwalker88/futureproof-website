@@ -621,3 +621,9 @@ body.nbn-page {
 .nbn-page .nbn-cta h2,
 .nbn-page .nbn-cta p { color: #ffffff; }
 .nbn-page .nbn-cta a:not(.hero-cta) { color: #fcd34d; }
+
+/* SEO on-page updates: hero step headings promoted from h3 to h2 (same look) */
+.hero-steps h2.hero-step-heading {
+	margin: 0 0 3px;
+	font-size: 0.98rem;
+}
